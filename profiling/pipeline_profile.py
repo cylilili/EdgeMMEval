@@ -479,23 +479,26 @@ def main():
             "Qwen/Qwen3-VL-2B-Instruct"
         )
 
+    # Select the modules used by the timing hooks.
+    visual_module = model.model.visual
+    language_module = model.model.language_model
+    merger_modules = [
+        model.model.visual.merger,
+        *model.model.visual.deepstack_merger_list,
+    ]
+
     visual_timer = ModuleTimer(synchronize)
 
-    visual_pre_hook = model.model.visual.register_forward_pre_hook(
+    visual_pre_hook = visual_module.register_forward_pre_hook(
         visual_timer.before_forward
     )
 
-    visual_post_hook = model.model.visual.register_forward_hook(
+    visual_post_hook = visual_module.register_forward_hook(
         visual_timer.after_forward
     )
 
 
     merger_timer = ModuleTimer(synchronize)
-
-    merger_modules = [
-        model.model.visual.merger,
-        *model.model.visual.deepstack_merger_list,
-    ]
 
     merger_hook_handles = []
 
@@ -526,13 +529,13 @@ def main():
     language_model_timer = ModuleTimer(synchronize)
 
     language_model_pre_hook = (
-        model.model.language_model.register_forward_pre_hook(
+        language_module.register_forward_pre_hook(
             language_model_timer.before_forward
         )
     )
 
     language_model_post_hook = (
-        model.model.language_model.register_forward_hook(
+        language_module.register_forward_hook(
             language_model_timer.after_forward
         )
     )
