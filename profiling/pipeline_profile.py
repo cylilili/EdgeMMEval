@@ -13,6 +13,7 @@ from pathlib import Path
 DEFAULT_MODEL_ID = "Qwen/Qwen3-VL-2B-Instruct"
 GEMMA_MODEL_ID = "google/gemma-3n-E2B-it"
 SMOL_MODEL_ID = "HuggingFaceTB/SmolVLM2-2.2B-Instruct"
+SMOL_500M_MODEL_ID = "HuggingFaceTB/SmolVLM2-500M-Video-Instruct"
 LABELS = (
     "tench, English springer, cassette player, chain saw, church, "
     "French horn, garbage truck, gas pump, golf ball, parachute"
@@ -43,9 +44,17 @@ def build_parser():
                         help="Directory of JPG/PNG images to measure")
     parser.add_argument("--max-images", type=int, default=10)
     parser.add_argument("--task", choices=("classification", "caption"), default="caption")
-    parser.add_argument("--model-id", choices=(DEFAULT_MODEL_ID, GEMMA_MODEL_ID, SMOL_MODEL_ID),
-                        default=DEFAULT_MODEL_ID,
-                        help="Hugging Face model to profile (default: Qwen3-VL-2B-Instruct)")
+    parser.add_argument(
+        "--model-id",
+        choices=(
+            DEFAULT_MODEL_ID,
+            GEMMA_MODEL_ID,
+            SMOL_MODEL_ID,
+            SMOL_500M_MODEL_ID,
+        ),
+        default=DEFAULT_MODEL_ID,
+        help="Hugging Face model to profile (default: Qwen3-VL-2B-Instruct)",
+    )
     parser.add_argument("--device", choices=("auto", "mps", "cuda", "cpu"), default="auto")
     parser.add_argument("--max-new-tokens", type=int, default=64)
     parser.add_argument("--dtype", choices=("auto", "float16", "bfloat16", "float32"), default="auto")
@@ -471,6 +480,7 @@ def main():
         DEFAULT_MODEL_ID: Qwen3VLForConditionalGeneration,
         GEMMA_MODEL_ID: Gemma3nForConditionalGeneration,
         SMOL_MODEL_ID: SmolVLMForConditionalGeneration,
+        SMOL_500M_MODEL_ID: SmolVLMForConditionalGeneration,
     }[args.model_id]
     load_device = "cpu" if args.load_on_cpu_first else device
     model = model_class.from_pretrained(
@@ -494,7 +504,7 @@ def main():
         ]
         projection_inside_visual = True
 
-    elif args.model_id == SMOL_MODEL_ID:
+    elif args.model_id in (SMOL_MODEL_ID, SMOL_500M_MODEL_ID):
         visual_module = model.model.vision_model
         language_module = model.model.text_model
         merger_modules = [
@@ -505,7 +515,7 @@ def main():
     else:
         parser.error(
             "Pipeline stage profiling currently supports only "
-            "Qwen3-VL-2B and SmolVLM2-2.2B"
+            "Qwen3-VL-2B, SmolVLM2-2.2B, and SmolVLM2-500M"
         )
 
     visual_timer = ModuleTimer(synchronize)
