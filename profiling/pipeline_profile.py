@@ -218,8 +218,13 @@ def calculate_preprocessing_stage(started_at, synchronize):
     return preprocessing_s
 
 
-def calculate_vision_encoder_stage(visual_timer, merger_timer, expected_calls):
-    """Separate vision-encoder time from the visual module's merger calls."""
+def calculate_vision_encoder_stage(
+    visual_timer,
+    merger_timer,
+    expected_calls,
+    projection_inside_visual,
+):
+    """Calculate vision time according to the model's module boundaries."""
 
     if visual_timer.call_count != 1:
         raise RuntimeError(
@@ -229,16 +234,20 @@ def calculate_vision_encoder_stage(visual_timer, merger_timer, expected_calls):
         raise RuntimeError("Visual module latency must be positive")
     if merger_timer.call_count != expected_calls:
         raise RuntimeError(
-            f"Expected {expected_calls} merger calls, "
+            f"Expected {expected_calls} projection calls, "
             f"got {merger_timer.call_count}"
         )
     if merger_timer.elapsed_seconds <= 0:
-        raise RuntimeError("Merger latency must be positive")
-    if merger_timer.elapsed_seconds >= visual_timer.elapsed_seconds:
-        raise RuntimeError(
-            "Merger latency must be smaller than total visual latency"
-        )
-    return visual_timer.elapsed_seconds - merger_timer.elapsed_seconds
+        raise RuntimeError("Projection module latency must be positive")
+
+    if projection_inside_visual:
+        if merger_timer.elapsed_seconds >= visual_timer.elapsed_seconds:
+            raise RuntimeError(
+                "Projection latency must be smaller than total visual latency"
+            )
+        return visual_timer.elapsed_seconds - merger_timer.elapsed_seconds
+
+    return visual_timer.elapsed_seconds
 
 
 def calculate_llm_prefill_stage(
@@ -345,6 +354,7 @@ def decompose_stage_timings(
     model_forward_timer,
     language_model_timer,
     lm_head_timer,
+    projection_inside_visual,
 ):
     """Calculate all stages and return the existing diagnostic JSON fields."""
 
@@ -352,6 +362,7 @@ def decompose_stage_timings(
         visual_timer,
         merger_timer,
         expected_merger_calls,
+        projection_inside_visual,
     )
     first_forward_s, llm_prefill_s = calculate_llm_prefill_stage(
         model_forward_timer,
@@ -473,19 +484,29 @@ def main():
     model.eval()
 
 
-    if args.model_id != DEFAULT_MODEL_ID:
+    # Select the modules used by the timing hooks.
+    if args.model_id == DEFAULT_MODEL_ID:
+        visual_module = model.model.visual
+        language_module = model.model.language_model
+        merger_modules = [
+            model.model.visual.merger,
+            *model.model.visual.deepstack_merger_list,
+        ]
+        projection_inside_visual = True
+
+    elif args.model_id == SMOL_MODEL_ID:
+        visual_module = model.model.vision_model
+        language_module = model.model.text_model
+        merger_modules = [
+            model.model.connector,
+        ]
+        projection_inside_visual = False
+
+    else:
         parser.error(
             "Pipeline stage profiling currently supports only "
-            "Qwen/Qwen3-VL-2B-Instruct"
+            "Qwen3-VL-2B and SmolVLM2-2.2B"
         )
-
-    # Select the modules used by the timing hooks.
-    visual_module = model.model.visual
-    language_module = model.model.language_model
-    merger_modules = [
-        model.model.visual.merger,
-        *model.model.visual.deepstack_merger_list,
-    ]
 
     visual_timer = ModuleTimer(synchronize)
 
@@ -721,6 +742,7 @@ def main():
                 model_forward_timer,
                 language_model_timer,
                 lm_head_timer,
+                projection_inside_visual,
             )
 
         finally:
