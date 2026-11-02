@@ -68,6 +68,12 @@ def build_parser():
     parser.add_argument("--memory-sample-interval-ms", type=float, default=10.0,
                         help="MPS memory sampling interval in milliseconds (default: 10)")
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--stage-profiling",
+        choices=("on", "off"),
+        default="on",
+        help="Enable or disable stage timing hooks (default: on)",
+    )
     return parser
 
 
@@ -150,6 +156,14 @@ def summarize_measurements(per_image):
             }
     if memory_summary:
         summary["memory"] = memory_summary
+
+    if all(item["stages_seconds"] is None for item in per_image):
+        return summary
+
+    if any(item["stages_seconds"] is None for item in per_image):
+        raise RuntimeError(
+            "Cannot summarize mixed runs with and without stage profiling"
+        )
 
     total_latency_sum = sum(latencies)
     stage_summary = {}
@@ -518,69 +532,70 @@ def main():
             "Qwen3-VL-2B, SmolVLM2-2.2B, and SmolVLM2-500M"
         )
 
-    visual_timer = ModuleTimer(synchronize)
+    if args.stage_profiling == "on":
+        visual_timer = ModuleTimer(synchronize)
 
-    visual_pre_hook = visual_module.register_forward_pre_hook(
-        visual_timer.before_forward
-    )
-
-    visual_post_hook = visual_module.register_forward_hook(
-        visual_timer.after_forward
-    )
-
-
-    merger_timer = ModuleTimer(synchronize)
-
-    merger_hook_handles = []
-
-    for merger_module in merger_modules:
-        merger_hook_handles.extend([
-            merger_module.register_forward_pre_hook(
-                merger_timer.before_forward
-            ),
-            merger_module.register_forward_hook(
-                merger_timer.after_forward
-            ),
-        ])
-
-    expected_merger_calls = len(merger_modules)
-
-
-    model_forward_timer = ModuleTimer(synchronize)
-
-    model_forward_pre_hook = model.register_forward_pre_hook(
-        model_forward_timer.before_forward
-    )
-
-    model_forward_post_hook = model.register_forward_hook(
-        model_forward_timer.after_forward
-    )
-
-
-    language_model_timer = ModuleTimer(synchronize)
-
-    language_model_pre_hook = (
-        language_module.register_forward_pre_hook(
-            language_model_timer.before_forward
+        visual_pre_hook = visual_module.register_forward_pre_hook(
+            visual_timer.before_forward
         )
-    )
 
-    language_model_post_hook = (
-        language_module.register_forward_hook(
-            language_model_timer.after_forward
+        visual_post_hook = visual_module.register_forward_hook(
+            visual_timer.after_forward
         )
-    )
 
 
-    lm_head_timer = ModuleTimer(synchronize)
+        merger_timer = ModuleTimer(synchronize)
 
-    lm_head_pre_hook = model.lm_head.register_forward_pre_hook(
-        lm_head_timer.before_forward
-    )
+        merger_hook_handles = []
 
-    lm_head_post_hook = model.lm_head.register_forward_hook(
-        lm_head_timer.after_forward
-    )
+        for merger_module in merger_modules:
+            merger_hook_handles.extend([
+                merger_module.register_forward_pre_hook(
+                    merger_timer.before_forward
+                ),
+                merger_module.register_forward_hook(
+                    merger_timer.after_forward
+                ),
+            ])
+
+        expected_merger_calls = len(merger_modules)
+
+
+        model_forward_timer = ModuleTimer(synchronize)
+
+        model_forward_pre_hook = model.register_forward_pre_hook(
+            model_forward_timer.before_forward
+        )
+
+        model_forward_post_hook = model.register_forward_hook(
+            model_forward_timer.after_forward
+        )
+
+
+        language_model_timer = ModuleTimer(synchronize)
+
+        language_model_pre_hook = (
+            language_module.register_forward_pre_hook(
+                language_model_timer.before_forward
+            )
+        )
+
+        language_model_post_hook = (
+            language_module.register_forward_hook(
+                language_model_timer.after_forward
+            )
+        )
+
+
+        lm_head_timer = ModuleTimer(synchronize)
+
+        lm_head_pre_hook = model.lm_head.register_forward_pre_hook(
+            lm_head_timer.before_forward
+        )
+
+        lm_head_post_hook = model.lm_head.register_forward_hook(
+            lm_head_timer.after_forward
+        )
 
 
     synchronize()
@@ -721,11 +736,12 @@ def main():
                 synchronize,
             )
 
-            visual_timer.reset()
-            merger_timer.reset()
-            model_forward_timer.reset()
-            language_model_timer.reset()
-            lm_head_timer.reset()
+            if args.stage_profiling == "on":
+                visual_timer.reset()
+                merger_timer.reset()
+                model_forward_timer.reset()
+                language_model_timer.reset()
+                lm_head_timer.reset()
 
             input_tokens = inputs["input_ids"].shape[-1]
             with torch.inference_mode():
@@ -743,17 +759,22 @@ def main():
 
             synchronize()
             elapsed_s = time.perf_counter() - total_start
-            stages_seconds, stage_diagnostics = decompose_stage_timings(
-                preprocessing_s,
-                elapsed_s,
-                visual_timer,
-                merger_timer,
-                expected_merger_calls,
-                model_forward_timer,
-                language_model_timer,
-                lm_head_timer,
-                projection_inside_visual,
-            )
+
+            stages_seconds = None
+            stage_diagnostics = None
+
+            if args.stage_profiling == "on":
+                stages_seconds, stage_diagnostics = decompose_stage_timings(
+                    preprocessing_s,
+                    elapsed_s,
+                    visual_timer,
+                    merger_timer,
+                    expected_merger_calls,
+                    model_forward_timer,
+                    language_model_timer,
+                    lm_head_timer,
+                    projection_inside_visual,
+                )
 
         finally:
             memory = stop_memory_tracking(memory_tracker)
@@ -810,6 +831,7 @@ def main():
         "load_seconds_including_download_if_needed": load_s,
         "warmup": not args.no_warmup, "summary": summary,
         "images": per_image, "environment": environment,
+        "stage_profiling": args.stage_profiling,
     }
     print(json.dumps(record, indent=2, ensure_ascii=False))
     if args.output:
