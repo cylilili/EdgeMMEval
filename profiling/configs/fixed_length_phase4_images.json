@@ -1,0 +1,69 @@
+{
+  "description": "Fixed common ten-image cohort from the Phase4 three-model caption sweep; original order preserved.",
+  "sources": [
+    {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/15_three_model_sweeps_20261031_153748/qwen_2b/sweep/resolution_cap_original.json",
+      "sha256": "f538f7dd2e04ca8cab66bc57bb9b69b524d459234ad980dc18fb3397f7932bd7"
+    },
+    {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/15_three_model_sweeps_20261031_153748/smol_2_2b/sweep/resolution_cap_original.json",
+      "sha256": "6a711fac6e43c9088a0841603ac70aff709ef1daf76e45c633ec1d8159032c92"
+    },
+    {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/15_three_model_sweeps_20261031_153748/smol_500m/sweep/resolution_cap_original.json",
+      "sha256": "86df1f44ed749cbbc91bf653b34eff3faaedb28361fd313b5b4ea4c54f5e699e"
+    }
+  ],
+  "images": [
+    {
+      "image_id": "000000000139",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000139.jpg",
+      "sha256": "ffe0f0cec3b2e27aab1967229cdf0a0d7751dcdd5800322f0b8ac0dffb3b8a8d"
+    },
+    {
+      "image_id": "000000000285",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000285.jpg",
+      "sha256": "f3a2974ce3686332609124c70e3e6a2e3aca43fccf1cd1bd7c5c03820977f57d"
+    },
+    {
+      "image_id": "000000000632",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000632.jpg",
+      "sha256": "a4cd7f45ac1ce27eaafb254b23af7c0b18a064be08870ceaaf03b2147f2ce550"
+    },
+    {
+      "image_id": "000000000724",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000724.jpg",
+      "sha256": "5c0e559c75d3969c8e3e297b61f61063f78045c9d4802b526ba616361f3823fd"
+    },
+    {
+      "image_id": "000000000776",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000776.jpg",
+      "sha256": "1dd31e9059c491992be2f562624eb4093e17aee08b4f7baf5ff9ea24543b0a33"
+    },
+    {
+      "image_id": "000000000785",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000785.jpg",
+      "sha256": "83981537a7baeafbeb9c8cb67b3484dc26433f574b3685d021fa537e277e4726"
+    },
+    {
+      "image_id": "000000000802",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000802.jpg",
+      "sha256": "d5b79e7fa716f85ca86f46e5f518da9b6c5e26414925624d76e6476861aec495"
+    },
+    {
+      "image_id": "000000000872",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000872.jpg",
+      "sha256": "c2aa138ee3a59b057a7ba6fc5a6a18e62af531aa7dab78a7bfd33c1cd7e55eb6"
+    },
+    {
+      "image_id": "000000000885",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000885.jpg",
+      "sha256": "1c67b783f78b18ddb5dd20aaba4d4aacaf98e5277051688a96da096afa9cdf1f"
+    },
+    {
+      "image_id": "000000001000",
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000001000.jpg",
+      "sha256": "24bb77a31928404e45a0454b06f6a0bd54a8db103590c9d7917288a1e0269f05"
+    }
+  ]
+}

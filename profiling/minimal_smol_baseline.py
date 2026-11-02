@@ -67,7 +67,7 @@ def require_no_hooks(model):
     return audit
 
 
-def run_request(model, processor, plan, index, synchronize):
+def run_request(model, processor, plan, index, synchronize, post_input_check=None):
     """Return only scalars/text/small lists; release inference tensors on return."""
     synchronize()
     start_utc = utc_now()
@@ -98,7 +98,7 @@ def run_request(model, processor, plan, index, synchronize):
     # No OS commands, memory reads or extra pixel tensor references here.
     checked_inputs = input_metadata(inputs)
     ids = generated.detach().cpu().tolist()
-    return {"request_index": index, "measured": index > 0,
+    record = {"request_index": index, "measured": index > 0,
             "phase": "warmup" if index == 0 else f"formal_{index}",
             "start_utc": start_utc, "end_utc": end_utc, "total_s": elapsed,
             "image_id": Path(plan["image"]).stem, "original_image_size": list(original_size),
@@ -111,6 +111,9 @@ def run_request(model, processor, plan, index, synchronize):
             "generation_overrides": dict(plan["generation_overrides"]),
             "stages_seconds": None, "memory_sampling": None,
             "output_requires_grad": output.requires_grad}
+    if post_input_check is not None:
+        record["visual_input_check"] = post_input_check(inputs)
+    return record
 
 
 def collect_requests(request, record):

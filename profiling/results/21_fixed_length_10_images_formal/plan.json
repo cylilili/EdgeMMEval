@@ -1,0 +1,1459 @@
+{
+  "schema": "fixed-length-phase4-ten-images-v2",
+  "image_manifest": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/configs/fixed_length_phase4_images.json",
+  "image_manifest_sha256": "7d3d69472cba0fb0066c2d79e2711c26da257a748007ef79bdf8129fb234c5ee",
+  "mode": "formal",
+  "models": {
+    "qwen_2b": {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "processor_class": "transformers.models.qwen3_vl.processing_qwen3_vl.Qwen3VLProcessor",
+      "image_processor_class": "transformers.models.qwen2_vl.image_processing_qwen2_vl_fast.Qwen2VLImageProcessorFast",
+      "processor_config": {
+        "image_processor": {
+          "size": {
+            "longest_edge": 16777216,
+            "shortest_edge": 65536
+          },
+          "patch_size": 16,
+          "temporal_patch_size": 2,
+          "merge_size": 2,
+          "image_mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_processor_type": "Qwen2VLImageProcessorFast",
+          "do_convert_rgb": true,
+          "do_resize": true,
+          "resample": 3,
+          "do_rescale": true,
+          "rescale_factor": 0.00392156862745098,
+          "do_normalize": true,
+          "data_format": "channels_first"
+        },
+        "video_processor": {
+          "size": {
+            "longest_edge": 25165824,
+            "shortest_edge": 4096
+          },
+          "do_convert_rgb": true,
+          "do_resize": true,
+          "default_to_square": true,
+          "resample": 3,
+          "do_rescale": true,
+          "rescale_factor": 0.00392156862745098,
+          "do_normalize": true,
+          "image_mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "data_format": "channels_first",
+          "do_sample_frames": true,
+          "fps": 2,
+          "return_metadata": false,
+          "patch_size": 16,
+          "temporal_patch_size": 2,
+          "merge_size": 2,
+          "min_frames": 4,
+          "max_frames": 768,
+          "video_processor_type": "Qwen3VLVideoProcessor"
+        },
+        "processor_class": "Qwen3VLProcessor"
+      },
+      "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {%- if messages[0].content is string %}\n            {{- messages[0].content }}\n        {%- else %}\n            {%- for content in messages[0].content %}\n                {%- if 'text' in content %}\n                    {{- content.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' }}\n        {%- if messages[0].content is string %}\n            {{- messages[0].content }}\n        {%- else %}\n            {%- for content in messages[0].content %}\n                {%- if 'text' in content %}\n                    {{- content.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- for message in messages %}\n    {%- if message.role == \"user\" %}\n        {{- '<|im_start|>' + message.role + '\\n' }}\n        {%- if message.content is string %}\n            {{- message.content }}\n        {%- else %}\n            {%- for content in message.content %}\n                {%- if content.type == 'image' or 'image' in content or 'image_url' in content %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                    {%- if add_vision_id %}Picture {{ image_count.value }}: {% endif -%}\n                    <|vision_start|><|image_pad|><|vision_end|>\n                {%- elif content.type == 'video' or 'video' in content %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                    {%- if add_vision_id %}Video {{ video_count.value }}: {% endif -%}\n                    <|vision_start|><|video_pad|><|vision_end|>\n                {%- elif 'text' in content %}\n                    {{- content.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role + '\\n' }}\n        {%- if message.content is string %}\n            {{- message.content }}\n        {%- else %}\n            {%- for content_item in message.content %}\n                {%- if 'text' in content_item %}\n                    {{- content_item.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and message.content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {%- if message.content is string %}\n            {{- message.content }}\n        {%- else %}\n            {%- for content in message.content %}\n                {%- if content.type == 'image' or 'image' in content or 'image_url' in content %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                    {%- if add_vision_id %}Picture {{ image_count.value }}: {% endif -%}\n                    <|vision_start|><|image_pad|><|vision_end|>\n                {%- elif content.type == 'video' or 'video' in content %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                    {%- if add_vision_id %}Video {{ video_count.value }}: {% endif -%}\n                    <|vision_start|><|video_pad|><|vision_end|>\n                {%- elif 'text' in content %}\n                    {{- content.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n",
+      "prompt": "Describe the visible objects and their spatial relationships in this image in two or three sentences. Do not speculate about things that are not visible.",
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/19_visual_input_scale_20261102/qwen_2b_records.json",
+      "source_sha256": "a99338675001e7c329b03f6645a7493101cd589e1f772fb94984f80423a1ca01"
+    },
+    "smol_500m": {
+      "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+      "revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467",
+      "processor_class": "transformers.models.smolvlm.processing_smolvlm.SmolVLMProcessor",
+      "image_processor_class": "transformers.models.smolvlm.image_processing_smolvlm.SmolVLMImageProcessor",
+      "processor_config": {
+        "image_seq_len": 64,
+        "image_processor": {
+          "image_processor_type": "SmolVLMImageProcessor",
+          "video_sampling": {
+            "fps": 1,
+            "max_frames": 64,
+            "video_size": {
+              "longest_edge": 512
+            }
+          },
+          "do_convert_rgb": true,
+          "do_resize": true,
+          "size": {
+            "longest_edge": 2048
+          },
+          "resample": 1,
+          "do_image_splitting": true,
+          "max_image_size": {
+            "longest_edge": 512
+          },
+          "do_rescale": true,
+          "rescale_factor": 0.00392156862745098,
+          "do_normalize": true,
+          "image_mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "do_pad": true
+        },
+        "video_processor": {
+          "size": {
+            "longest_edge": 2048
+          },
+          "do_convert_rgb": true,
+          "do_resize": true,
+          "default_to_square": true,
+          "resample": 1,
+          "do_rescale": true,
+          "rescale_factor": 0.00392156862745098,
+          "do_normalize": true,
+          "image_mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "do_pad": true,
+          "data_format": "channels_first",
+          "do_sample_frames": false,
+          "fps": 1,
+          "num_frames": 64,
+          "return_metadata": false,
+          "max_image_size": {
+            "longest_edge": 512
+          },
+          "do_image_splitting": true,
+          "image_processor_type": "SmolVLMImageProcessor",
+          "video_sampling": {
+            "fps": 1,
+            "max_frames": 64,
+            "video_size": {
+              "longest_edge": 2048
+            }
+          },
+          "video_processor_type": "SmolVLMVideoProcessor"
+        },
+        "processor_class": "SmolVLMProcessor"
+      },
+      "chat_template": "<|im_start|>{% for message in messages %}{{message['role'] | capitalize}}{% if message['content'][0]['type'] == 'image' %}{{':'}}{% else %}{{': '}}{% endif %}{% for line in message['content'] %}{% if line['type'] == 'text' %}{{line['text']}}{% elif line['type'] == 'image' %}{{ '<image>' }}{% endif %}{% endfor %}<end_of_utterance>\n{% endfor %}{% if add_generation_prompt %}{{ 'Assistant:' }}{% endif %}",
+      "prompt": "Describe the visible objects and their spatial relationships in this image in two or three sentences. Do not speculate about things that are not visible.",
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/19_visual_input_scale_20261102/smol_500m_records.json",
+      "source_sha256": "212cee24fb84cf212a16fb08ccd372fd15f16956be2b9d9b798680696dfc42c9"
+    }
+  },
+  "processes": [
+    {
+      "process_order": 1,
+      "model": "qwen_2b",
+      "round": 1,
+      "warmups": [
+        {
+          "image_id": "000000000139",
+          "target_tokens": 16
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 64
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 128
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 256
+        }
+      ],
+      "requests": [
+        {
+          "request_id": "r1_qwen_2b_000000000139_n16",
+          "image_id": "000000000139",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000285_n16",
+          "image_id": "000000000285",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000632_n16",
+          "image_id": "000000000632",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000724_n16",
+          "image_id": "000000000724",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000776_n16",
+          "image_id": "000000000776",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000785_n16",
+          "image_id": "000000000785",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000802_n16",
+          "image_id": "000000000802",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000872_n16",
+          "image_id": "000000000872",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000885_n16",
+          "image_id": "000000000885",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000001000_n16",
+          "image_id": "000000001000",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000285_n64",
+          "image_id": "000000000285",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000632_n64",
+          "image_id": "000000000632",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000724_n64",
+          "image_id": "000000000724",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000776_n64",
+          "image_id": "000000000776",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000785_n64",
+          "image_id": "000000000785",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000802_n64",
+          "image_id": "000000000802",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000872_n64",
+          "image_id": "000000000872",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000885_n64",
+          "image_id": "000000000885",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000001000_n64",
+          "image_id": "000000001000",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000139_n64",
+          "image_id": "000000000139",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000632_n128",
+          "image_id": "000000000632",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000724_n128",
+          "image_id": "000000000724",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000776_n128",
+          "image_id": "000000000776",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000785_n128",
+          "image_id": "000000000785",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000802_n128",
+          "image_id": "000000000802",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000872_n128",
+          "image_id": "000000000872",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000885_n128",
+          "image_id": "000000000885",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000001000_n128",
+          "image_id": "000000001000",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000139_n128",
+          "image_id": "000000000139",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000285_n128",
+          "image_id": "000000000285",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000724_n256",
+          "image_id": "000000000724",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000776_n256",
+          "image_id": "000000000776",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000785_n256",
+          "image_id": "000000000785",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000802_n256",
+          "image_id": "000000000802",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000872_n256",
+          "image_id": "000000000872",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000885_n256",
+          "image_id": "000000000885",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000001000_n256",
+          "image_id": "000000001000",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000139_n256",
+          "image_id": "000000000139",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000285_n256",
+          "image_id": "000000000285",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r1_qwen_2b_000000000632_n256",
+          "image_id": "000000000632",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "qwen_2b"
+        }
+      ]
+    },
+    {
+      "process_order": 2,
+      "model": "smol_500m",
+      "round": 1,
+      "warmups": [
+        {
+          "image_id": "000000000139",
+          "target_tokens": 16
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 64
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 128
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 256
+        }
+      ],
+      "requests": [
+        {
+          "request_id": "r1_smol_500m_000000000139_n16",
+          "image_id": "000000000139",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000285_n16",
+          "image_id": "000000000285",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000632_n16",
+          "image_id": "000000000632",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000724_n16",
+          "image_id": "000000000724",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000776_n16",
+          "image_id": "000000000776",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000785_n16",
+          "image_id": "000000000785",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000802_n16",
+          "image_id": "000000000802",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000872_n16",
+          "image_id": "000000000872",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000885_n16",
+          "image_id": "000000000885",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000001000_n16",
+          "image_id": "000000001000",
+          "target_tokens": 16,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000285_n64",
+          "image_id": "000000000285",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000632_n64",
+          "image_id": "000000000632",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000724_n64",
+          "image_id": "000000000724",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000776_n64",
+          "image_id": "000000000776",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000785_n64",
+          "image_id": "000000000785",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000802_n64",
+          "image_id": "000000000802",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000872_n64",
+          "image_id": "000000000872",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000885_n64",
+          "image_id": "000000000885",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000001000_n64",
+          "image_id": "000000001000",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000139_n64",
+          "image_id": "000000000139",
+          "target_tokens": 64,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000632_n128",
+          "image_id": "000000000632",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000724_n128",
+          "image_id": "000000000724",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000776_n128",
+          "image_id": "000000000776",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000785_n128",
+          "image_id": "000000000785",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000802_n128",
+          "image_id": "000000000802",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000872_n128",
+          "image_id": "000000000872",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000885_n128",
+          "image_id": "000000000885",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000001000_n128",
+          "image_id": "000000001000",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000139_n128",
+          "image_id": "000000000139",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000285_n128",
+          "image_id": "000000000285",
+          "target_tokens": 128,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000724_n256",
+          "image_id": "000000000724",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000776_n256",
+          "image_id": "000000000776",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000785_n256",
+          "image_id": "000000000785",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000802_n256",
+          "image_id": "000000000802",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000872_n256",
+          "image_id": "000000000872",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000885_n256",
+          "image_id": "000000000885",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000001000_n256",
+          "image_id": "000000001000",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000139_n256",
+          "image_id": "000000000139",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000285_n256",
+          "image_id": "000000000285",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r1_smol_500m_000000000632_n256",
+          "image_id": "000000000632",
+          "target_tokens": 256,
+          "round": 1,
+          "model": "smol_500m"
+        }
+      ]
+    },
+    {
+      "process_order": 3,
+      "model": "smol_500m",
+      "round": 2,
+      "warmups": [
+        {
+          "image_id": "000000000139",
+          "target_tokens": 16
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 64
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 128
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 256
+        }
+      ],
+      "requests": [
+        {
+          "request_id": "r2_smol_500m_000000000632_n256",
+          "image_id": "000000000632",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000285_n256",
+          "image_id": "000000000285",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000139_n256",
+          "image_id": "000000000139",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000001000_n256",
+          "image_id": "000000001000",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000885_n256",
+          "image_id": "000000000885",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000872_n256",
+          "image_id": "000000000872",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000802_n256",
+          "image_id": "000000000802",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000785_n256",
+          "image_id": "000000000785",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000776_n256",
+          "image_id": "000000000776",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000724_n256",
+          "image_id": "000000000724",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000285_n128",
+          "image_id": "000000000285",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000139_n128",
+          "image_id": "000000000139",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000001000_n128",
+          "image_id": "000000001000",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000885_n128",
+          "image_id": "000000000885",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000872_n128",
+          "image_id": "000000000872",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000802_n128",
+          "image_id": "000000000802",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000785_n128",
+          "image_id": "000000000785",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000776_n128",
+          "image_id": "000000000776",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000724_n128",
+          "image_id": "000000000724",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000632_n128",
+          "image_id": "000000000632",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000139_n64",
+          "image_id": "000000000139",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000001000_n64",
+          "image_id": "000000001000",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000885_n64",
+          "image_id": "000000000885",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000872_n64",
+          "image_id": "000000000872",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000802_n64",
+          "image_id": "000000000802",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000785_n64",
+          "image_id": "000000000785",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000776_n64",
+          "image_id": "000000000776",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000724_n64",
+          "image_id": "000000000724",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000632_n64",
+          "image_id": "000000000632",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000285_n64",
+          "image_id": "000000000285",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000001000_n16",
+          "image_id": "000000001000",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000885_n16",
+          "image_id": "000000000885",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000872_n16",
+          "image_id": "000000000872",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000802_n16",
+          "image_id": "000000000802",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000785_n16",
+          "image_id": "000000000785",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000776_n16",
+          "image_id": "000000000776",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000724_n16",
+          "image_id": "000000000724",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000632_n16",
+          "image_id": "000000000632",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000285_n16",
+          "image_id": "000000000285",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        },
+        {
+          "request_id": "r2_smol_500m_000000000139_n16",
+          "image_id": "000000000139",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "smol_500m"
+        }
+      ]
+    },
+    {
+      "process_order": 4,
+      "model": "qwen_2b",
+      "round": 2,
+      "warmups": [
+        {
+          "image_id": "000000000139",
+          "target_tokens": 16
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 64
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 128
+        },
+        {
+          "image_id": "000000000139",
+          "target_tokens": 256
+        }
+      ],
+      "requests": [
+        {
+          "request_id": "r2_qwen_2b_000000000632_n256",
+          "image_id": "000000000632",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000285_n256",
+          "image_id": "000000000285",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000139_n256",
+          "image_id": "000000000139",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000001000_n256",
+          "image_id": "000000001000",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000885_n256",
+          "image_id": "000000000885",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000872_n256",
+          "image_id": "000000000872",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000802_n256",
+          "image_id": "000000000802",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000785_n256",
+          "image_id": "000000000785",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000776_n256",
+          "image_id": "000000000776",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000724_n256",
+          "image_id": "000000000724",
+          "target_tokens": 256,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000285_n128",
+          "image_id": "000000000285",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000139_n128",
+          "image_id": "000000000139",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000001000_n128",
+          "image_id": "000000001000",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000885_n128",
+          "image_id": "000000000885",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000872_n128",
+          "image_id": "000000000872",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000802_n128",
+          "image_id": "000000000802",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000785_n128",
+          "image_id": "000000000785",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000776_n128",
+          "image_id": "000000000776",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000724_n128",
+          "image_id": "000000000724",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000632_n128",
+          "image_id": "000000000632",
+          "target_tokens": 128,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000139_n64",
+          "image_id": "000000000139",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000001000_n64",
+          "image_id": "000000001000",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000885_n64",
+          "image_id": "000000000885",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000872_n64",
+          "image_id": "000000000872",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000802_n64",
+          "image_id": "000000000802",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000785_n64",
+          "image_id": "000000000785",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000776_n64",
+          "image_id": "000000000776",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000724_n64",
+          "image_id": "000000000724",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000632_n64",
+          "image_id": "000000000632",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000285_n64",
+          "image_id": "000000000285",
+          "target_tokens": 64,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000001000_n16",
+          "image_id": "000000001000",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000885_n16",
+          "image_id": "000000000885",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000872_n16",
+          "image_id": "000000000872",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000802_n16",
+          "image_id": "000000000802",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000785_n16",
+          "image_id": "000000000785",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000776_n16",
+          "image_id": "000000000776",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000724_n16",
+          "image_id": "000000000724",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000632_n16",
+          "image_id": "000000000632",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000285_n16",
+          "image_id": "000000000285",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        },
+        {
+          "request_id": "r2_qwen_2b_000000000139_n16",
+          "image_id": "000000000139",
+          "target_tokens": 16,
+          "round": 2,
+          "model": "qwen_2b"
+        }
+      ]
+    }
+  ],
+  "lengths": [
+    16,
+    64,
+    128,
+    256
+  ],
+  "images": {
+    "000000000139": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000139.jpg",
+      "sha256": "ffe0f0cec3b2e27aab1967229cdf0a0d7751dcdd5800322f0b8ac0dffb3b8a8d"
+    },
+    "000000000285": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000285.jpg",
+      "sha256": "f3a2974ce3686332609124c70e3e6a2e3aca43fccf1cd1bd7c5c03820977f57d"
+    },
+    "000000000632": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000632.jpg",
+      "sha256": "a4cd7f45ac1ce27eaafb254b23af7c0b18a064be08870ceaaf03b2147f2ce550"
+    },
+    "000000000724": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000724.jpg",
+      "sha256": "5c0e559c75d3969c8e3e297b61f61063f78045c9d4802b526ba616361f3823fd"
+    },
+    "000000000776": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000776.jpg",
+      "sha256": "1dd31e9059c491992be2f562624eb4093e17aee08b4f7baf5ff9ea24543b0a33"
+    },
+    "000000000785": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000785.jpg",
+      "sha256": "83981537a7baeafbeb9c8cb67b3484dc26433f574b3685d021fa537e277e4726"
+    },
+    "000000000802": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000802.jpg",
+      "sha256": "d5b79e7fa716f85ca86f46e5f518da9b6c5e26414925624d76e6476861aec495"
+    },
+    "000000000872": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000872.jpg",
+      "sha256": "c2aa138ee3a59b057a7ba6fc5a6a18e62af531aa7dab78a7bfd33c1cd7e55eb6"
+    },
+    "000000000885": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000885.jpg",
+      "sha256": "1c67b783f78b18ddb5dd20aaba4d4aacaf98e5277051688a96da096afa9cdf1f"
+    },
+    "000000001000": {
+      "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000001000.jpg",
+      "sha256": "24bb77a31928404e45a0454b06f6a0bd54a8db103590c9d7917288a1e0269f05"
+    }
+  },
+  "settings": {
+    "device": "mps",
+    "dtype": "float16",
+    "backend": "eager",
+    "batch_size": 1,
+    "external_cap": 384
+  },
+  "warmup_rule": "Every new process: one full request on the same first image for EACH target length, ascending; all warmups saved. Recovery repeats these warmups and is flagged as a new process context.",
+  "wait_seconds_between_processes": 30,
+  "formal_requests": 160,
+  "slow_request_flag_ratio": 2.0,
+  "slow_request_action": "Save and continue; never stop solely for elapsed time.",
+  "source_hashes": {
+    "fixed_length_comparison.py": "66623bf17689588255434b648542beb2a04052b8a1f4c6c5bb9256ffc18efa3b",
+    "minimal_smol_baseline.py": "1c27db50ec092be9012579786ba52d06048e830dbeed35d3a439a10ee51c4440",
+    "diagnostic_capture.py": "15a0c55f328955973098fbb96c18768b0cca2dad5b7a84c9607c9c5807d9e9fd",
+    "pipeline_profile.py": "48d8733386bc5b9e99f2bd25d78381e81f8eb3610e03635a7ae010531a341c12"
+  },
+  "scope": "Fixed generation steps; no language quality evaluation. No internal visual budget changes."
+}
