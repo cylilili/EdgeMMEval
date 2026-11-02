@@ -1,0 +1,20 @@
+[
+  {
+    "image_id": "000000000139",
+    "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000139.jpg",
+    "role": "representative",
+    "original_order": 1
+  },
+  {
+    "image_id": "000000000776",
+    "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000776.jpg",
+    "role": "largest_difference",
+    "original_order": 5
+  },
+  {
+    "image_id": "000000000802",
+    "path": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000802.jpg",
+    "role": "stable_pair",
+    "original_order": 7
+  }
+]

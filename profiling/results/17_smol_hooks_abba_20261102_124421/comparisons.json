@@ -1,0 +1,1478 @@
+{
+  "complete": true,
+  "requests": [
+    {
+      "run_id": "P1_on",
+      "hooks": "on",
+      "process_order": 1,
+      "request_order": 1,
+      "pid": 5888,
+      "image_id": "000000000139",
+      "start_utc": "2026-11-02T11:46:48.870413+00:00",
+      "end_utc": "2026-11-02T11:48:03.464781+00:00",
+      "total_s": 74.59306483299997,
+      "output_tokens": 57,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": {
+        "image_preprocessing": 0.34274358299990126,
+        "vision_encoder": 5.74857216700002,
+        "multimodal_projection": 2.1344114570001693,
+        "llm_prefill": 2.416726042999926,
+        "token_generation": 63.950611582999954
+      },
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": 2338198650.879999,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T11:46:48.820891+00:00",
+        "pid": 5888,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 14467104768,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 7168.00M  used = 6493.00M  free = 675.00M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 6808403968.0,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 16%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:04 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 5920  12.3  0.0 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync\n 5888   6.7  0.9 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n  141   6.1  0.0 /usr/libexec/dasd\n 5917   5.6  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n  988   3.1  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n  158   2.5  0.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n   93   1.8  0.0 /usr/libexec/UserEventAgent\n  497   1.2  0.1 /Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T11:48:03.471546+00:00",
+        "pid": 5888,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 15983345664,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8722.88M  free = 493.12M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 9146602618.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 18%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:02 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 5888  25.9  1.0 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n   91  23.0  0.1 /usr/libexec/logd\n 5917  10.4  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 6016   5.0  0.0 /System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd\n 5918   4.8  0.4 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n  158   4.1  0.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n  988   1.7  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n 5953   1.7  0.1 /System/Library/PrivateFrameworks/CacheDelete.framework/deleted",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P1_on",
+      "hooks": "on",
+      "process_order": 1,
+      "request_order": 2,
+      "pid": 5888,
+      "image_id": "000000000776",
+      "start_utc": "2026-11-02T11:48:03.802222+00:00",
+      "end_utc": "2026-11-02T11:49:20.672118+00:00",
+      "total_s": 76.87044341699993,
+      "output_tokens": 64,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": {
+        "image_preprocessing": 0.1909949589999087,
+        "vision_encoder": 11.912241208000069,
+        "multimodal_projection": 0.07425929199962411,
+        "llm_prefill": 2.357948750000105,
+        "token_generation": 62.33499920800023
+      },
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": -32054968.319999695,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T11:48:03.713334+00:00",
+        "pid": 5888,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 15983345664,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8714.88M  free = 501.12M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 9138214010.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 18%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:02 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 5918  60.4  0.4 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n 5917  30.0  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 5888  21.9  1.2 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n   91  15.8  0.1 /usr/libexec/logd\n  988  14.8  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n 5984  11.5  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 5992  11.0  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n  985  10.8  0.3 /System/Library/PrivateFrameworks/UVFSXPCService.framework/Versions/A/XPCServices/UVFSService.xpc/Contents/MacOS/UVFSService",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T11:49:20.672503+00:00",
+        "pid": 5888,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 15983542272,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8684.31M  free = 531.69M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 9106159042.56,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 19%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 5918  79.8  0.4 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n 5888  45.8  0.9 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 5917  21.3  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n   91  20.1  0.1 /usr/libexec/logd\n 6151  18.5  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync\n  985   9.5  0.3 /System/Library/PrivateFrameworks/UVFSXPCService.framework/Versions/A/XPCServices/UVFSService.xpc/Contents/MacOS/UVFSService\n  988   7.9  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n  494   7.6  0.2 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P1_on",
+      "hooks": "on",
+      "process_order": 1,
+      "request_order": 3,
+      "pid": 5888,
+      "image_id": "000000000802",
+      "start_utc": "2026-11-02T11:49:20.857173+00:00",
+      "end_utc": "2026-11-02T11:49:58.797965+00:00",
+      "total_s": 37.940874500000064,
+      "output_tokens": 53,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": {
+        "image_preprocessing": 0.18006525000009788,
+        "vision_encoder": 6.395305874999849,
+        "multimodal_projection": 0.04555316699998002,
+        "llm_prefill": 2.2058298750002905,
+        "token_generation": 29.114120332999846
+      },
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": -620620677.1199999,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T11:49:20.807972+00:00",
+        "pid": 5888,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 15983542272,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8652.31M  free = 563.69M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 9072604610.56,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 19%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 5918  80.7  0.4 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n 5888  38.5  1.2 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 5917  20.4  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 6151  19.3  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync\n   91  16.8  0.1 /usr/libexec/logd\n  198  13.3  0.1 /usr/libexec/airportd\n  985  10.2  0.3 /System/Library/PrivateFrameworks/UVFSXPCService.framework/Versions/A/XPCServices/UVFSService.xpc/Contents/MacOS/UVFSService\n  988   8.6  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T11:49:58.798648+00:00",
+        "pid": 5888,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 15983542272,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8060.44M  free = 1155.56M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8451983933.44,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 21%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 5917  40.9  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 5918  34.1  0.5 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n 6036  27.0  0.2 /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService\n  988  25.0  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n  985  18.9  0.5 /System/Library/PrivateFrameworks/UVFSXPCService.framework/Versions/A/XPCServices/UVFSService.xpc/Contents/MacOS/UVFSService\n 6196  17.3  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6058  16.9  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6103  16.0  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P2_off",
+      "hooks": "off",
+      "process_order": 2,
+      "request_order": 1,
+      "pid": 6277,
+      "image_id": "000000000139",
+      "start_utc": "2026-11-02T11:52:32.017993+00:00",
+      "end_utc": "2026-11-02T11:53:28.356510+00:00",
+      "total_s": 56.33732254200004,
+      "output_tokens": 57,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": null,
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": 2612527103.999999,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T11:52:31.960313+00:00",
+        "pid": 6277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 14500773888,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 7168.00M  used = 6200.88M  free = 967.12M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 6502093946.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 18%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6277  30.0  1.9 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n  354   5.5  0.1 /usr/libexec/searchpartyd\n 6308   4.1  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 5918   1.8  0.3 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n  153   1.2  0.0 /usr/sbin/notifyd\n 5917   1.0  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 6298   1.0  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6251   0.9  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T11:53:28.371400+00:00",
+        "pid": 6277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16017014784,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8692.38M  free = 523.62M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 9114621050.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 21%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6277  53.9  1.5 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 5917  37.8  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 6387  23.0  0.1 /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService\n  988  20.0  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n 6406  17.9  0.2 /Applications/zoom.us.app/Contents/Library/LaunchAgents/ZoomUpdater.app/Contents/MacOS/ZoomUpdater\n 5918  16.6  0.5 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n  985  15.6  0.3 /System/Library/PrivateFrameworks/UVFSXPCService.framework/Versions/A/XPCServices/UVFSService.xpc/Contents/MacOS/UVFSService\n 6299  15.0  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P2_off",
+      "hooks": "off",
+      "process_order": 2,
+      "request_order": 2,
+      "pid": 6277,
+      "image_id": "000000000776",
+      "start_utc": "2026-11-02T11:53:28.982750+00:00",
+      "end_utc": "2026-11-02T11:54:48.147303+00:00",
+      "total_s": 79.16152575000024,
+      "output_tokens": 64,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": null,
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": -208666624.0,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T11:53:28.926415+00:00",
+        "pid": 6277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 16017014784,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8684.38M  free = 531.62M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 9106232442.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 21%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 5917  44.8  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 6387  23.4  0.1 /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService\n  988  22.0  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n 6379  18.6  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6419  18.6  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6389  18.5  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6391  17.9  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6404  17.8  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T11:54:48.151189+00:00",
+        "pid": 6277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16017195008,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8485.38M  free = 730.62M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8897565818.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 16%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6568  78.1  0.3 /System/Library/CoreServices/ReportCrash\n 6353  62.5  0.1 /usr/libexec/mobileassetd\n 6277  34.4  1.0 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n   91  19.8  0.1 /usr/libexec/logd\n   96  17.7  0.0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd\n 5917  12.3  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 5918   5.8  0.3 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n  510   3.0  0.1 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P2_off",
+      "hooks": "off",
+      "process_order": 2,
+      "request_order": 3,
+      "pid": 6277,
+      "image_id": "000000000802",
+      "start_utc": "2026-11-02T11:54:48.608696+00:00",
+      "end_utc": "2026-11-02T11:55:29.758876+00:00",
+      "total_s": 41.14997008299997,
+      "output_tokens": 53,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": null,
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": -340262911.99999905,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T11:54:48.551618+00:00",
+        "pid": 6277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 16017195008,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8453.38M  free = 762.62M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8864011386.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 16%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6353  63.4  0.1 /usr/libexec/mobileassetd\n 6568  59.7  0.3 /System/Library/CoreServices/ReportCrash\n 6277  20.0  1.2 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n   96  17.3  0.0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd\n   91  16.1  0.1 /usr/libexec/logd\n 5917  13.3  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n  494   5.9  0.2 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor\n 5918   5.4  0.3 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T11:55:29.761390+00:00",
+        "pid": 6277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16017195008,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8128.88M  free = 1087.12M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8523748474.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 23%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6632  11.7  0.4 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n 6631   9.4  0.3 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 6277   8.6  1.5 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n  988   6.4  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n 6724   5.9  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n  985   5.1  0.6 /System/Library/PrivateFrameworks/UVFSXPCService.framework/Versions/A/XPCServices/UVFSService.xpc/Contents/MacOS/UVFSService\n 6722   4.6  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6721   4.3  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P3_off",
+      "hooks": "off",
+      "process_order": 3,
+      "request_order": 1,
+      "pid": 6887,
+      "image_id": "000000000139",
+      "start_utc": "2026-11-02T11:58:07.498236+00:00",
+      "end_utc": "2026-11-02T11:59:03.296047+00:00",
+      "total_s": 55.797741792000124,
+      "output_tokens": 57,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": null,
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": 2363028930.5600004,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T11:58:07.381229+00:00",
+        "pid": 6887,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 14500741120,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 7168.00M  used = 5960.94M  free = 1207.06M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 6250498621.44,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 18%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6887  13.6  1.7 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 6830  13.4  0.1 /System/Library/PrivateFrameworks/StorageManagement.framework/PlugIns/ApplicationsStorageExtension.appex/Contents/MacOS/ApplicationsStorageExtension\n  198   5.1  0.1 /usr/libexec/airportd\n 7025   5.0  0.1 /usr/sbin/WirelessRadioManagerd\n 5501   4.7  0.4 /Applications/Visual Studio Code.app/Contents/Frameworks/Code Helper (Renderer).app/Contents/MacOS/Code Helper (Renderer)\n 7021   2.8  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n  310   2.7  0.0 /Library/SystemExtensions/695D5A54-04BE-4440-A8B4-ABA9F1D99CF1/com.cisco.anyconnect.macos.acsockext.systemextension/Contents/MacOS/com.cisco.anyconnect.macos.acsockext\n  633   2.5  0.1 /Applications/Visual Studio Code.app/Contents/Frameworks/Code Helper.app/Contents/MacOS/Code Helper",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T11:59:03.296695+00:00",
+        "pid": 6887,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16016982016,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8214.50M  free = 1001.50M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8613527552.0,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 18%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6887  69.6  1.2 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 6830  63.7  0.1 /System/Library/PrivateFrameworks/StorageManagement.framework/PlugIns/ApplicationsStorageExtension.appex/Contents/MacOS/ApplicationsStorageExtension\n 7051  21.3  0.5 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd\n 6795  20.1  0.1 /System/Library/PrivateFrameworks/StorageManagement.framework/PlugIns/StorageManagementService\n  494  11.5  0.2 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor\n  389   6.3  0.0 /usr/libexec/sysmond\n 6631   6.2  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n  158   4.9  0.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P3_off",
+      "hooks": "off",
+      "process_order": 3,
+      "request_order": 2,
+      "pid": 6887,
+      "image_id": "000000000776",
+      "start_utc": "2026-11-02T11:59:03.536100+00:00",
+      "end_utc": "2026-11-02T12:00:01.491666+00:00",
+      "total_s": 57.95596475000002,
+      "output_tokens": 64,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": null,
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": -370797445.1199999,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T11:59:03.489829+00:00",
+        "pid": 6887,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 16016982016,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8206.50M  free = 1009.50M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8605138944.0,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 18%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; finishing charge; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6830  74.2  0.1 /System/Library/PrivateFrameworks/StorageManagement.framework/PlugIns/ApplicationsStorageExtension.appex/Contents/MacOS/ApplicationsStorageExtension\n 6887  49.0  1.5 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 7051  15.2  0.6 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd\n 6795  12.6  0.1 /System/Library/PrivateFrameworks/StorageManagement.framework/PlugIns/StorageManagementService\n  494   7.1  0.2 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor\n 6631   5.7  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 7058   4.8  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n  158   4.3  0.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T12:00:01.491878+00:00",
+        "pid": 6887,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16017162240,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 7852.88M  free = 1363.12M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8234341498.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 17%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 6631  17.0  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 6887  16.3  1.1 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 7101  13.6  0.3 /System/Library/CoreServices/ReportCrash\n  988  12.6  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n 7109  11.2  0.3 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod\n  985  10.6  0.2 /System/Library/PrivateFrameworks/UVFSXPCService.framework/Versions/A/XPCServices/UVFSService.xpc/Contents/MacOS/UVFSService\n 7083   6.5  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7085   6.5  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P3_off",
+      "hooks": "off",
+      "process_order": 3,
+      "request_order": 3,
+      "pid": 6887,
+      "image_id": "000000000802",
+      "start_utc": "2026-11-02T12:00:01.695070+00:00",
+      "end_utc": "2026-11-02T12:00:46.162667+00:00",
+      "total_s": 44.467648708999604,
+      "output_tokens": 53,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": null,
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": -157097656.3199997,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T12:00:01.646608+00:00",
+        "pid": 6887,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 16017162240,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 7836.88M  free = 1379.12M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8217564282.88,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 18%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 7101  35.3  0.4 /System/Library/CoreServices/ReportCrash\n 6887  19.8  1.3 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 7109  12.9  0.3 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod\n 6631  12.1  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n  988   8.7  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n  985   7.3  0.2 /System/Library/PrivateFrameworks/UVFSXPCService.framework/Versions/A/XPCServices/UVFSService.xpc/Contents/MacOS/UVFSService\n 7104   6.4  0.1 /usr/libexec/mobileassetd\n 7085   5.1  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T12:00:46.164494+00:00",
+        "pid": 6887,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16017162240,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 8192.00M  used = 7687.06M  free = 504.94M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8060466626.56,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 22%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 7255  51.6  0.2 /usr/libexec/replayd\n 6631  19.9  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 7244  14.0  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7254  13.2  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n  988  13.1  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n 7248  12.2  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7222  11.8  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7249  11.7  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P4_on",
+      "hooks": "on",
+      "process_order": 4,
+      "request_order": 1,
+      "pid": 7277,
+      "image_id": "000000000139",
+      "start_utc": "2026-11-02T12:03:19.285941+00:00",
+      "end_utc": "2026-11-02T12:04:17.043560+00:00",
+      "total_s": 57.757691292000345,
+      "output_tokens": 57,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": {
+        "image_preprocessing": 0.2020272500003557,
+        "vision_encoder": 5.3228185830002985,
+        "multimodal_projection": 0.060194582000804076,
+        "llm_prefill": 2.272875125999235,
+        "token_generation": 49.89977575099965
+      },
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": 1898771906.5600004,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T12:03:19.223412+00:00",
+        "pid": 7277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 14500708352,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 7168.00M  used = 5977.44M  free = 1190.56M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 6267800125.44,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 16%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 7277  27.7  2.0 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 7231   3.6  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7246   2.8  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n  494   1.9  0.2 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor\n  158   1.7  0.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 6631   1.2  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n  497   1.1  0.6 /Applications/ChatGPT.app/Contents/MacOS/ChatGPT\n  988   1.0  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T12:04:17.046004+00:00",
+        "pid": 7277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16016949248,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 8192.00M  used = 7788.25M  free = 403.75M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8166572032.0,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 17%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 7277  59.8  1.5 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 7335  12.4  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7350  11.1  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7243  11.0  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7249  11.0  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7353  11.0  0.2 /System/Library/CoreServices/Siri.app/Contents/MacOS/Siri\n 6631  10.9  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 7306  10.6  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P4_on",
+      "hooks": "on",
+      "process_order": 4,
+      "request_order": 2,
+      "pid": 7277,
+      "image_id": "000000000776",
+      "start_utc": "2026-11-02T12:04:17.219281+00:00",
+      "end_utc": "2026-11-02T12:05:22.267916+00:00",
+      "total_s": 65.04908954200073,
+      "output_tokens": 64,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": {
+        "image_preprocessing": 0.1678188340001725,
+        "vision_encoder": 10.583293916999537,
+        "multimodal_projection": 0.07361312499961059,
+        "llm_prefill": 2.577319875000285,
+        "token_generation": 51.647043791001124
+      },
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": 413862461.4399996,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T12:04:17.174038+00:00",
+        "pid": 7277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 16016949248,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 8192.00M  used = 7772.25M  free = 419.75M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8149794816.0,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 17%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 7277  46.7  1.7 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 7355  16.9  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 6631  11.4  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 7335  10.0  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7309   9.6  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7249   9.5  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n  988   9.1  0.0 /System/Library/PrivateFrameworks/FSKit.framework/fskitd\n 7247   9.1  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T12:05:22.268525+00:00",
+        "pid": 7277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16017195008,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8166.94M  free = 1049.06M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8563657277.44,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 20%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": "   96  65.0  0.0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd\n 7277  53.0  1.1 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 7527  29.2  0.1 /usr/libexec/pkd\n 7526  24.5  0.1 /usr/libexec/networkserviceproxy\n 7528  18.4  0.2 /System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd\n 2426  12.9  0.0 /usr/libexec/containermanagerd\n 7529  11.6  0.1 /System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf\n 7514  11.1  0.3 /System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistantd",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    },
+    {
+      "run_id": "P4_on",
+      "hooks": "on",
+      "process_order": 4,
+      "request_order": 3,
+      "pid": 7277,
+      "image_id": "000000000802",
+      "start_utc": "2026-11-02T12:05:22.661096+00:00",
+      "end_utc": "2026-11-02T12:05:59.406946+00:00",
+      "total_s": 36.74588604100063,
+      "output_tokens": 53,
+      "same_output_ids": true,
+      "same_inputs_including_cpu_digests": true,
+      "processor_digests_available": true,
+      "stage_fields_valid": true,
+      "stages_seconds": {
+        "image_preprocessing": 0.1276947910000672,
+        "vision_encoder": 6.988511292000112,
+        "multimodal_projection": 0.09552016599900526,
+        "llm_prefill": 2.2633899590009605,
+        "token_generation": 27.270769833000486
+      },
+      "memory_sample_interval_ms": 10.0,
+      "system_swap_delta_bytes": -598673981.4399996,
+      "before_request": {
+        "label": "before_request",
+        "timestamp_utc": "2026-11-02T12:05:22.565132+00:00",
+        "pid": 7277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4493572864,
+          "driver_allocated_bytes": 16017195008,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 9216.00M  used = 8134.94M  free = 1081.06M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 8530102845.44,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 20%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": "   96  64.1  0.0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd\n 7277  31.5  1.4 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 7526  16.2  0.1 /usr/libexec/networkserviceproxy\n 7527  12.0  0.1 /usr/libexec/pkd\n 7539  11.3  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7540  11.2  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7541  11.2  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7528  10.1  0.2 /System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd",
+          "stderr": ""
+        }
+      },
+      "after_request": {
+        "label": "after_request",
+        "timestamp_utc": "2026-11-02T12:05:59.407331+00:00",
+        "pid": 7277,
+        "inside_request_timing": false,
+        "mps": {
+          "tensor_allocated_bytes": 4520503808,
+          "driver_allocated_bytes": 16017195008,
+          "recommended_working_set_bytes": 11453251584
+        },
+        "swap": {
+          "returncode": 0,
+          "stdout": "vm.swapusage: total = 8192.00M  used = 7564.00M  free = 628.00M  (encrypted)",
+          "stderr": ""
+        },
+        "swap_used_bytes": 7931428864.0,
+        "memory_pressure": {
+          "returncode": 0,
+          "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 23%",
+          "stderr": ""
+        },
+        "power": {
+          "returncode": 0,
+          "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=6881379)\t100%; charged; 0:00 remaining present: true",
+          "stderr": ""
+        },
+        "power_settings": {
+          "returncode": 0,
+          "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         180\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10",
+          "stderr": ""
+        },
+        "top_cpu_processes": {
+          "returncode": 0,
+          "stdout": " 7587  93.8  0.3 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod\n 7629  14.7  0.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7277  11.0  1.6 /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/bin/python\n 6631  10.6  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds\n 7574   9.3  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7571   7.3  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7609   7.0  0.2 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n 7625   6.6  0.2 /System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent",
+          "stderr": ""
+        }
+      },
+      "inference_mode_enabled": true,
+      "output_requires_grad": false,
+      "measurement_checks_pass": true
+    }
+  ],
+  "controls": [
+    {
+      "run_id": "P1_on",
+      "different_control_fields": [],
+      "missing_control_fields": [],
+      "workload_pass": true,
+      "sample_order_pass": true,
+      "hook_audit_pass": true,
+      "hook_audit": {
+        "stage_timer_hook_count": 10,
+        "modules_with_forward_hooks": [
+          {
+            "module": "<root>",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          },
+          {
+            "module": "model.vision_model",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          },
+          {
+            "module": "model.connector",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          },
+          {
+            "module": "model.text_model",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          },
+          {
+            "module": "lm_head",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          }
+        ],
+        "global_forward_pre_hooks": 0,
+        "global_forward_hooks": 0,
+        "diagnostic_per_token_instrumentation": false,
+        "note": "This inventory adds no forward instrumentation. OFF excludes ModuleTimer hooks and their module synchronizations."
+      },
+      "software_matches": true,
+      "lifecycle": {
+        "model_loading_start_utc": "2026-11-02T11:44:33.358084+00:00",
+        "model_loading_end_utc": "2026-11-02T11:46:29.773889+00:00",
+        "warmup_start_utc": "2026-11-02T11:46:30.001616+00:00",
+        "warmup_end_utc": "2026-11-02T11:46:48.580321+00:00",
+        "measurements_start_utc": "2026-11-02T11:46:48.631477+00:00",
+        "measurements_end_utc": "2026-11-02T11:49:58.918379+00:00"
+      },
+      "system": {
+        "physical_memory_bytes": 17179869184,
+        "physical_memory_probe": {
+          "returncode": 0,
+          "stdout": "17179869184",
+          "stderr": ""
+        },
+        "platform": "macOS-14.1.1-arm64-arm-64bit",
+        "macos_version": "14.1.1",
+        "kernel_release": "23.1.0",
+        "machine": "arm64"
+      },
+      "phase_order_pass": true,
+      "warmup_pass": true
+    },
+    {
+      "run_id": "P2_off",
+      "different_control_fields": [],
+      "missing_control_fields": [],
+      "workload_pass": true,
+      "sample_order_pass": true,
+      "hook_audit_pass": true,
+      "hook_audit": {
+        "stage_timer_hook_count": 0,
+        "modules_with_forward_hooks": [],
+        "global_forward_pre_hooks": 0,
+        "global_forward_hooks": 0,
+        "diagnostic_per_token_instrumentation": false,
+        "note": "This inventory adds no forward instrumentation. OFF excludes ModuleTimer hooks and their module synchronizations."
+      },
+      "software_matches": true,
+      "lifecycle": {
+        "model_loading_start_utc": "2026-11-02T11:50:39.720792+00:00",
+        "model_loading_end_utc": "2026-11-02T11:52:16.954676+00:00",
+        "warmup_start_utc": "2026-11-02T11:52:17.097383+00:00",
+        "warmup_end_utc": "2026-11-02T11:52:31.903829+00:00",
+        "measurements_start_utc": "2026-11-02T11:52:31.959985+00:00",
+        "measurements_end_utc": "2026-11-02T11:55:29.964622+00:00"
+      },
+      "system": {
+        "physical_memory_bytes": 17179869184,
+        "physical_memory_probe": {
+          "returncode": 0,
+          "stdout": "17179869184",
+          "stderr": ""
+        },
+        "platform": "macOS-14.1.1-arm64-arm-64bit",
+        "macos_version": "14.1.1",
+        "kernel_release": "23.1.0",
+        "machine": "arm64"
+      },
+      "phase_order_pass": true,
+      "warmup_pass": true
+    },
+    {
+      "run_id": "P3_off",
+      "different_control_fields": [],
+      "missing_control_fields": [],
+      "workload_pass": true,
+      "sample_order_pass": true,
+      "hook_audit_pass": true,
+      "hook_audit": {
+        "stage_timer_hook_count": 0,
+        "modules_with_forward_hooks": [],
+        "global_forward_pre_hooks": 0,
+        "global_forward_hooks": 0,
+        "diagnostic_per_token_instrumentation": false,
+        "note": "This inventory adds no forward instrumentation. OFF excludes ModuleTimer hooks and their module synchronizations."
+      },
+      "software_matches": true,
+      "lifecycle": {
+        "model_loading_start_utc": "2026-11-02T11:56:10.051953+00:00",
+        "model_loading_end_utc": "2026-11-02T11:57:52.485183+00:00",
+        "warmup_start_utc": "2026-11-02T11:57:52.623521+00:00",
+        "warmup_end_utc": "2026-11-02T11:58:07.251906+00:00",
+        "measurements_start_utc": "2026-11-02T11:58:07.380893+00:00",
+        "measurements_end_utc": "2026-11-02T12:00:46.315812+00:00"
+      },
+      "system": {
+        "physical_memory_bytes": 17179869184,
+        "physical_memory_probe": {
+          "returncode": 0,
+          "stdout": "17179869184",
+          "stderr": ""
+        },
+        "platform": "macOS-14.1.1-arm64-arm-64bit",
+        "macos_version": "14.1.1",
+        "kernel_release": "23.1.0",
+        "machine": "arm64"
+      },
+      "phase_order_pass": true,
+      "warmup_pass": true
+    },
+    {
+      "run_id": "P4_on",
+      "different_control_fields": [],
+      "missing_control_fields": [],
+      "workload_pass": true,
+      "sample_order_pass": true,
+      "hook_audit_pass": true,
+      "hook_audit": {
+        "stage_timer_hook_count": 10,
+        "modules_with_forward_hooks": [
+          {
+            "module": "<root>",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          },
+          {
+            "module": "model.vision_model",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          },
+          {
+            "module": "model.connector",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          },
+          {
+            "module": "model.text_model",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          },
+          {
+            "module": "lm_head",
+            "pre": 1,
+            "post": 1,
+            "stage_timer_hooks": 2
+          }
+        ],
+        "global_forward_pre_hooks": 0,
+        "global_forward_hooks": 0,
+        "diagnostic_per_token_instrumentation": false,
+        "note": "This inventory adds no forward instrumentation. OFF excludes ModuleTimer hooks and their module synchronizations."
+      },
+      "software_matches": true,
+      "lifecycle": {
+        "model_loading_start_utc": "2026-11-02T12:01:28.688651+00:00",
+        "model_loading_end_utc": "2026-11-02T12:03:03.989429+00:00",
+        "warmup_start_utc": "2026-11-02T12:03:04.122510+00:00",
+        "warmup_end_utc": "2026-11-02T12:03:19.134901+00:00",
+        "measurements_start_utc": "2026-11-02T12:03:19.222967+00:00",
+        "measurements_end_utc": "2026-11-02T12:05:59.541785+00:00"
+      },
+      "system": {
+        "physical_memory_bytes": 17179869184,
+        "physical_memory_probe": {
+          "returncode": 0,
+          "stdout": "17179869184",
+          "stderr": ""
+        },
+        "platform": "macOS-14.1.1-arm64-arm-64bit",
+        "macos_version": "14.1.1",
+        "kernel_release": "23.1.0",
+        "machine": "arm64"
+      },
+      "phase_order_pass": true,
+      "warmup_pass": true
+    }
+  ],
+  "serial_wait_checks": [
+    {
+      "previous": "P1_on",
+      "next": "P2_off",
+      "gap_seconds": 30.04066070800036,
+      "serial_wait_pass": true
+    },
+    {
+      "previous": "P2_off",
+      "next": "P3_off",
+      "gap_seconds": 30.064985166000042,
+      "serial_wait_pass": true
+    },
+    {
+      "previous": "P3_off",
+      "next": "P4_on",
+      "gap_seconds": 30.026445624999724,
+      "serial_wait_pass": true
+    }
+  ],
+  "same_image_contrasts": [
+    {
+      "image_id": "000000000139",
+      "chronological_total_s": [
+        74.59306483299997,
+        56.33732254200004,
+        55.797741792000124,
+        57.757691292000345
+      ],
+      "on2_minus_on1_s": -16.835373540999626,
+      "off2_minus_off1_s": -0.5395807499999137,
+      "on1_minus_off1_s": 18.255742290999933,
+      "on2_minus_off2_s": 1.9599495000002207,
+      "on_mean_minus_off_mean_s": 10.107845895500077
+    },
+    {
+      "image_id": "000000000776",
+      "chronological_total_s": [
+        76.87044341699993,
+        79.16152575000024,
+        57.95596475000002,
+        65.04908954200073
+      ],
+      "on2_minus_on1_s": -11.821353874999204,
+      "off2_minus_off1_s": -21.205561000000216,
+      "on1_minus_off1_s": -2.291082333000304,
+      "on2_minus_off2_s": 7.093124792000708,
+      "on_mean_minus_off_mean_s": 2.401021229500202
+    },
+    {
+      "image_id": "000000000802",
+      "chronological_total_s": [
+        37.940874500000064,
+        41.14997008299997,
+        44.467648708999604,
+        36.74588604100063
+      ],
+      "on2_minus_on1_s": -1.1949884589994326,
+      "off2_minus_off1_s": 3.3176786259996334,
+      "on1_minus_off1_s": -3.2090955829999075,
+      "on2_minus_off2_s": -7.7217626679989735,
+      "on_mean_minus_off_mean_s": -5.4654291254994405
+    }
+  ],
+  "interpretation": "Inspect both ON replicates, both OFF replicates and adjacent opposite-condition contrasts by image. Two replicates per condition cannot establish a stable causal effect or explain the full historical anomaly. System-wide swap changes are context, not request-specific swap I/O. If contrasts disagree or follow time/state, append a separate reversed BAAB block (OFF-ON-ON-OFF) under matching conditions; do not auto-expand."
+}

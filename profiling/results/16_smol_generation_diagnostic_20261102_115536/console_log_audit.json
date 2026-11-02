@@ -1,0 +1,16 @@
+[
+  {
+    "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/15_three_model_sweeps_20261031_153748/smol_2_2b/sweep/resolution_cap_384.log",
+    "available": true,
+    "order_matches_json": true,
+    "rounded_timings_and_tokens_match": true,
+    "warning_lines": []
+  },
+  {
+    "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/15_three_model_sweeps_20261031_153748/smol_2_2b/sweep/generation_cap_64.log",
+    "available": true,
+    "order_matches_json": true,
+    "rounded_timings_and_tokens_match": true,
+    "warning_lines": []
+  }
+]

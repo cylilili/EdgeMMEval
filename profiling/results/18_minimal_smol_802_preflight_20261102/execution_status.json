@@ -1,0 +1,6 @@
+{
+  "executed": false,
+  "time_utc": "2026-11-02T12:30:46.196266+00:00",
+  "mps_available": false,
+  "reason": "Execution was not requested or MPS is unavailable; no inference timings were collected."
+}

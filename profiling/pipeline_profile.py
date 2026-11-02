@@ -74,6 +74,13 @@ def build_parser():
         default="on",
         help="Enable or disable stage timing hooks (default: on)",
     )
+    parser.add_argument("--diagnostic-recording", action="store_true",
+                        help="Record request metadata and OS snapshots outside request timing")
+    parser.add_argument("--request-repeats", type=int, default=1,
+                        help="Repeat the image list within one process (default: 1)")
+    parser.add_argument("--run-id", default=None)
+    parser.add_argument("--diagnostic-input-digests", action="store_true",
+                        help="Hash retained CPU processor tensors after timing; requires diagnostic recording")
     return parser
 
 
@@ -99,6 +106,10 @@ def collect_image_paths(args, parser):
         parser.error("--max-image-side must be nonnegative")
     if args.memory_sample_interval_ms <= 0:
         parser.error("--memory-sample-interval-ms must be positive")
+    if args.request_repeats < 1:
+        parser.error("--request-repeats must be positive")
+    if args.diagnostic_input_digests and not args.diagnostic_recording:
+        parser.error("--diagnostic-input-digests requires --diagnostic-recording")
     return image_paths[:args.max_images]
 
 
@@ -229,6 +240,27 @@ class ModuleTimer:
         self.durations_seconds.append(duration)
         self.call_count += 1
         self.started_at = None
+
+
+def audit_stage_hooks(model, enabled):
+    """Inventory all registered module hooks without running or wrapping forwards."""
+    modules = []
+    stage_count = 0
+    for name, module in model.named_modules():
+        hooks = [*module._forward_pre_hooks.values(), *module._forward_hooks.values()]
+        timers = sum(isinstance(getattr(hook, "__self__", None), ModuleTimer) for hook in hooks)
+        stage_count += timers
+        if hooks:
+            modules.append({"module": name or "<root>", "pre": len(module._forward_pre_hooks),
+                            "post": len(module._forward_hooks), "stage_timer_hooks": timers})
+    if not enabled and stage_count:
+        raise RuntimeError("OFF unexpectedly contains stage timing hooks")
+    import torch.nn.modules.module as registry
+    return {"stage_timer_hook_count": stage_count, "modules_with_forward_hooks": modules,
+            "global_forward_pre_hooks": len(registry._global_forward_pre_hooks),
+            "global_forward_hooks": len(registry._global_forward_hooks),
+            "diagnostic_per_token_instrumentation": False,
+            "note": "This inventory adds no forward instrumentation. OFF excludes ModuleTimer hooks and their module synchronizations."}
 
 
 def calculate_preprocessing_stage(started_at, synchronize):
@@ -487,6 +519,10 @@ def main():
             torch.mps.synchronize()
 
     # Model loading and hook setup
+    if args.diagnostic_recording:
+        from diagnostic_capture import digest, input_metadata, model_metadata, snapshot, system_metadata, utc_now
+        import os
+        lifecycle = {"model_loading_start_utc": utc_now()}
     print(f"Loading {args.model_id} on {device} ({dtype}). First use downloads weights.", flush=True)
     start = time.perf_counter()
     processor = AutoProcessor.from_pretrained(args.model_id, local_files_only=args.local_files_only)
@@ -506,6 +542,22 @@ def main():
         print("Moving model from CPU to MPS; this can use substantial unified memory.", flush=True)
         model = model.to(device)
     model.eval()
+
+    diagnostic_record = None
+    if args.diagnostic_recording:
+        synchronize()
+        lifecycle["model_loading_end_utc"] = utc_now()
+        diagnostic_record = model_metadata(model, processor, args.max_new_tokens)
+        diagnostic_record["lifecycle"] = lifecycle
+        diagnostic_record["system"] = system_metadata()
+        diagnostic_record["memory_sample_interval_ms"] = args.memory_sample_interval_ms
+        diagnostic_record["input_digests_enabled"] = args.diagnostic_input_digests
+        diagnostic_record["run_id"] = args.run_id
+        diagnostic_record["process_id"] = os.getpid()
+        diagnostic_record["pipeline_source_sha256"] = digest(Path(__file__).read_bytes())
+        diagnostic_record["capture_source_sha256"] = digest(Path(__file__).with_name("diagnostic_capture.py").read_bytes())
+        diagnostic_record["image_sha256"] = {p.stem: digest(p.read_bytes()) for p in image_paths}
+        diagnostic_record["snapshots"] = [snapshot(torch, device, "after_model_load")]
 
 
     # Select the modules used by the timing hooks.
@@ -600,6 +652,14 @@ def main():
 
     synchronize()
     load_s = time.perf_counter() - start
+    if args.diagnostic_recording:
+        diagnostic_record["all_module_hook_audit"] = audit_stage_hooks(model, args.stage_profiling == "on")
+        diagnostic_record["hook_inventory"] = {
+            name: {"pre": len(module._forward_pre_hooks), "post": len(module._forward_hooks)}
+            for name, module in [("model", model), ("vision", visual_module),
+                                 ("language", language_module), ("lm_head", model.lm_head),
+                                 *[(f"projection_{j}", m) for j, m in enumerate(merger_modules)]]
+        }
     print(f"Model loaded in {load_s:.1f}s. Preparing image...", flush=True)
 
     prompt = prompt_for_task(args.task)
@@ -707,9 +767,17 @@ def main():
         return {}
 
     # Single-image preprocessing, generation, and stage decomposition
-    def run_one(path: Path, measured: bool):
+    def run_one(path: Path, measured: bool, execution_index=0, repeat_index=0):
+        extra = {}
+        if args.diagnostic_recording:
+            extra = {"run_id": args.run_id, "process_id": os.getpid(),
+                     "image_id": path.stem, "execution_index": execution_index,
+                     "repeat_index": repeat_index, "is_warmup": not measured,
+                     "before_request": snapshot(torch, device, "before_request")}
         synchronize()
         memory_tracker = start_memory_tracking()
+        if args.diagnostic_recording:
+            extra["timed_start_utc"] = utc_now()
         total_start = time.perf_counter()
         preprocessing_start = total_start
 
@@ -727,7 +795,10 @@ def main():
             inputs = processor.apply_chat_template(
                 messages, tokenize=True, add_generation_prompt=True,
                 return_dict=True, return_tensors="pt",
-            ).to(device)
+            )
+            # Retain CPU references only; hash them outside the timed interval.
+            processor_cpu_inputs = dict(inputs) if args.diagnostic_input_digests else None
+            inputs = inputs.to(device)
             if "pixel_values" in inputs:
                 inputs["pixel_values"] = inputs["pixel_values"].to(dtype=dtype)
 
@@ -745,6 +816,8 @@ def main():
 
             input_tokens = inputs["input_ids"].shape[-1]
             with torch.inference_mode():
+                if args.diagnostic_recording:
+                    extra["inference_mode_enabled"] = torch.is_inference_mode_enabled()
                 output = model.generate(**inputs, max_new_tokens=args.max_new_tokens, do_sample=False)
 
             generated = output[0, input_tokens:]
@@ -759,6 +832,8 @@ def main():
 
             synchronize()
             elapsed_s = time.perf_counter() - total_start
+            if args.diagnostic_recording:
+                extra["timed_end_utc"] = utc_now()
 
             stages_seconds = None
             stage_diagnostics = None
@@ -778,6 +853,15 @@ def main():
 
         finally:
             memory = stop_memory_tracking(memory_tracker)
+        if args.diagnostic_recording:
+            extra["after_request"] = snapshot(torch, device, "after_request")
+            before = extra["before_request"]["swap_used_bytes"]
+            after = extra["after_request"]["swap_used_bytes"]
+            extra["system_swap_delta_bytes"] = after - before if before is not None and after is not None else None
+            extra["inputs"] = input_metadata(inputs, processor_cpu_inputs)
+            extra["generated_token_ids"] = generated.detach().cpu().tolist()
+            extra["output_requires_grad"] = output.requires_grad
+            extra["cache_note"] = "No cache is supplied by the caller or retained in the returned record."
         memory_after = {
             key.removeprefix("after_"): value
             for key, value in memory.items()
@@ -795,17 +879,27 @@ def main():
             **empty_answer_diagnostics,
             "memory": memory, "memory_after": memory_after,
             "measured": measured,
+            **({"diagnostic": extra} if args.diagnostic_recording else {}),
         }
 
     # Warm-up, measured runs, and output
     if not args.no_warmup:
+        if args.diagnostic_recording:
+            lifecycle["warmup_start_utc"] = utc_now()
         print(f"Warm-up: {image_paths[0]}", flush=True)
-        run_one(image_paths[0], measured=False)
+        warmup_record = run_one(image_paths[0], measured=False)
+        if args.diagnostic_recording:
+            lifecycle["warmup_end_utc"] = utc_now()
+            diagnostic_record["warmup"] = warmup_record
+            diagnostic_record["snapshots"].append(snapshot(torch, device, "after_warmup"))
 
     per_image = []
-    for i, path in enumerate(image_paths, 1):
-        print(f"Measuring image {i}/{len(image_paths)}: {path}", flush=True)
-        item = run_one(path, measured=True)
+    if args.diagnostic_recording:
+        lifecycle["measurements_start_utc"] = utc_now()
+    for i, path in enumerate(image_paths * args.request_repeats, 1):
+        print(f"Measuring image {i}/{len(image_paths) * args.request_repeats}: {path}", flush=True)
+        item = run_one(path, measured=True, execution_index=i,
+                       repeat_index=(i - 1) // len(image_paths) + 1)
         per_image.append(item)
         memory_text = ""
         if "peak_driver_allocated_mb" in item["memory"]:
@@ -819,6 +913,8 @@ def main():
             flush=True,
         )
 
+    if args.diagnostic_recording:
+        lifecycle["measurements_end_utc"] = utc_now()
     summary = summarize_measurements(per_image)
 
     record = {
@@ -832,6 +928,7 @@ def main():
         "warmup": not args.no_warmup, "summary": summary,
         "images": per_image, "environment": environment,
         "stage_profiling": args.stage_profiling,
+        **({"diagnostic": diagnostic_record} if args.diagnostic_recording else {}),
     }
     print(json.dumps(record, indent=2, ensure_ascii=False))
     if args.output:

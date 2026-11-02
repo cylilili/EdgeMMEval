@@ -1,0 +1,8 @@
+{
+  "executed": false,
+  "complete": false,
+  "time_utc": "2026-11-02T11:43:20.141791+00:00",
+  "preflight_stdout": "{\"mps_available\": false, \"torch\": \"2.10.0\"}\n",
+  "preflight_stderr": "",
+  "reason": "MPS unavailable. No worker was started; plan and CPU validation are not MPS measurements."
+}
