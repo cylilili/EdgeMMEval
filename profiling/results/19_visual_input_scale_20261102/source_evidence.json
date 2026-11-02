@@ -1,0 +1,189 @@
+[
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/PIL/Image.py",
+    "function": "Image.thumbnail",
+    "line": 2829,
+    "end_line": 2913,
+    "file_sha256": "04af3f2db7ffdd61e829fa7aa8f5481d394a0a4129a8fd8aa5b13908928fcd6d"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/image_processing_smolvlm.py",
+    "function": "_resize_output_size_rescale_to_max_len",
+    "line": 74,
+    "end_line": 108,
+    "file_sha256": "d0ca0e61e9e8584b283bf1c0541b69f4185343758adf590dd0d39d9e62b088ae"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/image_processing_smolvlm.py",
+    "function": "SmolVLMImageProcessor.__init__",
+    "line": 311,
+    "end_line": 339,
+    "file_sha256": "d0ca0e61e9e8584b283bf1c0541b69f4185343758adf590dd0d39d9e62b088ae"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/image_processing_smolvlm.py",
+    "function": "SmolVLMImageProcessor.resize_for_vision_encoder",
+    "line": 477,
+    "end_line": 514,
+    "file_sha256": "d0ca0e61e9e8584b283bf1c0541b69f4185343758adf590dd0d39d9e62b088ae"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/image_processing_smolvlm.py",
+    "function": "SmolVLMImageProcessor.split_image",
+    "line": 398,
+    "end_line": 475,
+    "file_sha256": "d0ca0e61e9e8584b283bf1c0541b69f4185343758adf590dd0d39d9e62b088ae"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/image_processing_smolvlm.py",
+    "function": "SmolVLMImageProcessor.pad",
+    "line": 543,
+    "end_line": 617,
+    "file_sha256": "d0ca0e61e9e8584b283bf1c0541b69f4185343758adf590dd0d39d9e62b088ae"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/image_processing_smolvlm.py",
+    "function": "SmolVLMImageProcessor.preprocess",
+    "line": 619,
+    "end_line": 868,
+    "file_sha256": "d0ca0e61e9e8584b283bf1c0541b69f4185343758adf590dd0d39d9e62b088ae"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/processing_smolvlm.py",
+    "function": "SmolVLMProcessor.__init__",
+    "line": 116,
+    "end_line": 144,
+    "file_sha256": "ad74596656de33935f46727ec2827d4bf116575c1e4a231b0c115a2f44b039e7"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/processing_smolvlm.py",
+    "function": "SmolVLMProcessor.__call__",
+    "line": 211,
+    "end_line": 289,
+    "file_sha256": "ad74596656de33935f46727ec2827d4bf116575c1e4a231b0c115a2f44b039e7"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/modeling_smolvlm.py",
+    "function": "SmolVLMModel.get_image_features",
+    "line": 529,
+    "end_line": 583,
+    "file_sha256": "61de09624059e22766487e4ac8c2eb032eeefdcf4b19fe4962bcc2de5aa99ddf"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/modeling_smolvlm.py",
+    "function": "SmolVLMVisionEmbeddings.forward",
+    "line": 97,
+    "end_line": 140,
+    "file_sha256": "61de09624059e22766487e4ac8c2eb032eeefdcf4b19fe4962bcc2de5aa99ddf"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/modeling_smolvlm.py",
+    "function": "eager_attention_forward",
+    "line": 143,
+    "end_line": 163,
+    "file_sha256": "61de09624059e22766487e4ac8c2eb032eeefdcf4b19fe4962bcc2de5aa99ddf"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/modeling_smolvlm.py",
+    "function": "SmolVLMConnector.pixel_shuffle",
+    "line": 437,
+    "end_line": 446,
+    "file_sha256": "61de09624059e22766487e4ac8c2eb032eeefdcf4b19fe4962bcc2de5aa99ddf"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/smolvlm/modeling_smolvlm.py",
+    "function": "SmolVLMModel.inputs_merger",
+    "line": 487,
+    "end_line": 527,
+    "file_sha256": "61de09624059e22766487e4ac8c2eb032eeefdcf4b19fe4962bcc2de5aa99ddf"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py",
+    "function": "smart_resize",
+    "line": 74,
+    "end_line": 100,
+    "file_sha256": "218ff9374af6f9c3c3b0e0ca89d2c21308bd1043bf65c8386d658902caf88457"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl_fast.py",
+    "function": "Qwen2VLImageProcessorFast.__init__",
+    "line": 68,
+    "end_line": 83,
+    "file_sha256": "78c451e9ce15613491928979e1b78df02dbc68aba377f2e2bb464d7ac2f71aa0"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl_fast.py",
+    "function": "Qwen2VLImageProcessorFast._preprocess",
+    "line": 137,
+    "end_line": 228,
+    "file_sha256": "78c451e9ce15613491928979e1b78df02dbc68aba377f2e2bb464d7ac2f71aa0"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen3_vl/processing_qwen3_vl.py",
+    "function": "Qwen3VLProcessor.__call__",
+    "line": 78,
+    "end_line": 188,
+    "file_sha256": "19a94c048293161fa63362ee3660e73c5a77c0dc3ce5871697a346827a1ccd41"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py",
+    "function": "Qwen3VLVisionPatchEmbed.forward",
+    "line": 82,
+    "end_line": 88,
+    "file_sha256": "1cca79de90b8d7f762160388c184c95b80a8ad3a18e30fb4311c7b7b16ed0e4c"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py",
+    "function": "Qwen3VLVisionModel.forward",
+    "line": 761,
+    "end_line": 819,
+    "file_sha256": "1cca79de90b8d7f762160388c184c95b80a8ad3a18e30fb4311c7b7b16ed0e4c"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py",
+    "function": "Qwen3VLVisionAttention.forward",
+    "line": 195,
+    "end_line": 261,
+    "file_sha256": "1cca79de90b8d7f762160388c184c95b80a8ad3a18e30fb4311c7b7b16ed0e4c"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py",
+    "function": "Qwen3VLVisionPatchMerger.forward",
+    "line": 117,
+    "end_line": 120,
+    "file_sha256": "1cca79de90b8d7f762160388c184c95b80a8ad3a18e30fb4311c7b7b16ed0e4c"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py",
+    "function": "Qwen3VLModel.get_image_features",
+    "line": 1084,
+    "end_line": 1107,
+    "file_sha256": "1cca79de90b8d7f762160388c184c95b80a8ad3a18e30fb4311c7b7b16ed0e4c"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py",
+    "function": "Qwen3VLTextModel._deepstack_process",
+    "line": 943,
+    "end_line": 951,
+    "file_sha256": "1cca79de90b8d7f762160388c184c95b80a8ad3a18e30fb4311c7b7b16ed0e4c"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/env-profile312/lib/python3.12/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py",
+    "function": "Qwen3VLModel.forward",
+    "line": 1187,
+    "end_line": 1291,
+    "file_sha256": "1cca79de90b8d7f762160388c184c95b80a8ad3a18e30fb4311c7b7b16ed0e4c"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pipeline_profile.py",
+    "function": "main.run_one",
+    "line": 789,
+    "file_sha256": "48d8733386bc5b9e99f2bd25d78381e81f8eb3610e03635a7ae010531a341c12"
+  },
+  {
+    "file": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pipeline_profile.py",
+    "function": "main.run_one",
+    "line": 795,
+    "file_sha256": "48d8733386bc5b9e99f2bd25d78381e81f8eb3610e03635a7ae010531a341c12"
+  }
+]

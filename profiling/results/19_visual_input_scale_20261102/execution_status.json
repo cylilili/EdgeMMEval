@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "time_utc": "2026-11-02T12:57:55.828567+00:00",
+  "models": 3,
+  "images_per_model": 10,
+  "conditions": [
+    "Original",
+    "768 cap",
+    "384 cap"
+  ],
+  "records": 90,
+  "processor_executions": 60,
+  "identical_768_inputs_reused": 30,
+  "model_weights_loaded": false,
+  "model_forward_executed": false,
+  "generation_executed": false,
+  "latency_benchmark_executed": false
+}

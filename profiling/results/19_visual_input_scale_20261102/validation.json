@@ -1,0 +1,372 @@
+[
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000139",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.36923076923076925,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000285",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.36666666666666664,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000632",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.36,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000724",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.5625,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000776",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.36923076923076925,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000785",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.36923076923076925,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000802",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.36923076923076925,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000872",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.37894736842105264,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000000885",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.36923076923076925,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "image_id": "000000001000",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": false,
+    "original_384_effective_patches_equal": false,
+    "original_384_visual_positions_equal": false,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 0.36,
+    "historical_768_comparison": {
+      "source": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/results/04_qwen3vl_repeat_2026-10-17/sweep/resolution_cap_768.json",
+      "size_matches": true,
+      "input_length_matches": true
+    }
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000139",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000285",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000632",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000724",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000776",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000785",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000802",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000872",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000000885",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "image_id": "000000001000",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000139",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000285",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000632",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000724",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000776",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000785",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000802",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000872",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000000885",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  },
+  {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "image_id": "000000001000",
+    "original_768_exact_processor_input_equality": true,
+    "original_384_dense_vision_scale_equal": true,
+    "original_384_effective_patches_equal": true,
+    "original_384_visual_positions_equal": true,
+    "original_384_pixel_values_hash_equal": false,
+    "within_model_dense_patch_ratio_384_original": 1.0,
+    "historical_768_comparison": null
+  }
+]
