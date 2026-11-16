@@ -13,6 +13,9 @@ the primary directory hierarchy.
 | 05 | [Gemma 3n pilot](05_gemma3n_pilot_2026-10-17/) | 2026-10-17 | Gemma 3n E2B | Pilot and empty-output diagnostic | No |
 | 06 | [SmolVLM2 pilot](06_smolvlm2_pilot_2026-10-18/) | 2026-10-18 | SmolVLM2-2.2B | One-image feasibility pilot | No |
 | 07 | [Full SmolVLM2 profiling](07_smolvlm2_full_profile_2026-10-18/) | 2026-10-18 | SmolVLM2-2.2B | Resolution and generation length | [PNG](07_smolvlm2_full_profile_2026-10-18/summary_metrics.png) |
+| 23 | [Qwen resolution sweep, 10 rounds](23_qwen3vl_resolution_10_rounds_2026-11-16/) | 2026-11-16 | Qwen3-VL-2B | Classification at four image sizes, 400 measured requests | [PNG](23_qwen3vl_resolution_10_rounds_2026-11-16/summary_metrics.png) |
+| 24 | [Interleaved resolution sweep](24_qwen3vl_resolution_interleaved_reload_2026-11-16/) | 2026-11-16 | Qwen3-VL-2B | 10 interleaved rounds, 40 model loads, 400 measured requests | [PNG](24_qwen3vl_resolution_interleaved_reload_2026-11-16/summary_metrics.png) |
+| 25 | [Caption token limit sweep](25_qwen_smol_caption_token_sweep_2026-11-16/) | 2026-11-16 | Qwen3-VL-2B, SmolVLM2-500M | 13 token limits at 384 px, 260 measured requests | [PNG](25_qwen_smol_caption_token_sweep_2026-11-16/summary_metrics.png) |
 
 Formal profiling experiments use this layout:
 

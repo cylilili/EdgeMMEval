@@ -1,0 +1,843 @@
+{
+  "purpose": "multi-image baseline; warm-up excluded from measured statistics",
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task": "classification",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "attention_backend": "eager",
+  "load_on_cpu_first": false,
+  "prompt": "Classify this image into exactly one of: tench, English springer, cassette player, chain saw, church, French horn, garbage truck, gas pump, golf ball, parachute. Return only the category name.",
+  "max_new_tokens": 16,
+  "max_image_side": 0,
+  "load_seconds_including_download_if_needed": 20.428051249999953,
+  "warmup": true,
+  "summary": {
+    "count": 10,
+    "mean_seconds": 2.7959948208999776,
+    "median_seconds": 2.851356604500097,
+    "p90_seconds": 3.6500223329999244,
+    "stdev_seconds": 0.7399841174098618,
+    "min_seconds": 1.4666656249996777,
+    "max_seconds": 3.925920958000006,
+    "memory": {
+      "peak_allocated_mb": {
+        "mean_mb": 4206.869311523437,
+        "max_mb": 4439.614501953125
+      },
+      "peak_driver_allocated_mb": {
+        "mean_mb": 6254.81875,
+        "max_mb": 6464.671875
+      },
+      "peak_increment_allocated_mb": {
+        "mean_mb": 148.9230224609375,
+        "max_mb": 381.668212890625
+      },
+      "peak_increment_driver_mb": {
+        "mean_mb": 59.68125,
+        "max_mb": 350.1875
+      }
+    },
+    "stages": {
+      "image_preprocessing": {
+        "mean_seconds": 0.9111846835000051,
+        "median_seconds": 1.1624969795000197,
+        "p90_seconds": 1.3374624169996423,
+        "stdev_seconds": 0.4897719071067024,
+        "min_seconds": 0.030842957999993814,
+        "max_seconds": 1.3542863749999015,
+        "fraction_percent": 32.58892601262802
+      },
+      "vision_encoder": {
+        "mean_seconds": 1.0605486245999145,
+        "median_seconds": 0.9524216655001965,
+        "p90_seconds": 1.3994131660001585,
+        "stdev_seconds": 0.2398118570779019,
+        "min_seconds": 0.6925222900003973,
+        "max_seconds": 1.5029152090000935,
+        "fraction_percent": 37.930993887125446
+      },
+      "multimodal_projection": {
+        "mean_seconds": 0.06644096280019766,
+        "median_seconds": 0.06748170850050883,
+        "p90_seconds": 0.10627395799974693,
+        "stdev_seconds": 0.033998228155369625,
+        "min_seconds": 0.029541499000515614,
+        "max_seconds": 0.11152287500044622,
+        "fraction_percent": 2.376290624844991
+      },
+      "llm_prefill": {
+        "mean_seconds": 0.5396812666999267,
+        "median_seconds": 0.48909170849992734,
+        "p90_seconds": 0.6768097920003129,
+        "stdev_seconds": 0.10008988200046484,
+        "min_seconds": 0.4201572090000809,
+        "max_seconds": 0.7246052489995236,
+        "fraction_percent": 19.301940857179897
+      },
+      "token_generation": {
+        "mean_seconds": 0.2181392832999336,
+        "median_seconds": 0.2046855210001013,
+        "p90_seconds": 0.29675775000032445,
+        "stdev_seconds": 0.07203986051355615,
+        "min_seconds": 0.11323904199980461,
+        "max_seconds": 0.3097652079995896,
+        "fraction_percent": 7.801848618221642
+      }
+    },
+    "stage_fraction_sum_percent": 100.0,
+    "stage_mean_sum_seconds": 2.7959948208999776,
+    "mean_closure_error_seconds": 0.0
+  },
+  "images": [
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000139.jpg",
+      "image_size": [
+        640,
+        426
+      ],
+      "original_image_size": [
+        640,
+        426
+      ],
+      "input_tokens_including_visual_placeholders": 314,
+      "generated_tokens_including_special_tokens": 3,
+      "latency_seconds": 2.3369021250000515,
+      "answer": "tench",
+      "stages_seconds": {
+        "image_preprocessing": 0.7359019169998646,
+        "vision_encoder": 0.9506089159990552,
+        "multimodal_projection": 0.030766417000904767,
+        "llm_prefill": 0.47123991700027545,
+        "token_generation": 0.14838495799995144
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 0.9717055420001088,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 3,
+        "model_forward_durations_seconds": [
+          1.4526152500002354,
+          0.06759199999987686,
+          0.06770737499982715
+        ],
+        "first_forward_seconds": 1.4526152500002354,
+        "language_model_calls": 3,
+        "language_model_durations_seconds": [
+          0.4642417499999283,
+          0.060309040999982244,
+          0.060454958000264014
+        ],
+        "first_language_model_seconds": 0.4642417499999283,
+        "lm_head_calls": 3,
+        "lm_head_durations_seconds": [
+          0.006998167000347166,
+          0.006963083000300685,
+          0.0069071249999979045
+        ],
+        "first_lm_head_seconds": 0.006998167000347166,
+        "merger_seconds": 0.021096626001053664,
+        "embedding_preparation_seconds": 0.009669790999851102,
+        "token_generation_model_forwards_seconds": 0.13529937499970401,
+        "generation_overhead_seconds": 0.013085583000247425,
+        "stage_sum_seconds": 2.3369021250000515,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6007.921875,
+        "peak_allocated_mb": 4156.78173828125,
+        "peak_driver_allocated_mb": 6007.9375,
+        "peak_increment_allocated_mb": 98.83544921875,
+        "peak_increment_driver_mb": 0.015625,
+        "after_allocated_mb": 4061.000732421875,
+        "after_driver_allocated_mb": 6007.921875,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4061.000732421875,
+        "driver_allocated_mb": 6007.921875
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000285.jpg",
+      "image_size": [
+        586,
+        640
+      ],
+      "original_image_size": [
+        586,
+        640
+      ],
+      "input_tokens_including_visual_placeholders": 414,
+      "generated_tokens_including_special_tokens": 2,
+      "latency_seconds": 3.6500223329999244,
+      "answer": "bear",
+      "stages_seconds": {
+        "image_preprocessing": 1.3542863749999015,
+        "vision_encoder": 1.3994131660001585,
+        "multimodal_projection": 0.10627395799974693,
+        "llm_prefill": 0.6768097920003129,
+        "token_generation": 0.11323904199980461
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 1.4332683749998978,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 2,
+        "model_forward_durations_seconds": [
+          2.1824969160002183,
+          0.08828583300009996
+        ],
+        "first_forward_seconds": 2.1824969160002183,
+        "language_model_calls": 2,
+        "language_model_durations_seconds": [
+          0.6698256670001683,
+          0.08066104099998483
+        ],
+        "first_language_model_seconds": 0.6698256670001683,
+        "lm_head_calls": 2,
+        "lm_head_durations_seconds": [
+          0.006984125000144559,
+          0.00726924999980838
+        ],
+        "first_lm_head_seconds": 0.006984125000144559,
+        "merger_seconds": 0.03385520899973926,
+        "embedding_preparation_seconds": 0.07241874900000767,
+        "token_generation_model_forwards_seconds": 0.08828583300009996,
+        "generation_overhead_seconds": 0.024953208999704657,
+        "stage_sum_seconds": 3.6500223329999244,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6007.921875,
+        "peak_allocated_mb": 4439.614501953125,
+        "peak_driver_allocated_mb": 6238.0625,
+        "peak_increment_allocated_mb": 381.668212890625,
+        "peak_increment_driver_mb": 230.140625,
+        "after_allocated_mb": 4063.98876953125,
+        "after_driver_allocated_mb": 6238.0625,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4063.98876953125,
+        "driver_allocated_mb": 6238.0625
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000632.jpg",
+      "image_size": [
+        640,
+        483
+      ],
+      "original_image_size": [
+        640,
+        483
+      ],
+      "input_tokens_including_visual_placeholders": 354,
+      "generated_tokens_including_special_tokens": 4,
+      "latency_seconds": 2.6487892920004015,
+      "answer": "garbage truck",
+      "stages_seconds": {
+        "image_preprocessing": 0.5687477500000568,
+        "vision_encoder": 1.1355188759994235,
+        "multimodal_projection": 0.04777545800061489,
+        "llm_prefill": 0.5999894579999818,
+        "token_generation": 0.29675775000032445
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 1.1650087919997532,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 4,
+        "model_forward_durations_seconds": [
+          1.7832837920000202,
+          0.09128016700014996,
+          0.08924254199973802,
+          0.0853733750000174
+        ],
+        "first_forward_seconds": 1.7832837920000202,
+        "language_model_calls": 4,
+        "language_model_durations_seconds": [
+          0.5926385000002483,
+          0.08401025000011941,
+          0.0819869590000053,
+          0.07815000000027794
+        ],
+        "first_language_model_seconds": 0.5926385000002483,
+        "lm_head_calls": 4,
+        "lm_head_durations_seconds": [
+          0.0073509579997335095,
+          0.006949166000140394,
+          0.006894582999848353,
+          0.006924291999894194
+        ],
+        "first_lm_head_seconds": 0.0073509579997335095,
+        "merger_seconds": 0.029489916000329686,
+        "embedding_preparation_seconds": 0.018285542000285204,
+        "token_generation_model_forwards_seconds": 0.2658960839999054,
+        "generation_overhead_seconds": 0.030861666000419063,
+        "stage_sum_seconds": 2.6487892920004015,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6238.0625,
+        "peak_allocated_mb": 4172.189453125,
+        "peak_driver_allocated_mb": 6238.265625,
+        "peak_increment_allocated_mb": 114.2431640625,
+        "peak_increment_driver_mb": 0.203125,
+        "after_allocated_mb": 4062.033447265625,
+        "after_driver_allocated_mb": 6238.265625,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4062.033447265625,
+        "driver_allocated_mb": 6238.265625
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000724.jpg",
+      "image_size": [
+        375,
+        500
+      ],
+      "original_image_size": [
+        375,
+        500
+      ],
+      "input_tokens_including_visual_placeholders": 246,
+      "generated_tokens_including_special_tokens": 4,
+      "latency_seconds": 1.4666656249996777,
+      "answer": "garbage truck",
+      "stages_seconds": {
+        "image_preprocessing": 0.030842957999993814,
+        "vision_encoder": 0.6925222900003973,
+        "multimodal_projection": 0.038352292999661586,
+        "llm_prefill": 0.4201572090000809,
+        "token_generation": 0.28479087499954403
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 0.714068750000024,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 4,
+        "model_forward_durations_seconds": [
+          1.1510317920001398,
+          0.07808987500038711,
+          0.0892622090000259,
+          0.07890695800006142
+        ],
+        "first_forward_seconds": 1.1510317920001398,
+        "language_model_calls": 4,
+        "language_model_durations_seconds": [
+          0.41317179199995735,
+          0.07075287499992555,
+          0.0818798750001406,
+          0.07155162499975631
+        ],
+        "first_language_model_seconds": 0.41317179199995735,
+        "lm_head_calls": 4,
+        "lm_head_durations_seconds": [
+          0.006985417000123562,
+          0.006979166000292025,
+          0.007047915999919496,
+          0.007032041000002209
+        ],
+        "first_lm_head_seconds": 0.006985417000123562,
+        "merger_seconds": 0.021546459999626677,
+        "embedding_preparation_seconds": 0.01680583300003491,
+        "token_generation_model_forwards_seconds": 0.24625904200047444,
+        "generation_overhead_seconds": 0.03853183299906959,
+        "stage_sum_seconds": 1.4666656249996777,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6238.265625,
+        "peak_allocated_mb": 4121.815673828125,
+        "peak_driver_allocated_mb": 6254.46875,
+        "peak_increment_allocated_mb": 63.869384765625,
+        "peak_increment_driver_mb": 16.203125,
+        "after_allocated_mb": 4061.000732421875,
+        "after_driver_allocated_mb": 6254.46875,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4061.000732421875,
+        "driver_allocated_mb": 6254.46875
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000776.jpg",
+      "image_size": [
+        428,
+        640
+      ],
+      "original_image_size": [
+        428,
+        640
+      ],
+      "input_tokens_including_visual_placeholders": 314,
+      "generated_tokens_including_special_tokens": 3,
+      "latency_seconds": 2.764155542000026,
+      "answer": "tench",
+      "stages_seconds": {
+        "image_preprocessing": 1.0920842919999814,
+        "vision_encoder": 0.9522370820000106,
+        "multimodal_projection": 0.030074458999933995,
+        "llm_prefill": 0.4874149170000237,
+        "token_generation": 0.20234479200007627
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 0.9732420410000486,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 3,
+        "model_forward_durations_seconds": [
+          1.4697264579999683,
+          0.10061666699994021,
+          0.0776567090001663
+        ],
+        "first_forward_seconds": 1.4697264579999683,
+        "language_model_calls": 3,
+        "language_model_durations_seconds": [
+          0.4796315419998791,
+          0.09286683299978904,
+          0.07021333300008337
+        ],
+        "first_language_model_seconds": 0.4796315419998791,
+        "lm_head_calls": 3,
+        "lm_head_durations_seconds": [
+          0.007783375000144588,
+          0.007081125000240718,
+          0.007088500000008935
+        ],
+        "first_lm_head_seconds": 0.007783375000144588,
+        "merger_seconds": 0.02100495900003807,
+        "embedding_preparation_seconds": 0.009069499999895925,
+        "token_generation_model_forwards_seconds": 0.1782733760001065,
+        "generation_overhead_seconds": 0.02407141599996976,
+        "stage_sum_seconds": 2.764155542000026,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6254.46875,
+        "peak_allocated_mb": 4250.522216796875,
+        "peak_driver_allocated_mb": 6254.46875,
+        "peak_increment_allocated_mb": 192.575927734375,
+        "peak_increment_driver_mb": 0.0,
+        "after_allocated_mb": 4061.000732421875,
+        "after_driver_allocated_mb": 6114.46875,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4061.000732421875,
+        "driver_allocated_mb": 6114.46875
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000785.jpg",
+      "image_size": [
+        640,
+        425
+      ],
+      "original_image_size": [
+        640,
+        425
+      ],
+      "input_tokens_including_visual_placeholders": 314,
+      "generated_tokens_including_special_tokens": 3,
+      "latency_seconds": 2.9385576670001683,
+      "answer": "tench",
+      "stages_seconds": {
+        "image_preprocessing": 1.2560104170001978,
+        "vision_encoder": 0.9489958320000369,
+        "multimodal_projection": 0.08950145999961023,
+        "llm_prefill": 0.47567520800021157,
+        "token_generation": 0.16837475000011182
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 0.9698580829999628,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 3,
+        "model_forward_durations_seconds": [
+          1.5141724999998587,
+          0.08631804200012994,
+          0.06661487500014118
+        ],
+        "first_forward_seconds": 1.5141724999998587,
+        "language_model_calls": 3,
+        "language_model_durations_seconds": [
+          0.4678732500001388,
+          0.07882233300006192,
+          0.05938762499999939
+        ],
+        "first_language_model_seconds": 0.4678732500001388,
+        "lm_head_calls": 3,
+        "lm_head_durations_seconds": [
+          0.007801958000072773,
+          0.006964082999729726,
+          0.006901875000039581
+        ],
+        "first_lm_head_seconds": 0.007801958000072773,
+        "merger_seconds": 0.02086225099992589,
+        "embedding_preparation_seconds": 0.06863920899968434,
+        "token_generation_model_forwards_seconds": 0.15293291700027112,
+        "generation_overhead_seconds": 0.015441832999840699,
+        "stage_sum_seconds": 2.9385576670001683,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6114.46875,
+        "peak_allocated_mb": 4151.78173828125,
+        "peak_driver_allocated_mb": 6114.484375,
+        "peak_increment_allocated_mb": 93.83544921875,
+        "peak_increment_driver_mb": 0.015625,
+        "after_allocated_mb": 4061.000732421875,
+        "after_driver_allocated_mb": 6114.46875,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4061.000732421875,
+        "driver_allocated_mb": 6114.46875
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000802.jpg",
+      "image_size": [
+        424,
+        640
+      ],
+      "original_image_size": [
+        424,
+        640
+      ],
+      "input_tokens_including_visual_placeholders": 314,
+      "generated_tokens_including_special_tokens": 3,
+      "latency_seconds": 3.0115807079996557,
+      "answer": "kitchen",
+      "stages_seconds": {
+        "image_preprocessing": 1.3374624169996423,
+        "vision_encoder": 0.9526062490003824,
+        "multimodal_projection": 0.08718795900040277,
+        "llm_prefill": 0.475549291999414,
+        "token_generation": 0.15877479099981429
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 0.973545207999905,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 3,
+        "model_forward_durations_seconds": [
+          1.5153435000001991,
+          0.07484741700000086,
+          0.06815437500017651
+        ],
+        "first_forward_seconds": 1.5153435000001991,
+        "language_model_calls": 3,
+        "language_model_durations_seconds": [
+          0.46780891699972926,
+          0.06720783299988398,
+          0.06077175000018542
+        ],
+        "first_language_model_seconds": 0.46780891699972926,
+        "lm_head_calls": 3,
+        "lm_head_durations_seconds": [
+          0.007740374999684718,
+          0.007009083999946597,
+          0.006993582999712089
+        ],
+        "first_lm_head_seconds": 0.007740374999684718,
+        "merger_seconds": 0.020938958999522583,
+        "embedding_preparation_seconds": 0.06624900000088019,
+        "token_generation_model_forwards_seconds": 0.14300179200017737,
+        "generation_overhead_seconds": 0.01577299899963691,
+        "stage_sum_seconds": 3.0115807079996557,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6114.46875,
+        "peak_allocated_mb": 4151.78173828125,
+        "peak_driver_allocated_mb": 6114.484375,
+        "peak_increment_allocated_mb": 93.83544921875,
+        "peak_increment_driver_mb": 0.015625,
+        "after_allocated_mb": 4061.000732421875,
+        "after_driver_allocated_mb": 6114.46875,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4061.000732421875,
+        "driver_allocated_mb": 6114.46875
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000872.jpg",
+      "image_size": [
+        621,
+        640
+      ],
+      "original_image_size": [
+        621,
+        640
+      ],
+      "input_tokens_including_visual_placeholders": 434,
+      "generated_tokens_including_special_tokens": 4,
+      "latency_seconds": 3.925920958000006,
+      "answer": "English springer",
+      "stages_seconds": {
+        "image_preprocessing": 1.2771124170003532,
+        "vision_encoder": 1.5029152090000935,
+        "multimodal_projection": 0.11152287500044622,
+        "llm_prefill": 0.7246052489995236,
+        "token_generation": 0.3097652079995896
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 1.5407104159999108,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 4,
+        "model_forward_durations_seconds": [
+          2.3390433330000633,
+          0.09105924999994386,
+          0.09782983399963996,
+          0.09178237500009345
+        ],
+        "first_forward_seconds": 2.3390433330000633,
+        "language_model_calls": 4,
+        "language_model_durations_seconds": [
+          0.7175836659998822,
+          0.0836869170002501,
+          0.09045691700021052,
+          0.08432808399993519
+        ],
+        "first_language_model_seconds": 0.7175836659998822,
+        "lm_head_calls": 4,
+        "lm_head_durations_seconds": [
+          0.007021582999641396,
+          0.007021750000149041,
+          0.006994166999902518,
+          0.00711562500009677
+        ],
+        "first_lm_head_seconds": 0.007021582999641396,
+        "merger_seconds": 0.03779520699981731,
+        "embedding_preparation_seconds": 0.07372766800062891,
+        "token_generation_model_forwards_seconds": 0.28067145899967727,
+        "generation_overhead_seconds": 0.02909374899991235,
+        "stage_sum_seconds": 3.925920958000006,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6114.46875,
+        "peak_allocated_mb": 4225.44580078125,
+        "peak_driver_allocated_mb": 6464.65625,
+        "peak_increment_allocated_mb": 167.49951171875,
+        "peak_increment_driver_mb": 350.1875,
+        "after_allocated_mb": 4063.595947265625,
+        "after_driver_allocated_mb": 6464.65625,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4063.595947265625,
+        "driver_allocated_mb": 6464.65625
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000885.jpg",
+      "image_size": [
+        640,
+        427
+      ],
+      "original_image_size": [
+        640,
+        427
+      ],
+      "input_tokens_including_visual_placeholders": 314,
+      "generated_tokens_including_special_tokens": 4,
+      "latency_seconds": 1.982358541999929,
+      "answer": "golf ball",
+      "stages_seconds": {
+        "image_preprocessing": 0.22648862500000178,
+        "vision_encoder": 0.9436255009995875,
+        "multimodal_projection": 0.029541499000515614,
+        "llm_prefill": 0.49076849999983096,
+        "token_generation": 0.2919344169999931
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 0.9647870419998981,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 4,
+        "model_forward_durations_seconds": [
+          1.463935499999934,
+          0.10504516599985436,
+          0.07606904100020984,
+          0.08560291599997072
+        ],
+        "first_forward_seconds": 1.463935499999934,
+        "language_model_calls": 4,
+        "language_model_durations_seconds": [
+          0.4829601249998632,
+          0.09745212500001799,
+          0.06874724999988757,
+          0.07832325000026685
+        ],
+        "first_language_model_seconds": 0.4829601249998632,
+        "lm_head_calls": 4,
+        "lm_head_durations_seconds": [
+          0.007808374999967782,
+          0.007066041000143741,
+          0.00697412500039718,
+          0.00693249999994805
+        ],
+        "first_lm_head_seconds": 0.007808374999967782,
+        "merger_seconds": 0.021161541000310535,
+        "embedding_preparation_seconds": 0.008379958000205079,
+        "token_generation_model_forwards_seconds": 0.2667171230000349,
+        "generation_overhead_seconds": 0.0252172939999582,
+        "stage_sum_seconds": 1.982358541999929,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6464.65625,
+        "peak_allocated_mb": 4151.62548828125,
+        "peak_driver_allocated_mb": 6464.671875,
+        "peak_increment_allocated_mb": 93.67919921875,
+        "peak_increment_driver_mb": 0.015625,
+        "after_allocated_mb": 4061.000732421875,
+        "after_driver_allocated_mb": 6396.671875,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4061.000732421875,
+        "driver_allocated_mb": 6396.671875
+      },
+      "measured": true
+    },
+    {
+      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000001000.jpg",
+      "image_size": [
+        640,
+        480
+      ],
+      "original_image_size": [
+        640,
+        480
+      ],
+      "input_tokens_including_visual_placeholders": 354,
+      "generated_tokens_including_special_tokens": 3,
+      "latency_seconds": 3.2349954169999364,
+      "answer": "tench",
+      "stages_seconds": {
+        "image_preprocessing": 1.232909667000058,
+        "vision_encoder": 1.1270431250000001,
+        "multimodal_projection": 0.09341325000013967,
+        "llm_prefill": 0.5746031249996122,
+        "token_generation": 0.2070262500001263
+      },
+      "stage_diagnostics": {
+        "visual_module_total_seconds": 1.1498079999996662,
+        "visual_module_calls": 1,
+        "merger_calls": 4,
+        "expected_merger_calls": 4,
+        "model_forward_calls": 3,
+        "model_forward_durations_seconds": [
+          1.795059499999752,
+          0.10310179199996128,
+          0.0884137089997239
+        ],
+        "first_forward_seconds": 1.795059499999752,
+        "language_model_calls": 3,
+        "language_model_durations_seconds": [
+          0.5662779999997838,
+          0.09547729199994137,
+          0.08109891699996297
+        ],
+        "first_language_model_seconds": 0.5662779999997838,
+        "lm_head_calls": 3,
+        "lm_head_durations_seconds": [
+          0.008325124999828404,
+          0.006982833000165556,
+          0.006981750000250031
+        ],
+        "first_lm_head_seconds": 0.008325124999828404,
+        "merger_seconds": 0.022764874999666063,
+        "embedding_preparation_seconds": 0.0706483750004736,
+        "token_generation_model_forwards_seconds": 0.19151550099968517,
+        "generation_overhead_seconds": 0.015510749000441137,
+        "stage_sum_seconds": 3.2349954169999364,
+        "closure_error_seconds": 0.0
+      },
+      "memory": {
+        "sampling_interval_ms": 10.0,
+        "baseline_allocated_mb": 4057.9462890625,
+        "baseline_driver_allocated_mb": 6396.671875,
+        "peak_allocated_mb": 4247.134765625,
+        "peak_driver_allocated_mb": 6396.6875,
+        "peak_increment_allocated_mb": 189.1884765625,
+        "peak_increment_driver_mb": 0.015625,
+        "after_allocated_mb": 4062.03173828125,
+        "after_driver_allocated_mb": 6396.671875,
+        "recommended_max_memory_mb": 10922.671875,
+        "peak_is_sampled": true
+      },
+      "memory_after": {
+        "allocated_mb": 4062.03173828125,
+        "driver_allocated_mb": 6396.671875
+      },
+      "measured": true
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.10.0",
+    "torchvision": "0.25.0",
+    "transformers": "5.2.0",
+    "accelerate": "1.15.0",
+    "Pillow": "12.3.0",
+    "timm": "1.0.30",
+    "num2words": "0.5.14"
+  },
+  "stage_profiling": "on"
+}
