@@ -128,6 +128,37 @@ def prompt_for_task(task):
     )
 
 
+def fixed_generation_settings(tokens):
+    """Configure greedy generation with an exact number of new tokens."""
+    return {
+        "min_new_tokens": tokens,
+        "max_new_tokens": tokens,
+        "do_sample": False,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "use_cache": True,
+        "forced_eos_token_id": None,
+        "forced_bos_token_id": None,
+        "min_length": 0,
+        "max_time": None,
+        "stop_strings": None,
+        "is_assistant": False,
+        "return_dict_in_generate": False,
+        "output_scores": False,
+        "output_logits": False,
+        "output_attentions": False,
+        "output_hidden_states": False,
+    }
+
+
+def save_json(path, value):
+    """Write a JSON record and replace the destination atomically."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2) + "\n")
+    temporary.replace(path)
+
+
 def versions():
     result = {"python": platform.python_version()}
     for name in ("torch", "torchvision", "transformers", "accelerate", "Pillow", "timm", "num2words"):

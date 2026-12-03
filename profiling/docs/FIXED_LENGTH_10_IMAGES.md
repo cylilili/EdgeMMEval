@@ -1,10 +1,10 @@
 # Fixed-length comparison: ten Phase4 images
 
-Preparation only. No model, processor, warm-up, inference or timing test was executed while preparing this revision.
+See the saved formal run in the [results index](../results/README.md#mac-experiments).
 
 ## Cohort and workload
 
-`configs/fixed_length_phase4_images.json` fixes the common image order from all three original Phase4 caption result files and records source/file SHA256 hashes:
+`docs/configs/fixed_length_phase4_images.json` fixes the common image order from all three original Phase4 caption result files and records source/file SHA256 hashes:
 
 139, 285, 632, 724, 776, 785, 802, 872, 885, 1000 (each padded to 12 digits).
 
@@ -21,7 +21,7 @@ Let C be the fixed ten-image list. Round 1 uses ascending lengths and rotates C 
 3. Smol round 2, 40 formal requests.
 4. Qwen round 2, 40 formal requests.
 
-Processes run serially with 30 seconds between successful process exits and the next launch. Each process has the same warmup rule. Exact request IDs/order are saved in `configs/fixed_length_10_images_formal_plan.json` and each experiment's `plan.json`.
+Processes run serially with 30 seconds between successful process exits and the next launch. Each process has the same warmup rule. Exact request IDs/order are saved in `docs/configs/fixed_length_10_images_formal_plan.json` and each experiment's `plan.json`.
 
 Smoke remains deliberately small: only image802 at N=8, one warmup and one measured request per model, serial Qwen then Smol. These two smoke requests are not part of the 160 formal measurements.
 
@@ -35,41 +35,32 @@ Actual errors (OOM, changed inputs, length mismatch, interruption, loading/confi
 
 Explicit resume skips saved request IDs, reruns the common warmups in a new attempt, and runs missing requests only. A failed-length request already saved remains invalid and is not silently overwritten/retried. Interrupted requests without a final atomic JSON are missing and can be rerun. Plans and source hashes must match. Do not resume old experiment20 using this new 160-request schema; preserve it and use experiment21.
 
-## Manual commands
+## Run or analyze
 
-Smoke:
+From the repository root, activate the environment described in the
+[setup guide](../README.md#setup). The current plan builders read the saved
+Phase 4 cohort and processor metadata in experiments 15 and 19. The cohort
+manifest paths are relative to the repository root. Start a fresh output
+directory for a new plan. Archived plans retain their original paths
+and source hashes.
 
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --mode smoke --output-dir profiling/results/21_fixed_length_10_images_smoke --execute
-```
-
-Formal (after checking smoke):
-
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --mode formal --output-dir profiling/results/21_fixed_length_10_images_formal --execute
-```
-
-Resume only missing requests:
+Preview a new run:
 
 ```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --mode formal --output-dir profiling/results/21_fixed_length_10_images_formal --execute --resume
+python profiling/mac_ex/fixed_length_comparison.py --mode formal \
+  --output-dir profiling/results/mac_fixed_length_repeat --dry-run
 ```
 
-Read-only analysis (also accepts partial results):
+Replace `--dry-run` with `--execute` to collect new measurements. Add
+`--resume` to continue only the missing requests. Use `--mode smoke` with a separate output directory for a short run. Keep the saved plan fixed when resuming the formal run.
+
+Rebuild the analysis for the recorded run using a temporary copy:
 
 ```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --output-dir profiling/results/21_fixed_length_10_images_formal --analyze
+analysis_copy=$(mktemp -d)
+cp -R profiling/results/21_fixed_length_10_images_formal/. "$analysis_copy/"
+python profiling/mac_ex/fixed_length_comparison.py --output-dir "$analysis_copy" --analyze
 ```
-
-To display the exact plan without loading or creating result files, replace `--execute` with `--dry-run`.
 
 ## Analysis outputs
 

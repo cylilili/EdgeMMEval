@@ -1,2 +1,0 @@
-Loading Qwen/Qwen3-VL-2B-Instruct on mps (torch.float16). First use downloads weights.
-Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   0%|          | 1/625 [00:00<00:00, 3609.56it/s, Materializing param=model.language_model.embed_tokens.weight]Loading weights:   0%|          | 1/625 [00:00<00:00, 2924.90it/s, Materializing param=model.language_model.embed_tokens.weight]

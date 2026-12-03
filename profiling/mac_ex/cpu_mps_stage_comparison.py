@@ -13,7 +13,8 @@ PROFILING_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROFILING_ROOT))
 import time
 
-from fixed_length_comparison import prepare as fixed_plan, overrides, save, sha, now, MODELS
+from mac_ex.fixed_length_comparison import MODELS, now, prepare as fixed_plan, sha
+from pipeline_profile import fixed_generation_settings, save_json
 
 ROOT = PROFILING_ROOT.parent
 STAGES = ('image_preprocessing','vision_encoder','multimodal_projection','llm_prefill','token_generation')
@@ -48,11 +49,11 @@ def prepare(threads):
             'image_manifest':original['image_manifest'],'image_manifest_sha256':original['image_manifest_sha256'],
             'processes':processes,'formal_requests':80,'cpu_threads':threads,'interop_threads':1,
             'settings':{'dtype':'float32','backend':'eager','batch_size':1,'external_cap':384,
-                        'stage_profiling':'on','request_memory_sampler':False,'generation':overrides(16)},
+                        'stage_profiling':'on','request_memory_sampler':False,'generation':fixed_generation_settings(16)},
             'warmup_rule':'Each new process: one full fixed-16 request on image139 before pending formal requests. Save all warmups, including recovery warmups.',
             'wait_seconds':30,'measurement_notes':NOTES,
             'source_hashes':{str(path.relative_to(PROFILING_ROOT)):sha(path) for path in
-                             (Path(__file__).resolve(), PROFILING_ROOT/'fixed_length_comparison.py',
+                             (Path(__file__).resolve(), Path(__file__).with_name('fixed_length_comparison.py'),
                               PROFILING_ROOT/'pipeline_profile.py', PROFILING_ROOT/'diagnostic_capture.py')}}
 
 
@@ -72,7 +73,7 @@ def worker(output,index,recovery):
           'recovery_invocation':recovery,'software':versions(),'system':system_metadata(),
           'cpu_threads_actual':torch.get_num_threads(),'interop_threads_actual':torch.get_num_interop_threads(),
           'measurement_notes':NOTES}
-    save(attempt/'metadata.json',meta)
+    save_json(attempt/'metadata.json',meta)
     model=None;handles=[]
     def sync():
         if device=='mps':torch.mps.synchronize()
@@ -89,7 +90,7 @@ def worker(output,index,recovery):
         if processor.chat_template!=spec['chat_template'] or processor.to_dict()!=spec['processor_config']:
             raise RuntimeError('Processor/template differ from pinned reference')
         meta['runtime']=model_metadata(model,processor,16)
-        meta['effective_generation']=model._prepare_generation_config(None,**overrides(16))[0].to_dict()
+        meta['effective_generation']=model._prepare_generation_config(None,**fixed_generation_settings(16))[0].to_dict()
         meta['runtime'].pop('resolved_generation_config',None);meta['runtime'].pop('generate_overrides',None)
         if meta['runtime']['parameter_dtypes']!=['torch.float32'] or any(not d.startswith(device) for d in meta['runtime']['parameter_devices']):
             raise RuntimeError('Actual parameter dtype/device mismatch')
@@ -108,7 +109,7 @@ def worker(output,index,recovery):
             handles.extend([module.register_forward_pre_hook(timers[key].before_forward),module.register_forward_hook(timers[key].after_forward)])
         meta['hook_audit']=audit_stage_hooks(model,True)
         meta['before_requests']=snapshot(torch,device,'before_warmup_and_formal_block')
-        save(attempt/'metadata.json',meta);sequence=0
+        save_json(attempt/'metadata.json',meta);sequence=0
         def request(item,warmup):
             nonlocal sequence
             sequence+=1;meta['active_request']={**item,'warmup':warmup}
@@ -125,7 +126,7 @@ def worker(output,index,recovery):
             preprocessing=calculate_preprocessing_stage(started,sync)
             with torch.inference_mode():
                 inference_enabled=torch.is_inference_mode_enabled()
-                output_ids=model.generate(**inputs,**overrides(16))
+                output_ids=model.generate(**inputs,**fixed_generation_settings(16))
             generated=output_ids[0,inputs['input_ids'].shape[-1]:]
             text=processor.decode(generated,skip_special_tokens=True).strip()
             sync();total=time.perf_counter()-started;end_utc=now()
@@ -143,7 +144,7 @@ def worker(output,index,recovery):
             target=attempt/'warmup.json' if warmup else output/'requests'/f'{item["request_id"]}.json'
             # Save raw timing and IDs even if decomposition itself raises.
             result['raw_module_timers']={k:{'calls':t.call_count,'durations_s':list(t.durations_seconds)} for k,t in timers.items()}
-            save(target,result)
+            save_json(target,result)
             stages,diagnostics=decompose_stage_timings(preprocessing,total,timers['vision'],timers['projection'],len(mergers),
                                          timers['root'],timers['language'],timers['head'],inside)
             result.update(stages_seconds=stages,stage_diagnostics=diagnostics,measurement_complete=True)
@@ -152,7 +153,7 @@ def worker(output,index,recovery):
             ratio=total/previous[-1]['total_s'] if previous and not warmup else None
             result['previous_time_ratio']=ratio;result['slow_flag']=ratio is not None and ratio>=2
             result['slow_action']='Flag only; continue'
-            save(target,result)
+            save_json(target,result)
             if not result['length_pass']:raise RuntimeError('Actual generation length is not 16; record saved')
             if any(v['device'].split(':')[0]!=device or (k=='pixel_values' and v['dtype']!='torch.float32') for k,v in result['input_metadata']['tensor_metadata'].items()):
                 raise RuntimeError('Actual input device/dtype mismatch; record saved')
@@ -160,20 +161,20 @@ def worker(output,index,recovery):
         for item in config['requests']:
             file=output/'requests'/f'{item["request_id"]}.json'
             if not file.exists() or not json.loads(file.read_text()).get('measurement_complete'):
-                if file.exists():save(attempt/f'previous_incomplete_{item["request_id"]}.json',json.loads(file.read_text()))
+                if file.exists():save_json(attempt/f'previous_incomplete_{item["request_id"]}.json',json.loads(file.read_text()))
                 request(item,False)
         meta['complete']=True
     except BaseException as error:
         meta.update(complete=False,error_type=type(error).__name__,error=str(error))
-        save(attempt/'error.json',{'time_utc':now(),'active_request':meta.get('active_request'),'type':type(error).__name__,'message':str(error)})
+        save_json(attempt/'error.json',{'time_utc':now(),'active_request':meta.get('active_request'),'type':type(error).__name__,'message':str(error)})
         raise
     finally:
         meta['ended_utc']=now()
-        save(attempt/'metadata.json',meta)
+        save_json(attempt/'metadata.json',meta)
         try:meta['after_requests']=snapshot(torch,device,'after_attempt')
         except BaseException as error:meta['after_snapshot_error']=str(error)
         finally:
-            save(attempt/'metadata.json',meta)
+            save_json(attempt/'metadata.json',meta)
             for handle in handles:handle.remove()
 
 
@@ -225,7 +226,7 @@ def analyze(output):
             if values:
                 aggregations.append({'model':model,'device':device,'count':len(values),'total_mean_s':stats.mean(r['total_s'] for r in values),
                                      'stage_mean_s':{s:stats.mean(r['stages_seconds'][s] for r in values) for s in STAGES}})
-    save(output/'analysis.json',{'found':len(all_rows),'expected':80,'conditions':[{'model':k[0],'device':k[1],'image':k[2],**v} for k,v in summaries.items()],
+    save_json(output/'analysis.json',{'found':len(all_rows),'expected':80,'conditions':[{'model':k[0],'device':k[1],'image':k[2],**v} for k,v in summaries.items()],
          'cross_device_checks':cross,'aggregations':aggregations,'notes':NOTES,
          'caveats':'Total latency is measured with stage profiling ON. Not unprofiled performance. Cross-device output differences are recorded, not automatically failures. Means across images are descriptive; check repeats and missing data.'})
     footer='EdgeMMEval | Total latency measured with stage profiling ON; not unprofiled performance'
@@ -286,7 +287,7 @@ def main():
     if output.exists():
         if not args.resume:parser.error('Use a new directory or --resume')
         if json.loads((output/'plan.json').read_text())!=plan:parser.error('Plan/source changed; refusing resume')
-    else:output.mkdir(parents=True);save(output/'plan.json',plan)
+    else:output.mkdir(parents=True);save_json(output/'plan.json',plan)
     for index,config in enumerate(plan['processes']):
         def done(item):
             f=output/'requests'/f'{item["request_id"]}.json'

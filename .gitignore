@@ -7,3 +7,5 @@ env/
 env-*/
 pdfs/
 ._*
+/.venv/
+/profiling/results/

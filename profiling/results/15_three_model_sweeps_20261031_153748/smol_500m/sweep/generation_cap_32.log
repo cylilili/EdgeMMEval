@@ -1,1641 +1,0 @@
-Loading HuggingFaceTB/SmolVLM2-500M-Video-Instruct on mps (torch.float16). First use downloads weights.
-Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:   0%|          | 1/489 [00:00<00:00, 4452.55it/s, Materializing param=lm_head.weight]Loading weights:   0%|          | 1/489 [00:00<00:00, 3560.53it/s, Materializing param=lm_head.weight]Loading weights:   0%|          | 2/489 [00:01<07:39,  1.06it/s, Materializing param=lm_head.weight]  Loading weights:   0%|          | 2/489 [00:01<07:39,  1.06it/s, Materializing param=model.connector.modality_projection.proj.weight]Loading weights:   0%|          | 2/489 [00:01<07:39,  1.06it/s, Materializing param=model.connector.modality_projection.proj.weight]Loading weights:   1%|          | 3/489 [00:02<07:22,  1.10it/s, Materializing param=model.connector.modality_projection.proj.weight]Loading weights:   1%|          | 3/489 [00:02<07:22,  1.10it/s, Materializing param=model.text_model.embed_tokens.weight]           Loading weights:   1%|          | 3/489 [00:02<07:22,  1.10it/s, Materializing param=model.text_model.embed_tokens.weight]Loading weights:   1%|          | 4/489 [00:05<12:10,  1.51s/it, Materializing param=model.text_model.embed_tokens.weight]Loading weights:   1%|          | 4/489 [00:05<12:10,  1.51s/it, Materializing param=model.text_model.layers.0.input_layernorm.weight]Loading weights:   1%|          | 4/489 [00:05<12:10,  1.51s/it, Materializing param=model.text_model.layers.0.input_layernorm.weight]Loading weights:   1%|          | 5/489 [00:05<12:09,  1.51s/it, Materializing param=model.text_model.layers.0.mlp.down_proj.weight]  Loading weights:   1%|          | 5/489 [00:05<12:09,  1.51s/it, Materializing param=model.text_model.layers.0.mlp.down_proj.weight]Loading weights:   1%|          | 6/489 [00:05<12:07,  1.51s/it, Materializing param=model.text_model.layers.0.mlp.gate_proj.weight]Loading weights:   1%|          | 6/489 [00:05<12:07,  1.51s/it, Materializing param=model.text_model.layers.0.mlp.gate_proj.weight]Loading weights:   1%|▏         | 7/489 [00:05<12:06,  1.51s/it, Materializing param=model.text_model.layers.0.mlp.up_proj.weight]  Loading weights:   1%|▏         | 7/489 [00:05<12:06,  1.51s/it, Materializing param=model.text_model.layers.0.mlp.up_proj.weight]Loading weights:   2%|▏         | 8/489 [00:05<12:04,  1.51s/it, Materializing param=model.text_model.layers.0.post_attention_layernorm.weight]Loading weights:   2%|▏         | 8/489 [00:05<12:04,  1.51s/it, Materializing param=model.text_model.layers.0.post_attention_layernorm.weight]Loading weights:   2%|▏         | 9/489 [00:05<12:03,  1.51s/it, Materializing param=model.text_model.layers.0.self_attn.k_proj.weight]        Loading weights:   2%|▏         | 9/489 [00:05<12:03,  1.51s/it, Materializing param=model.text_model.layers.0.self_attn.k_proj.weight]Loading weights:   2%|▏         | 10/489 [00:05<12:01,  1.51s/it, Materializing param=model.text_model.layers.0.self_attn.o_proj.weight]Loading weights:   2%|▏         | 10/489 [00:05<12:01,  1.51s/it, Materializing param=model.text_model.layers.0.self_attn.o_proj.weight]Loading weights:   2%|▏         | 11/489 [00:05<12:00,  1.51s/it, Materializing param=model.text_model.layers.0.self_attn.q_proj.weight]Loading weights:   2%|▏         | 11/489 [00:05<12:00,  1.51s/it, Materializing param=model.text_model.layers.0.self_attn.q_proj.weight]Loading weights:   2%|▏         | 12/489 [00:05<11:58,  1.51s/it, Materializing param=model.text_model.layers.0.self_attn.v_proj.weight]Loading weights:   2%|▏         | 12/489 [00:05<11:58,  1.51s/it, Materializing param=model.text_model.layers.0.self_attn.v_proj.weight]Loading weights:   3%|▎         | 13/489 [00:05<11:57,  1.51s/it, Materializing param=model.text_model.layers.1.input_layernorm.weight] Loading weights:   3%|▎         | 13/489 [00:05<11:57,  1.51s/it, Materializing param=model.text_model.layers.1.input_layernorm.weight]Loading weights:   3%|▎         | 14/489 [00:05<11:55,  1.51s/it, Materializing param=model.text_model.layers.1.mlp.down_proj.weight]  Loading weights:   3%|▎         | 14/489 [00:05<11:55,  1.51s/it, Materializing param=model.text_model.layers.1.mlp.down_proj.weight]Loading weights:   3%|▎         | 15/489 [00:05<11:54,  1.51s/it, Materializing param=model.text_model.layers.1.mlp.gate_proj.weight]Loading weights:   3%|▎         | 15/489 [00:05<11:54,  1.51s/it, Materializing param=model.text_model.layers.1.mlp.gate_proj.weight]Loading weights:   3%|▎         | 16/489 [00:05<11:52,  1.51s/it, Materializing param=model.text_model.layers.1.mlp.up_proj.weight]  Loading weights:   3%|▎         | 16/489 [00:05<11:52,  1.51s/it, Materializing param=model.text_model.layers.1.mlp.up_proj.weight]Loading weights:   3%|▎         | 17/489 [00:05<11:51,  1.51s/it, Materializing param=model.text_model.layers.1.post_attention_layernorm.weight]Loading weights:   3%|▎         | 17/489 [00:05<11:51,  1.51s/it, Materializing param=model.text_model.layers.1.post_attention_layernorm.weight]Loading weights:   4%|▎         | 18/489 [00:05<11:49,  1.51s/it, Materializing param=model.text_model.layers.1.self_attn.k_proj.weight]        Loading weights:   4%|▎         | 18/489 [00:05<11:49,  1.51s/it, Materializing param=model.text_model.layers.1.self_attn.k_proj.weight]Loading weights:   4%|▍         | 19/489 [00:05<11:48,  1.51s/it, Materializing param=model.text_model.layers.1.self_attn.o_proj.weight]Loading weights:   4%|▍         | 19/489 [00:05<11:48,  1.51s/it, Materializing param=model.text_model.layers.1.self_attn.o_proj.weight]Loading weights:   4%|▍         | 20/489 [00:05<11:46,  1.51s/it, Materializing param=model.text_model.layers.1.self_attn.q_proj.weight]Loading weights:   4%|▍         | 20/489 [00:05<11:46,  1.51s/it, Materializing param=model.text_model.layers.1.self_attn.q_proj.weight]Loading weights:   4%|▍         | 21/489 [00:05<11:45,  1.51s/it, Materializing param=model.text_model.layers.1.self_attn.v_proj.weight]Loading weights:   4%|▍         | 21/489 [00:05<11:45,  1.51s/it, Materializing param=model.text_model.layers.1.self_attn.v_proj.weight]Loading weights:   4%|▍         | 22/489 [00:05<11:43,  1.51s/it, Materializing param=model.text_model.layers.2.input_layernorm.weight] Loading weights:   4%|▍         | 22/489 [00:05<11:43,  1.51s/it, Materializing param=model.text_model.layers.2.input_layernorm.weight]Loading weights:   5%|▍         | 23/489 [00:05<11:42,  1.51s/it, Materializing param=model.text_model.layers.2.mlp.down_proj.weight]  Loading weights:   5%|▍         | 23/489 [00:05<11:42,  1.51s/it, Materializing param=model.text_model.layers.2.mlp.down_proj.weight]Loading weights:   5%|▍         | 24/489 [00:05<11:40,  1.51s/it, Materializing param=model.text_model.layers.2.mlp.gate_proj.weight]Loading weights:   5%|▍         | 24/489 [00:05<11:40,  1.51s/it, Materializing param=model.text_model.layers.2.mlp.gate_proj.weight]Loading weights:   5%|▌         | 25/489 [00:05<11:39,  1.51s/it, Materializing param=model.text_model.layers.2.mlp.up_proj.weight]  Loading weights:   5%|▌         | 25/489 [00:05<11:39,  1.51s/it, Materializing param=model.text_model.layers.2.mlp.up_proj.weight]Loading weights:   5%|▌         | 26/489 [00:05<11:37,  1.51s/it, Materializing param=model.text_model.layers.2.post_attention_layernorm.weight]Loading weights:   5%|▌         | 26/489 [00:05<11:37,  1.51s/it, Materializing param=model.text_model.layers.2.post_attention_layernorm.weight]Loading weights:   6%|▌         | 27/489 [00:05<11:36,  1.51s/it, Materializing param=model.text_model.layers.2.self_attn.k_proj.weight]        Loading weights:   6%|▌         | 27/489 [00:05<11:36,  1.51s/it, Materializing param=model.text_model.layers.2.self_attn.k_proj.weight]Loading weights:   6%|▌         | 28/489 [00:05<11:34,  1.51s/it, Materializing param=model.text_model.layers.2.self_attn.o_proj.weight]Loading weights:   6%|▌         | 28/489 [00:05<11:34,  1.51s/it, Materializing param=model.text_model.layers.2.self_attn.o_proj.weight]Loading weights:   6%|▌         | 29/489 [00:05<11:33,  1.51s/it, Materializing param=model.text_model.layers.2.self_attn.q_proj.weight]Loading weights:   6%|▌         | 29/489 [00:05<11:33,  1.51s/it, Materializing param=model.text_model.layers.2.self_attn.q_proj.weight]Loading weights:   6%|▌         | 30/489 [00:05<11:31,  1.51s/it, Materializing param=model.text_model.layers.2.self_attn.v_proj.weight]Loading weights:   6%|▌         | 30/489 [00:05<11:31,  1.51s/it, Materializing param=model.text_model.layers.2.self_attn.v_proj.weight]Loading weights:   6%|▋         | 31/489 [00:05<11:30,  1.51s/it, Materializing param=model.text_model.layers.3.input_layernorm.weight] Loading weights:   6%|▋         | 31/489 [00:05<11:30,  1.51s/it, Materializing param=model.text_model.layers.3.input_layernorm.weight]Loading weights:   7%|▋         | 32/489 [00:05<11:28,  1.51s/it, Materializing param=model.text_model.layers.3.mlp.down_proj.weight]  Loading weights:   7%|▋         | 32/489 [00:05<11:28,  1.51s/it, Materializing param=model.text_model.layers.3.mlp.down_proj.weight]Loading weights:   7%|▋         | 33/489 [00:05<11:27,  1.51s/it, Materializing param=model.text_model.layers.3.mlp.gate_proj.weight]Loading weights:   7%|▋         | 33/489 [00:05<11:27,  1.51s/it, Materializing param=model.text_model.layers.3.mlp.gate_proj.weight]Loading weights:   7%|▋         | 34/489 [00:05<11:25,  1.51s/it, Materializing param=model.text_model.layers.3.mlp.up_proj.weight]  Loading weights:   7%|▋         | 34/489 [00:05<11:25,  1.51s/it, Materializing param=model.text_model.layers.3.mlp.up_proj.weight]Loading weights:   7%|▋         | 35/489 [00:05<11:23,  1.51s/it, Materializing param=model.text_model.layers.3.post_attention_layernorm.weight]Loading weights:   7%|▋         | 35/489 [00:05<11:23,  1.51s/it, Materializing param=model.text_model.layers.3.post_attention_layernorm.weight]Loading weights:   7%|▋         | 36/489 [00:05<11:22,  1.51s/it, Materializing param=model.text_model.layers.3.self_attn.k_proj.weight]        Loading weights:   7%|▋         | 36/489 [00:05<11:22,  1.51s/it, Materializing param=model.text_model.layers.3.self_attn.k_proj.weight]Loading weights:   8%|▊         | 37/489 [00:05<11:20,  1.51s/it, Materializing param=model.text_model.layers.3.self_attn.o_proj.weight]Loading weights:   8%|▊         | 37/489 [00:05<11:20,  1.51s/it, Materializing param=model.text_model.layers.3.self_attn.o_proj.weight]Loading weights:   8%|▊         | 38/489 [00:05<11:19,  1.51s/it, Materializing param=model.text_model.layers.3.self_attn.q_proj.weight]Loading weights:   8%|▊         | 38/489 [00:05<11:19,  1.51s/it, Materializing param=model.text_model.layers.3.self_attn.q_proj.weight]Loading weights:   8%|▊         | 39/489 [00:05<11:17,  1.51s/it, Materializing param=model.text_model.layers.3.self_attn.v_proj.weight]Loading weights:   8%|▊         | 39/489 [00:05<11:17,  1.51s/it, Materializing param=model.text_model.layers.3.self_attn.v_proj.weight]Loading weights:   8%|▊         | 40/489 [00:05<11:16,  1.51s/it, Materializing param=model.text_model.layers.4.input_layernorm.weight] Loading weights:   8%|▊         | 40/489 [00:05<11:16,  1.51s/it, Materializing param=model.text_model.layers.4.input_layernorm.weight]Loading weights:   8%|▊         | 41/489 [00:05<11:14,  1.51s/it, Materializing param=model.text_model.layers.4.mlp.down_proj.weight]  Loading weights:   8%|▊         | 41/489 [00:05<11:14,  1.51s/it, Materializing param=model.text_model.layers.4.mlp.down_proj.weight]Loading weights:   9%|▊         | 42/489 [00:05<11:13,  1.51s/it, Materializing param=model.text_model.layers.4.mlp.gate_proj.weight]Loading weights:   9%|▊         | 42/489 [00:05<11:13,  1.51s/it, Materializing param=model.text_model.layers.4.mlp.gate_proj.weight]Loading weights:   9%|▉         | 43/489 [00:05<11:11,  1.51s/it, Materializing param=model.text_model.layers.4.mlp.up_proj.weight]  Loading weights:   9%|▉         | 43/489 [00:05<11:11,  1.51s/it, Materializing param=model.text_model.layers.4.mlp.up_proj.weight]Loading weights:   9%|▉         | 44/489 [00:05<11:10,  1.51s/it, Materializing param=model.text_model.layers.4.post_attention_layernorm.weight]Loading weights:   9%|▉         | 44/489 [00:05<11:10,  1.51s/it, Materializing param=model.text_model.layers.4.post_attention_layernorm.weight]Loading weights:   9%|▉         | 45/489 [00:05<11:08,  1.51s/it, Materializing param=model.text_model.layers.4.self_attn.k_proj.weight]        Loading weights:   9%|▉         | 45/489 [00:05<11:08,  1.51s/it, Materializing param=model.text_model.layers.4.self_attn.k_proj.weight]Loading weights:   9%|▉         | 46/489 [00:05<11:07,  1.51s/it, Materializing param=model.text_model.layers.4.self_attn.o_proj.weight]Loading weights:   9%|▉         | 46/489 [00:05<11:07,  1.51s/it, Materializing param=model.text_model.layers.4.self_attn.o_proj.weight]Loading weights:  10%|▉         | 47/489 [00:05<11:05,  1.51s/it, Materializing param=model.text_model.layers.4.self_attn.q_proj.weight]Loading weights:  10%|▉         | 47/489 [00:05<11:05,  1.51s/it, Materializing param=model.text_model.layers.4.self_attn.q_proj.weight]Loading weights:  10%|▉         | 48/489 [00:05<11:04,  1.51s/it, Materializing param=model.text_model.layers.4.self_attn.v_proj.weight]Loading weights:  10%|▉         | 48/489 [00:05<11:04,  1.51s/it, Materializing param=model.text_model.layers.4.self_attn.v_proj.weight]Loading weights:  10%|█         | 49/489 [00:05<11:02,  1.51s/it, Materializing param=model.text_model.layers.5.input_layernorm.weight] Loading weights:  10%|█         | 49/489 [00:05<11:02,  1.51s/it, Materializing param=model.text_model.layers.5.input_layernorm.weight]Loading weights:  10%|█         | 50/489 [00:05<11:01,  1.51s/it, Materializing param=model.text_model.layers.5.mlp.down_proj.weight]  Loading weights:  10%|█         | 50/489 [00:05<11:01,  1.51s/it, Materializing param=model.text_model.layers.5.mlp.down_proj.weight]Loading weights:  10%|█         | 51/489 [00:05<10:59,  1.51s/it, Materializing param=model.text_model.layers.5.mlp.gate_proj.weight]Loading weights:  10%|█         | 51/489 [00:05<10:59,  1.51s/it, Materializing param=model.text_model.layers.5.mlp.gate_proj.weight]Loading weights:  11%|█         | 52/489 [00:05<10:58,  1.51s/it, Materializing param=model.text_model.layers.5.mlp.up_proj.weight]  Loading weights:  11%|█         | 52/489 [00:05<10:58,  1.51s/it, Materializing param=model.text_model.layers.5.mlp.up_proj.weight]Loading weights:  11%|█         | 53/489 [00:05<10:56,  1.51s/it, Materializing param=model.text_model.layers.5.post_attention_layernorm.weight]Loading weights:  11%|█         | 53/489 [00:05<10:56,  1.51s/it, Materializing param=model.text_model.layers.5.post_attention_layernorm.weight]Loading weights:  11%|█         | 54/489 [00:05<10:55,  1.51s/it, Materializing param=model.text_model.layers.5.self_attn.k_proj.weight]        Loading weights:  11%|█         | 54/489 [00:05<10:55,  1.51s/it, Materializing param=model.text_model.layers.5.self_attn.k_proj.weight]Loading weights:  11%|█         | 55/489 [00:05<10:53,  1.51s/it, Materializing param=model.text_model.layers.5.self_attn.o_proj.weight]Loading weights:  11%|█         | 55/489 [00:05<10:53,  1.51s/it, Materializing param=model.text_model.layers.5.self_attn.o_proj.weight]Loading weights:  11%|█▏        | 56/489 [00:05<10:52,  1.51s/it, Materializing param=model.text_model.layers.5.self_attn.q_proj.weight]Loading weights:  11%|█▏        | 56/489 [00:05<10:52,  1.51s/it, Materializing param=model.text_model.layers.5.self_attn.q_proj.weight]Loading weights:  12%|█▏        | 57/489 [00:05<10:50,  1.51s/it, Materializing param=model.text_model.layers.5.self_attn.v_proj.weight]Loading weights:  12%|█▏        | 57/489 [00:05<10:50,  1.51s/it, Materializing param=model.text_model.layers.5.self_attn.v_proj.weight]Loading weights:  12%|█▏        | 58/489 [00:05<10:49,  1.51s/it, Materializing param=model.text_model.layers.6.input_layernorm.weight] Loading weights:  12%|█▏        | 58/489 [00:05<10:49,  1.51s/it, Materializing param=model.text_model.layers.6.input_layernorm.weight]Loading weights:  12%|█▏        | 59/489 [00:05<10:47,  1.51s/it, Materializing param=model.text_model.layers.6.mlp.down_proj.weight]  Loading weights:  12%|█▏        | 59/489 [00:05<10:47,  1.51s/it, Materializing param=model.text_model.layers.6.mlp.down_proj.weight]Loading weights:  12%|█▏        | 60/489 [00:05<10:46,  1.51s/it, Materializing param=model.text_model.layers.6.mlp.gate_proj.weight]Loading weights:  12%|█▏        | 60/489 [00:05<10:46,  1.51s/it, Materializing param=model.text_model.layers.6.mlp.gate_proj.weight]Loading weights:  12%|█▏        | 61/489 [00:05<10:44,  1.51s/it, Materializing param=model.text_model.layers.6.mlp.up_proj.weight]  Loading weights:  12%|█▏        | 61/489 [00:05<10:44,  1.51s/it, Materializing param=model.text_model.layers.6.mlp.up_proj.weight]Loading weights:  13%|█▎        | 62/489 [00:05<10:43,  1.51s/it, Materializing param=model.text_model.layers.6.post_attention_layernorm.weight]Loading weights:  13%|█▎        | 62/489 [00:05<10:43,  1.51s/it, Materializing param=model.text_model.layers.6.post_attention_layernorm.weight]Loading weights:  13%|█▎        | 63/489 [00:05<10:41,  1.51s/it, Materializing param=model.text_model.layers.6.self_attn.k_proj.weight]        Loading weights:  13%|█▎        | 63/489 [00:05<10:41,  1.51s/it, Materializing param=model.text_model.layers.6.self_attn.k_proj.weight]Loading weights:  13%|█▎        | 64/489 [00:05<10:40,  1.51s/it, Materializing param=model.text_model.layers.6.self_attn.o_proj.weight]Loading weights:  13%|█▎        | 64/489 [00:05<10:40,  1.51s/it, Materializing param=model.text_model.layers.6.self_attn.o_proj.weight]Loading weights:  13%|█▎        | 65/489 [00:05<10:38,  1.51s/it, Materializing param=model.text_model.layers.6.self_attn.q_proj.weight]Loading weights:  13%|█▎        | 65/489 [00:05<10:38,  1.51s/it, Materializing param=model.text_model.layers.6.self_attn.q_proj.weight]Loading weights:  13%|█▎        | 66/489 [00:05<10:37,  1.51s/it, Materializing param=model.text_model.layers.6.self_attn.v_proj.weight]Loading weights:  13%|█▎        | 66/489 [00:05<10:37,  1.51s/it, Materializing param=model.text_model.layers.6.self_attn.v_proj.weight]Loading weights:  14%|█▎        | 67/489 [00:05<10:35,  1.51s/it, Materializing param=model.text_model.layers.7.input_layernorm.weight] Loading weights:  14%|█▎        | 67/489 [00:05<10:35,  1.51s/it, Materializing param=model.text_model.layers.7.input_layernorm.weight]Loading weights:  14%|█▍        | 68/489 [00:05<10:34,  1.51s/it, Materializing param=model.text_model.layers.7.mlp.down_proj.weight]  Loading weights:  14%|█▍        | 68/489 [00:05<10:34,  1.51s/it, Materializing param=model.text_model.layers.7.mlp.down_proj.weight]Loading weights:  14%|█▍        | 69/489 [00:05<10:32,  1.51s/it, Materializing param=model.text_model.layers.7.mlp.gate_proj.weight]Loading weights:  14%|█▍        | 69/489 [00:05<10:32,  1.51s/it, Materializing param=model.text_model.layers.7.mlp.gate_proj.weight]Loading weights:  14%|█▍        | 70/489 [00:05<10:31,  1.51s/it, Materializing param=model.text_model.layers.7.mlp.up_proj.weight]  Loading weights:  14%|█▍        | 70/489 [00:05<10:31,  1.51s/it, Materializing param=model.text_model.layers.7.mlp.up_proj.weight]Loading weights:  15%|█▍        | 71/489 [00:05<10:29,  1.51s/it, Materializing param=model.text_model.layers.7.post_attention_layernorm.weight]Loading weights:  15%|█▍        | 71/489 [00:05<10:29,  1.51s/it, Materializing param=model.text_model.layers.7.post_attention_layernorm.weight]Loading weights:  15%|█▍        | 72/489 [00:05<10:28,  1.51s/it, Materializing param=model.text_model.layers.7.self_attn.k_proj.weight]        Loading weights:  15%|█▍        | 72/489 [00:05<10:28,  1.51s/it, Materializing param=model.text_model.layers.7.self_attn.k_proj.weight]Loading weights:  15%|█▍        | 73/489 [00:05<10:26,  1.51s/it, Materializing param=model.text_model.layers.7.self_attn.o_proj.weight]Loading weights:  15%|█▍        | 73/489 [00:05<10:26,  1.51s/it, Materializing param=model.text_model.layers.7.self_attn.o_proj.weight]Loading weights:  15%|█▌        | 74/489 [00:05<10:25,  1.51s/it, Materializing param=model.text_model.layers.7.self_attn.q_proj.weight]Loading weights:  15%|█▌        | 74/489 [00:05<10:25,  1.51s/it, Materializing param=model.text_model.layers.7.self_attn.q_proj.weight]Loading weights:  15%|█▌        | 75/489 [00:05<10:23,  1.51s/it, Materializing param=model.text_model.layers.7.self_attn.v_proj.weight]Loading weights:  15%|█▌        | 75/489 [00:05<10:23,  1.51s/it, Materializing param=model.text_model.layers.7.self_attn.v_proj.weight]Loading weights:  16%|█▌        | 76/489 [00:05<10:22,  1.51s/it, Materializing param=model.text_model.layers.8.input_layernorm.weight] Loading weights:  16%|█▌        | 76/489 [00:05<10:22,  1.51s/it, Materializing param=model.text_model.layers.8.input_layernorm.weight]Loading weights:  16%|█▌        | 77/489 [00:05<10:20,  1.51s/it, Materializing param=model.text_model.layers.8.mlp.down_proj.weight]  Loading weights:  16%|█▌        | 77/489 [00:05<10:20,  1.51s/it, Materializing param=model.text_model.layers.8.mlp.down_proj.weight]Loading weights:  16%|█▌        | 78/489 [00:05<10:19,  1.51s/it, Materializing param=model.text_model.layers.8.mlp.gate_proj.weight]Loading weights:  16%|█▌        | 78/489 [00:05<10:19,  1.51s/it, Materializing param=model.text_model.layers.8.mlp.gate_proj.weight]Loading weights:  16%|█▌        | 79/489 [00:05<10:17,  1.51s/it, Materializing param=model.text_model.layers.8.mlp.up_proj.weight]  Loading weights:  16%|█▌        | 79/489 [00:05<10:17,  1.51s/it, Materializing param=model.text_model.layers.8.mlp.up_proj.weight]Loading weights:  16%|█▋        | 80/489 [00:05<10:16,  1.51s/it, Materializing param=model.text_model.layers.8.post_attention_layernorm.weight]Loading weights:  16%|█▋        | 80/489 [00:05<10:16,  1.51s/it, Materializing param=model.text_model.layers.8.post_attention_layernorm.weight]Loading weights:  17%|█▋        | 81/489 [00:05<10:14,  1.51s/it, Materializing param=model.text_model.layers.8.self_attn.k_proj.weight]        Loading weights:  17%|█▋        | 81/489 [00:05<10:14,  1.51s/it, Materializing param=model.text_model.layers.8.self_attn.k_proj.weight]Loading weights:  17%|█▋        | 82/489 [00:05<10:13,  1.51s/it, Materializing param=model.text_model.layers.8.self_attn.o_proj.weight]Loading weights:  17%|█▋        | 82/489 [00:05<10:13,  1.51s/it, Materializing param=model.text_model.layers.8.self_attn.o_proj.weight]Loading weights:  17%|█▋        | 83/489 [00:05<10:11,  1.51s/it, Materializing param=model.text_model.layers.8.self_attn.q_proj.weight]Loading weights:  17%|█▋        | 83/489 [00:05<10:11,  1.51s/it, Materializing param=model.text_model.layers.8.self_attn.q_proj.weight]Loading weights:  17%|█▋        | 84/489 [00:05<10:10,  1.51s/it, Materializing param=model.text_model.layers.8.self_attn.v_proj.weight]Loading weights:  17%|█▋        | 84/489 [00:05<10:10,  1.51s/it, Materializing param=model.text_model.layers.8.self_attn.v_proj.weight]Loading weights:  17%|█▋        | 85/489 [00:05<10:08,  1.51s/it, Materializing param=model.text_model.layers.9.input_layernorm.weight] Loading weights:  17%|█▋        | 85/489 [00:05<10:08,  1.51s/it, Materializing param=model.text_model.layers.9.input_layernorm.weight]Loading weights:  18%|█▊        | 86/489 [00:05<10:07,  1.51s/it, Materializing param=model.text_model.layers.9.mlp.down_proj.weight]  Loading weights:  18%|█▊        | 86/489 [00:05<10:07,  1.51s/it, Materializing param=model.text_model.layers.9.mlp.down_proj.weight]Loading weights:  18%|█▊        | 87/489 [00:05<10:05,  1.51s/it, Materializing param=model.text_model.layers.9.mlp.gate_proj.weight]Loading weights:  18%|█▊        | 87/489 [00:05<10:05,  1.51s/it, Materializing param=model.text_model.layers.9.mlp.gate_proj.weight]Loading weights:  18%|█▊        | 88/489 [00:05<10:04,  1.51s/it, Materializing param=model.text_model.layers.9.mlp.up_proj.weight]  Loading weights:  18%|█▊        | 88/489 [00:05<10:04,  1.51s/it, Materializing param=model.text_model.layers.9.mlp.up_proj.weight]Loading weights:  18%|█▊        | 89/489 [00:05<10:02,  1.51s/it, Materializing param=model.text_model.layers.9.post_attention_layernorm.weight]Loading weights:  18%|█▊        | 89/489 [00:05<10:02,  1.51s/it, Materializing param=model.text_model.layers.9.post_attention_layernorm.weight]Loading weights:  18%|█▊        | 90/489 [00:05<10:01,  1.51s/it, Materializing param=model.text_model.layers.9.self_attn.k_proj.weight]        Loading weights:  18%|█▊        | 90/489 [00:05<10:01,  1.51s/it, Materializing param=model.text_model.layers.9.self_attn.k_proj.weight]Loading weights:  19%|█▊        | 91/489 [00:05<09:59,  1.51s/it, Materializing param=model.text_model.layers.9.self_attn.o_proj.weight]Loading weights:  19%|█▊        | 91/489 [00:05<09:59,  1.51s/it, Materializing param=model.text_model.layers.9.self_attn.o_proj.weight]Loading weights:  19%|█▉        | 92/489 [00:05<09:58,  1.51s/it, Materializing param=model.text_model.layers.9.self_attn.q_proj.weight]Loading weights:  19%|█▉        | 92/489 [00:05<09:58,  1.51s/it, Materializing param=model.text_model.layers.9.self_attn.q_proj.weight]Loading weights:  19%|█▉        | 93/489 [00:05<09:56,  1.51s/it, Materializing param=model.text_model.layers.9.self_attn.v_proj.weight]Loading weights:  19%|█▉        | 93/489 [00:05<09:56,  1.51s/it, Materializing param=model.text_model.layers.9.self_attn.v_proj.weight]Loading weights:  19%|█▉        | 94/489 [00:05<09:55,  1.51s/it, Materializing param=model.text_model.layers.10.input_layernorm.weight]Loading weights:  19%|█▉        | 94/489 [00:05<09:55,  1.51s/it, Materializing param=model.text_model.layers.10.input_layernorm.weight]Loading weights:  19%|█▉        | 95/489 [00:05<09:53,  1.51s/it, Materializing param=model.text_model.layers.10.mlp.down_proj.weight]  Loading weights:  19%|█▉        | 95/489 [00:05<09:53,  1.51s/it, Materializing param=model.text_model.layers.10.mlp.down_proj.weight]Loading weights:  20%|█▉        | 96/489 [00:05<09:52,  1.51s/it, Materializing param=model.text_model.layers.10.mlp.gate_proj.weight]Loading weights:  20%|█▉        | 96/489 [00:05<09:52,  1.51s/it, Materializing param=model.text_model.layers.10.mlp.gate_proj.weight]Loading weights:  20%|█▉        | 97/489 [00:05<09:50,  1.51s/it, Materializing param=model.text_model.layers.10.mlp.up_proj.weight]  Loading weights:  20%|█▉        | 97/489 [00:05<09:50,  1.51s/it, Materializing param=model.text_model.layers.10.mlp.up_proj.weight]Loading weights:  20%|██        | 98/489 [00:05<09:49,  1.51s/it, Materializing param=model.text_model.layers.10.post_attention_layernorm.weight]Loading weights:  20%|██        | 98/489 [00:05<09:49,  1.51s/it, Materializing param=model.text_model.layers.10.post_attention_layernorm.weight]Loading weights:  20%|██        | 99/489 [00:05<09:47,  1.51s/it, Materializing param=model.text_model.layers.10.self_attn.k_proj.weight]        Loading weights:  20%|██        | 99/489 [00:05<09:47,  1.51s/it, Materializing param=model.text_model.layers.10.self_attn.k_proj.weight]Loading weights:  20%|██        | 100/489 [00:05<09:46,  1.51s/it, Materializing param=model.text_model.layers.10.self_attn.o_proj.weight]Loading weights:  20%|██        | 100/489 [00:05<09:46,  1.51s/it, Materializing param=model.text_model.layers.10.self_attn.o_proj.weight]Loading weights:  21%|██        | 101/489 [00:05<09:44,  1.51s/it, Materializing param=model.text_model.layers.10.self_attn.q_proj.weight]Loading weights:  21%|██        | 101/489 [00:05<09:44,  1.51s/it, Materializing param=model.text_model.layers.10.self_attn.q_proj.weight]Loading weights:  21%|██        | 102/489 [00:05<09:43,  1.51s/it, Materializing param=model.text_model.layers.10.self_attn.v_proj.weight]Loading weights:  21%|██        | 102/489 [00:05<09:43,  1.51s/it, Materializing param=model.text_model.layers.10.self_attn.v_proj.weight]Loading weights:  21%|██        | 103/489 [00:05<09:41,  1.51s/it, Materializing param=model.text_model.layers.11.input_layernorm.weight] Loading weights:  21%|██        | 103/489 [00:05<09:41,  1.51s/it, Materializing param=model.text_model.layers.11.input_layernorm.weight]Loading weights:  21%|██▏       | 104/489 [00:05<09:40,  1.51s/it, Materializing param=model.text_model.layers.11.mlp.down_proj.weight]  Loading weights:  21%|██▏       | 104/489 [00:05<09:40,  1.51s/it, Materializing param=model.text_model.layers.11.mlp.down_proj.weight]Loading weights:  21%|██▏       | 105/489 [00:05<09:38,  1.51s/it, Materializing param=model.text_model.layers.11.mlp.gate_proj.weight]Loading weights:  21%|██▏       | 105/489 [00:05<09:38,  1.51s/it, Materializing param=model.text_model.layers.11.mlp.gate_proj.weight]Loading weights:  22%|██▏       | 106/489 [00:05<09:37,  1.51s/it, Materializing param=model.text_model.layers.11.mlp.up_proj.weight]  Loading weights:  22%|██▏       | 106/489 [00:05<09:37,  1.51s/it, Materializing param=model.text_model.layers.11.mlp.up_proj.weight]Loading weights:  22%|██▏       | 107/489 [00:05<09:35,  1.51s/it, Materializing param=model.text_model.layers.11.post_attention_layernorm.weight]Loading weights:  22%|██▏       | 107/489 [00:05<09:35,  1.51s/it, Materializing param=model.text_model.layers.11.post_attention_layernorm.weight]Loading weights:  22%|██▏       | 108/489 [00:05<09:34,  1.51s/it, Materializing param=model.text_model.layers.11.self_attn.k_proj.weight]        Loading weights:  22%|██▏       | 108/489 [00:05<09:34,  1.51s/it, Materializing param=model.text_model.layers.11.self_attn.k_proj.weight]Loading weights:  22%|██▏       | 109/489 [00:05<09:32,  1.51s/it, Materializing param=model.text_model.layers.11.self_attn.o_proj.weight]Loading weights:  22%|██▏       | 109/489 [00:05<09:32,  1.51s/it, Materializing param=model.text_model.layers.11.self_attn.o_proj.weight]Loading weights:  22%|██▏       | 110/489 [00:05<09:30,  1.51s/it, Materializing param=model.text_model.layers.11.self_attn.q_proj.weight]Loading weights:  22%|██▏       | 110/489 [00:05<09:30,  1.51s/it, Materializing param=model.text_model.layers.11.self_attn.q_proj.weight]Loading weights:  23%|██▎       | 111/489 [00:05<09:29,  1.51s/it, Materializing param=model.text_model.layers.11.self_attn.v_proj.weight]Loading weights:  23%|██▎       | 111/489 [00:05<09:29,  1.51s/it, Materializing param=model.text_model.layers.11.self_attn.v_proj.weight]Loading weights:  23%|██▎       | 112/489 [00:05<09:27,  1.51s/it, Materializing param=model.text_model.layers.12.input_layernorm.weight] Loading weights:  23%|██▎       | 112/489 [00:05<09:27,  1.51s/it, Materializing param=model.text_model.layers.12.input_layernorm.weight]Loading weights:  23%|██▎       | 113/489 [00:05<09:26,  1.51s/it, Materializing param=model.text_model.layers.12.mlp.down_proj.weight]  Loading weights:  23%|██▎       | 113/489 [00:05<09:26,  1.51s/it, Materializing param=model.text_model.layers.12.mlp.down_proj.weight]Loading weights:  23%|██▎       | 114/489 [00:05<09:24,  1.51s/it, Materializing param=model.text_model.layers.12.mlp.gate_proj.weight]Loading weights:  23%|██▎       | 114/489 [00:05<09:24,  1.51s/it, Materializing param=model.text_model.layers.12.mlp.gate_proj.weight]Loading weights:  24%|██▎       | 115/489 [00:05<09:23,  1.51s/it, Materializing param=model.text_model.layers.12.mlp.up_proj.weight]  Loading weights:  24%|██▎       | 115/489 [00:05<09:23,  1.51s/it, Materializing param=model.text_model.layers.12.mlp.up_proj.weight]Loading weights:  24%|██▎       | 116/489 [00:05<09:21,  1.51s/it, Materializing param=model.text_model.layers.12.post_attention_layernorm.weight]Loading weights:  24%|██▎       | 116/489 [00:05<09:21,  1.51s/it, Materializing param=model.text_model.layers.12.post_attention_layernorm.weight]Loading weights:  24%|██▍       | 117/489 [00:05<09:20,  1.51s/it, Materializing param=model.text_model.layers.12.self_attn.k_proj.weight]        Loading weights:  24%|██▍       | 117/489 [00:05<09:20,  1.51s/it, Materializing param=model.text_model.layers.12.self_attn.k_proj.weight]Loading weights:  24%|██▍       | 118/489 [00:05<09:18,  1.51s/it, Materializing param=model.text_model.layers.12.self_attn.o_proj.weight]Loading weights:  24%|██▍       | 118/489 [00:05<09:18,  1.51s/it, Materializing param=model.text_model.layers.12.self_attn.o_proj.weight]Loading weights:  24%|██▍       | 119/489 [00:05<09:17,  1.51s/it, Materializing param=model.text_model.layers.12.self_attn.q_proj.weight]Loading weights:  24%|██▍       | 119/489 [00:05<09:17,  1.51s/it, Materializing param=model.text_model.layers.12.self_attn.q_proj.weight]Loading weights:  25%|██▍       | 120/489 [00:05<09:15,  1.51s/it, Materializing param=model.text_model.layers.12.self_attn.v_proj.weight]Loading weights:  25%|██▍       | 120/489 [00:05<09:15,  1.51s/it, Materializing param=model.text_model.layers.12.self_attn.v_proj.weight]Loading weights:  25%|██▍       | 121/489 [00:05<09:14,  1.51s/it, Materializing param=model.text_model.layers.13.input_layernorm.weight] Loading weights:  25%|██▍       | 121/489 [00:05<09:14,  1.51s/it, Materializing param=model.text_model.layers.13.input_layernorm.weight]Loading weights:  25%|██▍       | 122/489 [00:05<09:12,  1.51s/it, Materializing param=model.text_model.layers.13.mlp.down_proj.weight]  Loading weights:  25%|██▍       | 122/489 [00:05<09:12,  1.51s/it, Materializing param=model.text_model.layers.13.mlp.down_proj.weight]Loading weights:  25%|██▌       | 123/489 [00:05<09:11,  1.51s/it, Materializing param=model.text_model.layers.13.mlp.gate_proj.weight]Loading weights:  25%|██▌       | 123/489 [00:05<09:11,  1.51s/it, Materializing param=model.text_model.layers.13.mlp.gate_proj.weight]Loading weights:  25%|██▌       | 124/489 [00:05<09:09,  1.51s/it, Materializing param=model.text_model.layers.13.mlp.up_proj.weight]  Loading weights:  25%|██▌       | 124/489 [00:05<09:09,  1.51s/it, Materializing param=model.text_model.layers.13.mlp.up_proj.weight]Loading weights:  26%|██▌       | 125/489 [00:05<09:08,  1.51s/it, Materializing param=model.text_model.layers.13.post_attention_layernorm.weight]Loading weights:  26%|██▌       | 125/489 [00:05<09:08,  1.51s/it, Materializing param=model.text_model.layers.13.post_attention_layernorm.weight]Loading weights:  26%|██▌       | 126/489 [00:05<09:06,  1.51s/it, Materializing param=model.text_model.layers.13.self_attn.k_proj.weight]        Loading weights:  26%|██▌       | 126/489 [00:05<09:06,  1.51s/it, Materializing param=model.text_model.layers.13.self_attn.k_proj.weight]Loading weights:  26%|██▌       | 127/489 [00:05<09:05,  1.51s/it, Materializing param=model.text_model.layers.13.self_attn.o_proj.weight]Loading weights:  26%|██▌       | 127/489 [00:05<09:05,  1.51s/it, Materializing param=model.text_model.layers.13.self_attn.o_proj.weight]Loading weights:  26%|██▌       | 128/489 [00:05<09:03,  1.51s/it, Materializing param=model.text_model.layers.13.self_attn.q_proj.weight]Loading weights:  26%|██▌       | 128/489 [00:05<09:03,  1.51s/it, Materializing param=model.text_model.layers.13.self_attn.q_proj.weight]Loading weights:  26%|██▋       | 129/489 [00:05<09:02,  1.51s/it, Materializing param=model.text_model.layers.13.self_attn.v_proj.weight]Loading weights:  26%|██▋       | 129/489 [00:05<09:02,  1.51s/it, Materializing param=model.text_model.layers.13.self_attn.v_proj.weight]Loading weights:  27%|██▋       | 130/489 [00:05<09:00,  1.51s/it, Materializing param=model.text_model.layers.14.input_layernorm.weight] Loading weights:  27%|██▋       | 130/489 [00:05<09:00,  1.51s/it, Materializing param=model.text_model.layers.14.input_layernorm.weight]Loading weights:  27%|██▋       | 131/489 [00:05<08:59,  1.51s/it, Materializing param=model.text_model.layers.14.mlp.down_proj.weight]  Loading weights:  27%|██▋       | 131/489 [00:05<08:59,  1.51s/it, Materializing param=model.text_model.layers.14.mlp.down_proj.weight]Loading weights:  27%|██▋       | 132/489 [00:05<08:57,  1.51s/it, Materializing param=model.text_model.layers.14.mlp.gate_proj.weight]Loading weights:  27%|██▋       | 132/489 [00:05<08:57,  1.51s/it, Materializing param=model.text_model.layers.14.mlp.gate_proj.weight]Loading weights:  27%|██▋       | 133/489 [00:05<08:56,  1.51s/it, Materializing param=model.text_model.layers.14.mlp.up_proj.weight]  Loading weights:  27%|██▋       | 133/489 [00:05<08:56,  1.51s/it, Materializing param=model.text_model.layers.14.mlp.up_proj.weight]Loading weights:  27%|██▋       | 134/489 [00:05<08:54,  1.51s/it, Materializing param=model.text_model.layers.14.post_attention_layernorm.weight]Loading weights:  27%|██▋       | 134/489 [00:05<08:54,  1.51s/it, Materializing param=model.text_model.layers.14.post_attention_layernorm.weight]Loading weights:  28%|██▊       | 135/489 [00:05<08:53,  1.51s/it, Materializing param=model.text_model.layers.14.self_attn.k_proj.weight]        Loading weights:  28%|██▊       | 135/489 [00:05<08:53,  1.51s/it, Materializing param=model.text_model.layers.14.self_attn.k_proj.weight]Loading weights:  28%|██▊       | 136/489 [00:05<08:51,  1.51s/it, Materializing param=model.text_model.layers.14.self_attn.o_proj.weight]Loading weights:  28%|██▊       | 136/489 [00:05<08:51,  1.51s/it, Materializing param=model.text_model.layers.14.self_attn.o_proj.weight]Loading weights:  28%|██▊       | 137/489 [00:05<08:50,  1.51s/it, Materializing param=model.text_model.layers.14.self_attn.q_proj.weight]Loading weights:  28%|██▊       | 137/489 [00:05<08:50,  1.51s/it, Materializing param=model.text_model.layers.14.self_attn.q_proj.weight]Loading weights:  28%|██▊       | 138/489 [00:05<08:48,  1.51s/it, Materializing param=model.text_model.layers.14.self_attn.v_proj.weight]Loading weights:  28%|██▊       | 138/489 [00:05<08:48,  1.51s/it, Materializing param=model.text_model.layers.14.self_attn.v_proj.weight]Loading weights:  28%|██▊       | 139/489 [00:05<08:47,  1.51s/it, Materializing param=model.text_model.layers.15.input_layernorm.weight] Loading weights:  28%|██▊       | 139/489 [00:05<08:47,  1.51s/it, Materializing param=model.text_model.layers.15.input_layernorm.weight]Loading weights:  29%|██▊       | 140/489 [00:05<08:45,  1.51s/it, Materializing param=model.text_model.layers.15.mlp.down_proj.weight]  Loading weights:  29%|██▊       | 140/489 [00:05<08:45,  1.51s/it, Materializing param=model.text_model.layers.15.mlp.down_proj.weight]Loading weights:  29%|██▉       | 141/489 [00:05<08:44,  1.51s/it, Materializing param=model.text_model.layers.15.mlp.gate_proj.weight]Loading weights:  29%|██▉       | 141/489 [00:05<08:44,  1.51s/it, Materializing param=model.text_model.layers.15.mlp.gate_proj.weight]Loading weights:  29%|██▉       | 142/489 [00:05<08:42,  1.51s/it, Materializing param=model.text_model.layers.15.mlp.up_proj.weight]  Loading weights:  29%|██▉       | 142/489 [00:05<08:42,  1.51s/it, Materializing param=model.text_model.layers.15.mlp.up_proj.weight]Loading weights:  29%|██▉       | 143/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.mlp.up_proj.weight]Loading weights:  29%|██▉       | 143/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.post_attention_layernorm.weight]Loading weights:  29%|██▉       | 143/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.post_attention_layernorm.weight]Loading weights:  29%|██▉       | 144/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.self_attn.k_proj.weight]        Loading weights:  29%|██▉       | 144/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.self_attn.k_proj.weight]Loading weights:  30%|██▉       | 145/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.self_attn.o_proj.weight]Loading weights:  30%|██▉       | 145/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.self_attn.o_proj.weight]Loading weights:  30%|██▉       | 146/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.self_attn.q_proj.weight]Loading weights:  30%|██▉       | 146/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.self_attn.q_proj.weight]Loading weights:  30%|███       | 147/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.self_attn.v_proj.weight]Loading weights:  30%|███       | 147/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.15.self_attn.v_proj.weight]Loading weights:  30%|███       | 148/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.input_layernorm.weight] Loading weights:  30%|███       | 148/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.input_layernorm.weight]Loading weights:  30%|███       | 149/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.mlp.down_proj.weight]  Loading weights:  30%|███       | 149/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.mlp.down_proj.weight]Loading weights:  31%|███       | 150/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.mlp.gate_proj.weight]Loading weights:  31%|███       | 150/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.mlp.gate_proj.weight]Loading weights:  31%|███       | 151/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.mlp.up_proj.weight]  Loading weights:  31%|███       | 151/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.mlp.up_proj.weight]Loading weights:  31%|███       | 152/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.post_attention_layernorm.weight]Loading weights:  31%|███       | 152/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.post_attention_layernorm.weight]Loading weights:  31%|███▏      | 153/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.self_attn.k_proj.weight]        Loading weights:  31%|███▏      | 153/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.self_attn.k_proj.weight]Loading weights:  31%|███▏      | 154/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.self_attn.o_proj.weight]Loading weights:  31%|███▏      | 154/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.self_attn.o_proj.weight]Loading weights:  32%|███▏      | 155/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.self_attn.q_proj.weight]Loading weights:  32%|███▏      | 155/489 [00:05<00:07, 47.69it/s, Materializing param=model.text_model.layers.16.self_attn.q_proj.weight]Loading weights:  32%|███▏      | 156/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.16.self_attn.v_proj.weight]Loading weights:  32%|███▏      | 156/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.16.self_attn.v_proj.weight]Loading weights:  32%|███▏      | 157/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.input_layernorm.weight] Loading weights:  32%|███▏      | 157/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.input_layernorm.weight]Loading weights:  32%|███▏      | 158/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.mlp.down_proj.weight]  Loading weights:  32%|███▏      | 158/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.mlp.down_proj.weight]Loading weights:  33%|███▎      | 159/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.mlp.gate_proj.weight]Loading weights:  33%|███▎      | 159/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.mlp.gate_proj.weight]Loading weights:  33%|███▎      | 160/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.mlp.up_proj.weight]  Loading weights:  33%|███▎      | 160/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.mlp.up_proj.weight]Loading weights:  33%|███▎      | 161/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.post_attention_layernorm.weight]Loading weights:  33%|███▎      | 161/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.post_attention_layernorm.weight]Loading weights:  33%|███▎      | 162/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.self_attn.k_proj.weight]        Loading weights:  33%|███▎      | 162/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.self_attn.k_proj.weight]Loading weights:  33%|███▎      | 163/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.self_attn.o_proj.weight]Loading weights:  33%|███▎      | 163/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.self_attn.o_proj.weight]Loading weights:  34%|███▎      | 164/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.self_attn.q_proj.weight]Loading weights:  34%|███▎      | 164/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.self_attn.q_proj.weight]Loading weights:  34%|███▎      | 165/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.self_attn.v_proj.weight]Loading weights:  34%|███▎      | 165/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.17.self_attn.v_proj.weight]Loading weights:  34%|███▍      | 166/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.input_layernorm.weight] Loading weights:  34%|███▍      | 166/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.input_layernorm.weight]Loading weights:  34%|███▍      | 167/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.mlp.down_proj.weight]  Loading weights:  34%|███▍      | 167/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.mlp.down_proj.weight]Loading weights:  34%|███▍      | 168/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.mlp.gate_proj.weight]Loading weights:  34%|███▍      | 168/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.mlp.gate_proj.weight]Loading weights:  35%|███▍      | 169/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.mlp.up_proj.weight]  Loading weights:  35%|███▍      | 169/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.mlp.up_proj.weight]Loading weights:  35%|███▍      | 170/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.post_attention_layernorm.weight]Loading weights:  35%|███▍      | 170/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.post_attention_layernorm.weight]Loading weights:  35%|███▍      | 171/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.self_attn.k_proj.weight]        Loading weights:  35%|███▍      | 171/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.self_attn.k_proj.weight]Loading weights:  35%|███▌      | 172/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.self_attn.o_proj.weight]Loading weights:  35%|███▌      | 172/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.self_attn.o_proj.weight]Loading weights:  35%|███▌      | 173/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.self_attn.q_proj.weight]Loading weights:  35%|███▌      | 173/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.self_attn.q_proj.weight]Loading weights:  36%|███▌      | 174/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.self_attn.v_proj.weight]Loading weights:  36%|███▌      | 174/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.18.self_attn.v_proj.weight]Loading weights:  36%|███▌      | 175/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.input_layernorm.weight] Loading weights:  36%|███▌      | 175/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.input_layernorm.weight]Loading weights:  36%|███▌      | 176/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.mlp.down_proj.weight]  Loading weights:  36%|███▌      | 176/489 [00:05<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.mlp.down_proj.weight]Loading weights:  36%|███▌      | 177/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.mlp.gate_proj.weight]Loading weights:  36%|███▌      | 177/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.mlp.gate_proj.weight]Loading weights:  36%|███▋      | 178/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.mlp.up_proj.weight]  Loading weights:  36%|███▋      | 178/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.mlp.up_proj.weight]Loading weights:  37%|███▋      | 179/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.post_attention_layernorm.weight]Loading weights:  37%|███▋      | 179/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.post_attention_layernorm.weight]Loading weights:  37%|███▋      | 180/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.self_attn.k_proj.weight]        Loading weights:  37%|███▋      | 180/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.self_attn.k_proj.weight]Loading weights:  37%|███▋      | 181/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.self_attn.o_proj.weight]Loading weights:  37%|███▋      | 181/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.self_attn.o_proj.weight]Loading weights:  37%|███▋      | 182/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.self_attn.q_proj.weight]Loading weights:  37%|███▋      | 182/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.self_attn.q_proj.weight]Loading weights:  37%|███▋      | 183/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.self_attn.v_proj.weight]Loading weights:  37%|███▋      | 183/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.19.self_attn.v_proj.weight]Loading weights:  38%|███▊      | 184/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.20.input_layernorm.weight] Loading weights:  38%|███▊      | 184/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.20.input_layernorm.weight]Loading weights:  38%|███▊      | 185/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.20.mlp.down_proj.weight]  Loading weights:  38%|███▊      | 185/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.20.mlp.down_proj.weight]Loading weights:  38%|███▊      | 186/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.20.mlp.gate_proj.weight]Loading weights:  38%|███▊      | 186/489 [00:06<00:06, 47.69it/s, Materializing param=model.text_model.layers.20.mlp.gate_proj.weight]Loading weights:  38%|███▊      | 187/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.mlp.gate_proj.weight]Loading weights:  38%|███▊      | 187/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.mlp.up_proj.weight]  Loading weights:  38%|███▊      | 187/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.mlp.up_proj.weight]Loading weights:  38%|███▊      | 188/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.post_attention_layernorm.weight]Loading weights:  38%|███▊      | 188/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.post_attention_layernorm.weight]Loading weights:  39%|███▊      | 189/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.self_attn.k_proj.weight]        Loading weights:  39%|███▊      | 189/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.self_attn.k_proj.weight]Loading weights:  39%|███▉      | 190/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.self_attn.o_proj.weight]Loading weights:  39%|███▉      | 190/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.self_attn.o_proj.weight]Loading weights:  39%|███▉      | 191/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.self_attn.q_proj.weight]Loading weights:  39%|███▉      | 191/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.self_attn.q_proj.weight]Loading weights:  39%|███▉      | 192/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.self_attn.v_proj.weight]Loading weights:  39%|███▉      | 192/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.20.self_attn.v_proj.weight]Loading weights:  39%|███▉      | 193/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.21.input_layernorm.weight] Loading weights:  39%|███▉      | 193/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.21.input_layernorm.weight]Loading weights:  40%|███▉      | 194/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.21.mlp.down_proj.weight]  Loading weights:  40%|███▉      | 194/489 [00:06<00:06, 49.11it/s, Materializing param=model.text_model.layers.21.mlp.down_proj.weight]Loading weights:  40%|███▉      | 195/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.mlp.gate_proj.weight]Loading weights:  40%|███▉      | 195/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.mlp.gate_proj.weight]Loading weights:  40%|████      | 196/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.mlp.up_proj.weight]  Loading weights:  40%|████      | 196/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.mlp.up_proj.weight]Loading weights:  40%|████      | 197/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.post_attention_layernorm.weight]Loading weights:  40%|████      | 197/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.post_attention_layernorm.weight]Loading weights:  40%|████      | 198/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.self_attn.k_proj.weight]        Loading weights:  40%|████      | 198/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.self_attn.k_proj.weight]Loading weights:  41%|████      | 199/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.self_attn.o_proj.weight]Loading weights:  41%|████      | 199/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.self_attn.o_proj.weight]Loading weights:  41%|████      | 200/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.self_attn.q_proj.weight]Loading weights:  41%|████      | 200/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.self_attn.q_proj.weight]Loading weights:  41%|████      | 201/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.self_attn.v_proj.weight]Loading weights:  41%|████      | 201/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.21.self_attn.v_proj.weight]Loading weights:  41%|████▏     | 202/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.input_layernorm.weight] Loading weights:  41%|████▏     | 202/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.input_layernorm.weight]Loading weights:  42%|████▏     | 203/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.mlp.down_proj.weight]  Loading weights:  42%|████▏     | 203/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.mlp.down_proj.weight]Loading weights:  42%|████▏     | 204/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.mlp.gate_proj.weight]Loading weights:  42%|████▏     | 204/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.mlp.gate_proj.weight]Loading weights:  42%|████▏     | 205/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.mlp.up_proj.weight]  Loading weights:  42%|████▏     | 205/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.mlp.up_proj.weight]Loading weights:  42%|████▏     | 206/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.post_attention_layernorm.weight]Loading weights:  42%|████▏     | 206/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.post_attention_layernorm.weight]Loading weights:  42%|████▏     | 207/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.self_attn.k_proj.weight]        Loading weights:  42%|████▏     | 207/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.self_attn.k_proj.weight]Loading weights:  43%|████▎     | 208/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.self_attn.o_proj.weight]Loading weights:  43%|████▎     | 208/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.self_attn.o_proj.weight]Loading weights:  43%|████▎     | 209/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.self_attn.q_proj.weight]Loading weights:  43%|████▎     | 209/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.self_attn.q_proj.weight]Loading weights:  43%|████▎     | 210/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.self_attn.v_proj.weight]Loading weights:  43%|████▎     | 210/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.22.self_attn.v_proj.weight]Loading weights:  43%|████▎     | 211/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.input_layernorm.weight] Loading weights:  43%|████▎     | 211/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.input_layernorm.weight]Loading weights:  43%|████▎     | 212/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.mlp.down_proj.weight]  Loading weights:  43%|████▎     | 212/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.mlp.down_proj.weight]Loading weights:  44%|████▎     | 213/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.mlp.gate_proj.weight]Loading weights:  44%|████▎     | 213/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.mlp.gate_proj.weight]Loading weights:  44%|████▍     | 214/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.mlp.up_proj.weight]  Loading weights:  44%|████▍     | 214/489 [00:06<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.mlp.up_proj.weight]Loading weights:  44%|████▍     | 215/489 [00:07<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.post_attention_layernorm.weight]Loading weights:  44%|████▍     | 215/489 [00:07<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.post_attention_layernorm.weight]Loading weights:  44%|████▍     | 216/489 [00:07<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.self_attn.k_proj.weight]        Loading weights:  44%|████▍     | 216/489 [00:07<00:05, 49.11it/s, Materializing param=model.text_model.layers.23.self_attn.k_proj.weight]Loading weights:  44%|████▍     | 217/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.23.self_attn.k_proj.weight]Loading weights:  44%|████▍     | 217/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.23.self_attn.o_proj.weight]Loading weights:  44%|████▍     | 217/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.23.self_attn.o_proj.weight]Loading weights:  45%|████▍     | 218/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.23.self_attn.q_proj.weight]Loading weights:  45%|████▍     | 218/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.23.self_attn.q_proj.weight]Loading weights:  45%|████▍     | 219/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.23.self_attn.v_proj.weight]Loading weights:  45%|████▍     | 219/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.23.self_attn.v_proj.weight]Loading weights:  45%|████▍     | 220/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.input_layernorm.weight] Loading weights:  45%|████▍     | 220/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.input_layernorm.weight]Loading weights:  45%|████▌     | 221/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.mlp.down_proj.weight]  Loading weights:  45%|████▌     | 221/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.mlp.down_proj.weight]Loading weights:  45%|████▌     | 222/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.mlp.gate_proj.weight]Loading weights:  45%|████▌     | 222/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.mlp.gate_proj.weight]Loading weights:  46%|████▌     | 223/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.mlp.up_proj.weight]  Loading weights:  46%|████▌     | 223/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.mlp.up_proj.weight]Loading weights:  46%|████▌     | 224/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.post_attention_layernorm.weight]Loading weights:  46%|████▌     | 224/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.post_attention_layernorm.weight]Loading weights:  46%|████▌     | 225/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.self_attn.k_proj.weight]        Loading weights:  46%|████▌     | 225/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.self_attn.k_proj.weight]Loading weights:  46%|████▌     | 226/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.self_attn.o_proj.weight]Loading weights:  46%|████▌     | 226/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.self_attn.o_proj.weight]Loading weights:  46%|████▋     | 227/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.self_attn.q_proj.weight]Loading weights:  46%|████▋     | 227/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.self_attn.q_proj.weight]Loading weights:  47%|████▋     | 228/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.self_attn.v_proj.weight]Loading weights:  47%|████▋     | 228/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.24.self_attn.v_proj.weight]Loading weights:  47%|████▋     | 229/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.input_layernorm.weight] Loading weights:  47%|████▋     | 229/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.input_layernorm.weight]Loading weights:  47%|████▋     | 230/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.mlp.down_proj.weight]  Loading weights:  47%|████▋     | 230/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.mlp.down_proj.weight]Loading weights:  47%|████▋     | 231/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.mlp.gate_proj.weight]Loading weights:  47%|████▋     | 231/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.mlp.gate_proj.weight]Loading weights:  47%|████▋     | 232/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.mlp.up_proj.weight]  Loading weights:  47%|████▋     | 232/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.mlp.up_proj.weight]Loading weights:  48%|████▊     | 233/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.post_attention_layernorm.weight]Loading weights:  48%|████▊     | 233/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.post_attention_layernorm.weight]Loading weights:  48%|████▊     | 234/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.self_attn.k_proj.weight]        Loading weights:  48%|████▊     | 234/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.self_attn.k_proj.weight]Loading weights:  48%|████▊     | 235/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.self_attn.o_proj.weight]Loading weights:  48%|████▊     | 235/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.self_attn.o_proj.weight]Loading weights:  48%|████▊     | 236/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.self_attn.q_proj.weight]Loading weights:  48%|████▊     | 236/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.self_attn.q_proj.weight]Loading weights:  48%|████▊     | 237/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.self_attn.v_proj.weight]Loading weights:  48%|████▊     | 237/489 [00:07<00:05, 45.86it/s, Materializing param=model.text_model.layers.25.self_attn.v_proj.weight]Loading weights:  49%|████▊     | 238/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.25.self_attn.v_proj.weight]Loading weights:  49%|████▊     | 238/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.input_layernorm.weight] Loading weights:  49%|████▊     | 238/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.input_layernorm.weight]Loading weights:  49%|████▉     | 239/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.mlp.down_proj.weight]  Loading weights:  49%|████▉     | 239/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.mlp.down_proj.weight]Loading weights:  49%|████▉     | 240/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.mlp.gate_proj.weight]Loading weights:  49%|████▉     | 240/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.mlp.gate_proj.weight]Loading weights:  49%|████▉     | 241/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.mlp.up_proj.weight]  Loading weights:  49%|████▉     | 241/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.mlp.up_proj.weight]Loading weights:  49%|████▉     | 242/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.post_attention_layernorm.weight]Loading weights:  49%|████▉     | 242/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.post_attention_layernorm.weight]Loading weights:  50%|████▉     | 243/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.self_attn.k_proj.weight]        Loading weights:  50%|████▉     | 243/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.self_attn.k_proj.weight]Loading weights:  50%|████▉     | 244/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.self_attn.o_proj.weight]Loading weights:  50%|████▉     | 244/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.self_attn.o_proj.weight]Loading weights:  50%|█████     | 245/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.self_attn.q_proj.weight]Loading weights:  50%|█████     | 245/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.self_attn.q_proj.weight]Loading weights:  50%|█████     | 246/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.self_attn.v_proj.weight]Loading weights:  50%|█████     | 246/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.26.self_attn.v_proj.weight]Loading weights:  51%|█████     | 247/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.input_layernorm.weight] Loading weights:  51%|█████     | 247/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.input_layernorm.weight]Loading weights:  51%|█████     | 248/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.mlp.down_proj.weight]  Loading weights:  51%|█████     | 248/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.mlp.down_proj.weight]Loading weights:  51%|█████     | 249/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.mlp.gate_proj.weight]Loading weights:  51%|█████     | 249/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.mlp.gate_proj.weight]Loading weights:  51%|█████     | 250/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.mlp.up_proj.weight]  Loading weights:  51%|█████     | 250/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.mlp.up_proj.weight]Loading weights:  51%|█████▏    | 251/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.post_attention_layernorm.weight]Loading weights:  51%|█████▏    | 251/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.post_attention_layernorm.weight]Loading weights:  52%|█████▏    | 252/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.self_attn.k_proj.weight]        Loading weights:  52%|█████▏    | 252/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.self_attn.k_proj.weight]Loading weights:  52%|█████▏    | 253/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.self_attn.o_proj.weight]Loading weights:  52%|█████▏    | 253/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.self_attn.o_proj.weight]Loading weights:  52%|█████▏    | 254/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.self_attn.q_proj.weight]Loading weights:  52%|█████▏    | 254/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.self_attn.q_proj.weight]Loading weights:  52%|█████▏    | 255/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.self_attn.v_proj.weight]Loading weights:  52%|█████▏    | 255/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.27.self_attn.v_proj.weight]Loading weights:  52%|█████▏    | 256/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.28.input_layernorm.weight] Loading weights:  52%|█████▏    | 256/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.28.input_layernorm.weight]Loading weights:  53%|█████▎    | 257/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.28.mlp.down_proj.weight]  Loading weights:  53%|█████▎    | 257/489 [00:07<00:05, 45.72it/s, Materializing param=model.text_model.layers.28.mlp.down_proj.weight]Loading weights:  53%|█████▎    | 258/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.mlp.down_proj.weight]Loading weights:  53%|█████▎    | 258/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.mlp.gate_proj.weight]Loading weights:  53%|█████▎    | 258/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.mlp.gate_proj.weight]Loading weights:  53%|█████▎    | 259/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.mlp.up_proj.weight]  Loading weights:  53%|█████▎    | 259/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.mlp.up_proj.weight]Loading weights:  53%|█████▎    | 260/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.post_attention_layernorm.weight]Loading weights:  53%|█████▎    | 260/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.post_attention_layernorm.weight]Loading weights:  53%|█████▎    | 261/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.self_attn.k_proj.weight]        Loading weights:  53%|█████▎    | 261/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.self_attn.k_proj.weight]Loading weights:  54%|█████▎    | 262/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.self_attn.o_proj.weight]Loading weights:  54%|█████▎    | 262/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.self_attn.o_proj.weight]Loading weights:  54%|█████▍    | 263/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.self_attn.q_proj.weight]Loading weights:  54%|█████▍    | 263/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.self_attn.q_proj.weight]Loading weights:  54%|█████▍    | 264/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.self_attn.v_proj.weight]Loading weights:  54%|█████▍    | 264/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.28.self_attn.v_proj.weight]Loading weights:  54%|█████▍    | 265/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.input_layernorm.weight] Loading weights:  54%|█████▍    | 265/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.input_layernorm.weight]Loading weights:  54%|█████▍    | 266/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.mlp.down_proj.weight]  Loading weights:  54%|█████▍    | 266/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.mlp.down_proj.weight]Loading weights:  55%|█████▍    | 267/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.mlp.gate_proj.weight]Loading weights:  55%|█████▍    | 267/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.mlp.gate_proj.weight]Loading weights:  55%|█████▍    | 268/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.mlp.up_proj.weight]  Loading weights:  55%|█████▍    | 268/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.mlp.up_proj.weight]Loading weights:  55%|█████▌    | 269/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.post_attention_layernorm.weight]Loading weights:  55%|█████▌    | 269/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.post_attention_layernorm.weight]Loading weights:  55%|█████▌    | 270/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.self_attn.k_proj.weight]        Loading weights:  55%|█████▌    | 270/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.self_attn.k_proj.weight]Loading weights:  55%|█████▌    | 271/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.self_attn.o_proj.weight]Loading weights:  55%|█████▌    | 271/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.self_attn.o_proj.weight]Loading weights:  56%|█████▌    | 272/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.self_attn.q_proj.weight]Loading weights:  56%|█████▌    | 272/489 [00:07<00:04, 46.89it/s, Materializing param=model.text_model.layers.29.self_attn.q_proj.weight]Loading weights:  56%|█████▌    | 273/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.29.self_attn.q_proj.weight]Loading weights:  56%|█████▌    | 273/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.29.self_attn.v_proj.weight]Loading weights:  56%|█████▌    | 273/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.29.self_attn.v_proj.weight]Loading weights:  56%|█████▌    | 274/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.input_layernorm.weight] Loading weights:  56%|█████▌    | 274/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.input_layernorm.weight]Loading weights:  56%|█████▌    | 275/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.mlp.down_proj.weight]  Loading weights:  56%|█████▌    | 275/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.mlp.down_proj.weight]Loading weights:  56%|█████▋    | 276/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.mlp.gate_proj.weight]Loading weights:  56%|█████▋    | 276/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.mlp.gate_proj.weight]Loading weights:  57%|█████▋    | 277/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.mlp.up_proj.weight]  Loading weights:  57%|█████▋    | 277/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.mlp.up_proj.weight]Loading weights:  57%|█████▋    | 278/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.post_attention_layernorm.weight]Loading weights:  57%|█████▋    | 278/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.post_attention_layernorm.weight]Loading weights:  57%|█████▋    | 279/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.self_attn.k_proj.weight]        Loading weights:  57%|█████▋    | 279/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.self_attn.k_proj.weight]Loading weights:  57%|█████▋    | 280/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.self_attn.o_proj.weight]Loading weights:  57%|█████▋    | 280/489 [00:08<00:04, 52.14it/s, Materializing param=model.text_model.layers.30.self_attn.o_proj.weight]Loading weights:  57%|█████▋    | 281/489 [00:08<00:03, 52.14it/s, Materializing param=model.text_model.layers.30.self_attn.q_proj.weight]Loading weights:  57%|█████▋    | 281/489 [00:08<00:03, 52.14it/s, Materializing param=model.text_model.layers.30.self_attn.q_proj.weight]Loading weights:  58%|█████▊    | 282/489 [00:08<00:03, 52.14it/s, Materializing param=model.text_model.layers.30.self_attn.v_proj.weight]Loading weights:  58%|█████▊    | 282/489 [00:08<00:03, 52.14it/s, Materializing param=model.text_model.layers.30.self_attn.v_proj.weight]Loading weights:  58%|█████▊    | 283/489 [00:08<00:03, 52.14it/s, Materializing param=model.text_model.layers.31.input_layernorm.weight] Loading weights:  58%|█████▊    | 283/489 [00:08<00:03, 52.14it/s, Materializing param=model.text_model.layers.31.input_layernorm.weight]Loading weights:  58%|█████▊    | 284/489 [00:08<00:03, 52.14it/s, Materializing param=model.text_model.layers.31.mlp.down_proj.weight]  Loading weights:  58%|█████▊    | 284/489 [00:08<00:03, 52.14it/s, Materializing param=model.text_model.layers.31.mlp.down_proj.weight]Loading weights:  58%|█████▊    | 285/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.mlp.down_proj.weight]Loading weights:  58%|█████▊    | 285/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.mlp.gate_proj.weight]Loading weights:  58%|█████▊    | 285/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.mlp.gate_proj.weight]Loading weights:  58%|█████▊    | 286/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.mlp.up_proj.weight]  Loading weights:  58%|█████▊    | 286/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.mlp.up_proj.weight]Loading weights:  59%|█████▊    | 287/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.post_attention_layernorm.weight]Loading weights:  59%|█████▊    | 287/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.post_attention_layernorm.weight]Loading weights:  59%|█████▉    | 288/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.self_attn.k_proj.weight]        Loading weights:  59%|█████▉    | 288/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.self_attn.k_proj.weight]Loading weights:  59%|█████▉    | 289/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.self_attn.o_proj.weight]Loading weights:  59%|█████▉    | 289/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.self_attn.o_proj.weight]Loading weights:  59%|█████▉    | 290/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.self_attn.q_proj.weight]Loading weights:  59%|█████▉    | 290/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.self_attn.q_proj.weight]Loading weights:  60%|█████▉    | 291/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.self_attn.v_proj.weight]Loading weights:  60%|█████▉    | 291/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.layers.31.self_attn.v_proj.weight]Loading weights:  60%|█████▉    | 292/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.norm.weight]                      Loading weights:  60%|█████▉    | 292/489 [00:08<00:04, 47.56it/s, Materializing param=model.text_model.norm.weight]Loading weights:  60%|█████▉    | 293/489 [00:08<00:04, 47.56it/s, Materializing param=model.vision_model.embeddings.patch_embedding.bias]Loading weights:  60%|█████▉    | 293/489 [00:08<00:04, 47.56it/s, Materializing param=model.vision_model.embeddings.patch_embedding.bias]Loading weights:  60%|██████    | 294/489 [00:08<00:04, 47.56it/s, Materializing param=model.vision_model.embeddings.patch_embedding.weight]Loading weights:  60%|██████    | 294/489 [00:08<00:04, 47.56it/s, Materializing param=model.vision_model.embeddings.patch_embedding.weight]Loading weights:  60%|██████    | 295/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.embeddings.patch_embedding.weight]Loading weights:  60%|██████    | 295/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.embeddings.position_embedding.weight]Loading weights:  60%|██████    | 295/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.embeddings.position_embedding.weight]Loading weights:  61%|██████    | 296/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.layer_norm1.bias]   Loading weights:  61%|██████    | 296/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.layer_norm1.bias]Loading weights:  61%|██████    | 297/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.layer_norm1.weight]Loading weights:  61%|██████    | 297/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.layer_norm1.weight]Loading weights:  61%|██████    | 298/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.layer_norm2.bias]  Loading weights:  61%|██████    | 298/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.layer_norm2.bias]Loading weights:  61%|██████    | 299/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.layer_norm2.weight]Loading weights:  61%|██████    | 299/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.layer_norm2.weight]Loading weights:  61%|██████▏   | 300/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc1.bias]      Loading weights:  61%|██████▏   | 300/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc1.bias]Loading weights:  62%|██████▏   | 301/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc1.weight]Loading weights:  62%|██████▏   | 301/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc1.weight]Loading weights:  62%|██████▏   | 302/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc2.bias]  Loading weights:  62%|██████▏   | 302/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc2.bias]Loading weights:  62%|██████▏   | 303/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc2.weight]Loading weights:  62%|██████▏   | 303/489 [00:08<00:03, 51.03it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc2.weight]Loading weights:  62%|██████▏   | 304/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.mlp.fc2.weight]Loading weights:  62%|██████▏   | 304/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.k_proj.bias]Loading weights:  62%|██████▏   | 304/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.k_proj.bias]Loading weights:  62%|██████▏   | 305/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.k_proj.weight]Loading weights:  62%|██████▏   | 305/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.k_proj.weight]Loading weights:  63%|██████▎   | 306/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.out_proj.bias]Loading weights:  63%|██████▎   | 306/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.out_proj.bias]Loading weights:  63%|██████▎   | 307/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.out_proj.weight]Loading weights:  63%|██████▎   | 307/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.out_proj.weight]Loading weights:  63%|██████▎   | 308/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.q_proj.bias]    Loading weights:  63%|██████▎   | 308/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.q_proj.bias]Loading weights:  63%|██████▎   | 309/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.q_proj.weight]Loading weights:  63%|██████▎   | 309/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.q_proj.weight]Loading weights:  63%|██████▎   | 310/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.v_proj.bias]  Loading weights:  63%|██████▎   | 310/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.v_proj.bias]Loading weights:  64%|██████▎   | 311/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.v_proj.weight]Loading weights:  64%|██████▎   | 311/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.0.self_attn.v_proj.weight]Loading weights:  64%|██████▍   | 312/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.layer_norm1.bias]       Loading weights:  64%|██████▍   | 312/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.layer_norm1.bias]Loading weights:  64%|██████▍   | 313/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.layer_norm1.weight]Loading weights:  64%|██████▍   | 313/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.layer_norm1.weight]Loading weights:  64%|██████▍   | 314/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.layer_norm2.bias]  Loading weights:  64%|██████▍   | 314/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.layer_norm2.bias]Loading weights:  64%|██████▍   | 315/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.layer_norm2.weight]Loading weights:  64%|██████▍   | 315/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.layer_norm2.weight]Loading weights:  65%|██████▍   | 316/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc1.bias]      Loading weights:  65%|██████▍   | 316/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc1.bias]Loading weights:  65%|██████▍   | 317/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc1.weight]Loading weights:  65%|██████▍   | 317/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc1.weight]Loading weights:  65%|██████▌   | 318/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc2.bias]  Loading weights:  65%|██████▌   | 318/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc2.bias]Loading weights:  65%|██████▌   | 319/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc2.weight]Loading weights:  65%|██████▌   | 319/489 [00:08<00:03, 47.95it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc2.weight]Loading weights:  65%|██████▌   | 320/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.mlp.fc2.weight]Loading weights:  65%|██████▌   | 320/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.k_proj.bias]Loading weights:  65%|██████▌   | 320/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.k_proj.bias]Loading weights:  66%|██████▌   | 321/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.k_proj.weight]Loading weights:  66%|██████▌   | 321/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.k_proj.weight]Loading weights:  66%|██████▌   | 322/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.out_proj.bias]Loading weights:  66%|██████▌   | 322/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.out_proj.bias]Loading weights:  66%|██████▌   | 323/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.out_proj.weight]Loading weights:  66%|██████▌   | 323/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.out_proj.weight]Loading weights:  66%|██████▋   | 324/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.q_proj.bias]    Loading weights:  66%|██████▋   | 324/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.q_proj.bias]Loading weights:  66%|██████▋   | 325/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.q_proj.weight]Loading weights:  66%|██████▋   | 325/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.q_proj.weight]Loading weights:  67%|██████▋   | 326/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.v_proj.bias]  Loading weights:  67%|██████▋   | 326/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.v_proj.bias]Loading weights:  67%|██████▋   | 327/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.v_proj.weight]Loading weights:  67%|██████▋   | 327/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.1.self_attn.v_proj.weight]Loading weights:  67%|██████▋   | 328/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.layer_norm1.bias]       Loading weights:  67%|██████▋   | 328/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.layer_norm1.bias]Loading weights:  67%|██████▋   | 329/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.layer_norm1.weight]Loading weights:  67%|██████▋   | 329/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.layer_norm1.weight]Loading weights:  67%|██████▋   | 330/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.layer_norm2.bias]  Loading weights:  67%|██████▋   | 330/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.layer_norm2.bias]Loading weights:  68%|██████▊   | 331/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.layer_norm2.weight]Loading weights:  68%|██████▊   | 331/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.layer_norm2.weight]Loading weights:  68%|██████▊   | 332/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.mlp.fc1.bias]      Loading weights:  68%|██████▊   | 332/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.mlp.fc1.bias]Loading weights:  68%|██████▊   | 333/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.mlp.fc1.weight]Loading weights:  68%|██████▊   | 333/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.mlp.fc1.weight]Loading weights:  68%|██████▊   | 334/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.mlp.fc2.bias]  Loading weights:  68%|██████▊   | 334/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.mlp.fc2.bias]Loading weights:  69%|██████▊   | 335/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.mlp.fc2.weight]Loading weights:  69%|██████▊   | 335/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.mlp.fc2.weight]Loading weights:  69%|██████▊   | 336/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.k_proj.bias]Loading weights:  69%|██████▊   | 336/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.k_proj.bias]Loading weights:  69%|██████▉   | 337/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.k_proj.weight]Loading weights:  69%|██████▉   | 337/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.k_proj.weight]Loading weights:  69%|██████▉   | 338/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.out_proj.bias]Loading weights:  69%|██████▉   | 338/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.out_proj.bias]Loading weights:  69%|██████▉   | 339/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.out_proj.weight]Loading weights:  69%|██████▉   | 339/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.out_proj.weight]Loading weights:  70%|██████▉   | 340/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.q_proj.bias]    Loading weights:  70%|██████▉   | 340/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.q_proj.bias]Loading weights:  70%|██████▉   | 341/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.q_proj.weight]Loading weights:  70%|██████▉   | 341/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.q_proj.weight]Loading weights:  70%|██████▉   | 342/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.v_proj.bias]  Loading weights:  70%|██████▉   | 342/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.v_proj.bias]Loading weights:  70%|███████   | 343/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.v_proj.weight]Loading weights:  70%|███████   | 343/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.2.self_attn.v_proj.weight]Loading weights:  70%|███████   | 344/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.layer_norm1.bias]       Loading weights:  70%|███████   | 344/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.layer_norm1.bias]Loading weights:  71%|███████   | 345/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.layer_norm1.weight]Loading weights:  71%|███████   | 345/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.layer_norm1.weight]Loading weights:  71%|███████   | 346/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.layer_norm2.bias]  Loading weights:  71%|███████   | 346/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.layer_norm2.bias]Loading weights:  71%|███████   | 347/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.layer_norm2.weight]Loading weights:  71%|███████   | 347/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.layer_norm2.weight]Loading weights:  71%|███████   | 348/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.mlp.fc1.bias]      Loading weights:  71%|███████   | 348/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.mlp.fc1.bias]Loading weights:  71%|███████▏  | 349/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.mlp.fc1.weight]Loading weights:  71%|███████▏  | 349/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.mlp.fc1.weight]Loading weights:  72%|███████▏  | 350/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.mlp.fc2.bias]  Loading weights:  72%|███████▏  | 350/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.mlp.fc2.bias]Loading weights:  72%|███████▏  | 351/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.mlp.fc2.weight]Loading weights:  72%|███████▏  | 351/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.mlp.fc2.weight]Loading weights:  72%|███████▏  | 352/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.k_proj.bias]Loading weights:  72%|███████▏  | 352/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.k_proj.bias]Loading weights:  72%|███████▏  | 353/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.k_proj.weight]Loading weights:  72%|███████▏  | 353/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.k_proj.weight]Loading weights:  72%|███████▏  | 354/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.out_proj.bias]Loading weights:  72%|███████▏  | 354/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.out_proj.bias]Loading weights:  73%|███████▎  | 355/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.out_proj.weight]Loading weights:  73%|███████▎  | 355/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.out_proj.weight]Loading weights:  73%|███████▎  | 356/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.q_proj.bias]    Loading weights:  73%|███████▎  | 356/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.q_proj.bias]Loading weights:  73%|███████▎  | 357/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.q_proj.weight]Loading weights:  73%|███████▎  | 357/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.q_proj.weight]Loading weights:  73%|███████▎  | 358/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.v_proj.bias]  Loading weights:  73%|███████▎  | 358/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.v_proj.bias]Loading weights:  73%|███████▎  | 359/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.v_proj.weight]Loading weights:  73%|███████▎  | 359/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.3.self_attn.v_proj.weight]Loading weights:  74%|███████▎  | 360/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.layer_norm1.bias]       Loading weights:  74%|███████▎  | 360/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.layer_norm1.bias]Loading weights:  74%|███████▍  | 361/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.layer_norm1.weight]Loading weights:  74%|███████▍  | 361/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.layer_norm1.weight]Loading weights:  74%|███████▍  | 362/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.layer_norm2.bias]  Loading weights:  74%|███████▍  | 362/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.layer_norm2.bias]Loading weights:  74%|███████▍  | 363/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.layer_norm2.weight]Loading weights:  74%|███████▍  | 363/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.layer_norm2.weight]Loading weights:  74%|███████▍  | 364/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc1.bias]      Loading weights:  74%|███████▍  | 364/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc1.bias]Loading weights:  75%|███████▍  | 365/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc1.weight]Loading weights:  75%|███████▍  | 365/489 [00:08<00:02, 57.17it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc1.weight]Loading weights:  75%|███████▍  | 366/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc1.weight]Loading weights:  75%|███████▍  | 366/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc2.bias]  Loading weights:  75%|███████▍  | 366/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc2.bias]Loading weights:  75%|███████▌  | 367/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc2.weight]Loading weights:  75%|███████▌  | 367/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.mlp.fc2.weight]Loading weights:  75%|███████▌  | 368/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.k_proj.bias]Loading weights:  75%|███████▌  | 368/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.k_proj.bias]Loading weights:  75%|███████▌  | 369/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.k_proj.weight]Loading weights:  75%|███████▌  | 369/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.k_proj.weight]Loading weights:  76%|███████▌  | 370/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.out_proj.bias]Loading weights:  76%|███████▌  | 370/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.out_proj.bias]Loading weights:  76%|███████▌  | 371/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.out_proj.weight]Loading weights:  76%|███████▌  | 371/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.out_proj.weight]Loading weights:  76%|███████▌  | 372/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.q_proj.bias]    Loading weights:  76%|███████▌  | 372/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.q_proj.bias]Loading weights:  76%|███████▋  | 373/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.q_proj.weight]Loading weights:  76%|███████▋  | 373/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.q_proj.weight]Loading weights:  76%|███████▋  | 374/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.v_proj.bias]  Loading weights:  76%|███████▋  | 374/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.v_proj.bias]Loading weights:  77%|███████▋  | 375/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.v_proj.weight]Loading weights:  77%|███████▋  | 375/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.4.self_attn.v_proj.weight]Loading weights:  77%|███████▋  | 376/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.layer_norm1.bias]       Loading weights:  77%|███████▋  | 376/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.layer_norm1.bias]Loading weights:  77%|███████▋  | 377/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.layer_norm1.weight]Loading weights:  77%|███████▋  | 377/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.layer_norm1.weight]Loading weights:  77%|███████▋  | 378/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.layer_norm2.bias]  Loading weights:  77%|███████▋  | 378/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.layer_norm2.bias]Loading weights:  78%|███████▊  | 379/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.layer_norm2.weight]Loading weights:  78%|███████▊  | 379/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.layer_norm2.weight]Loading weights:  78%|███████▊  | 380/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.mlp.fc1.bias]      Loading weights:  78%|███████▊  | 380/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.mlp.fc1.bias]Loading weights:  78%|███████▊  | 381/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.mlp.fc1.weight]Loading weights:  78%|███████▊  | 381/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.mlp.fc1.weight]Loading weights:  78%|███████▊  | 382/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.mlp.fc2.bias]  Loading weights:  78%|███████▊  | 382/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.mlp.fc2.bias]Loading weights:  78%|███████▊  | 383/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.mlp.fc2.weight]Loading weights:  78%|███████▊  | 383/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.mlp.fc2.weight]Loading weights:  79%|███████▊  | 384/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.k_proj.bias]Loading weights:  79%|███████▊  | 384/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.k_proj.bias]Loading weights:  79%|███████▊  | 385/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.k_proj.weight]Loading weights:  79%|███████▊  | 385/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.k_proj.weight]Loading weights:  79%|███████▉  | 386/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.out_proj.bias]Loading weights:  79%|███████▉  | 386/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.out_proj.bias]Loading weights:  79%|███████▉  | 387/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.out_proj.weight]Loading weights:  79%|███████▉  | 387/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.out_proj.weight]Loading weights:  79%|███████▉  | 388/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.q_proj.bias]    Loading weights:  79%|███████▉  | 388/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.q_proj.bias]Loading weights:  80%|███████▉  | 389/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.q_proj.weight]Loading weights:  80%|███████▉  | 389/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.q_proj.weight]Loading weights:  80%|███████▉  | 390/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.v_proj.bias]  Loading weights:  80%|███████▉  | 390/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.v_proj.bias]Loading weights:  80%|███████▉  | 391/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.v_proj.weight]Loading weights:  80%|███████▉  | 391/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.5.self_attn.v_proj.weight]Loading weights:  80%|████████  | 392/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.layer_norm1.bias]       Loading weights:  80%|████████  | 392/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.layer_norm1.bias]Loading weights:  80%|████████  | 393/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.layer_norm1.weight]Loading weights:  80%|████████  | 393/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.layer_norm1.weight]Loading weights:  81%|████████  | 394/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.layer_norm2.bias]  Loading weights:  81%|████████  | 394/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.layer_norm2.bias]Loading weights:  81%|████████  | 395/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.layer_norm2.weight]Loading weights:  81%|████████  | 395/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.layer_norm2.weight]Loading weights:  81%|████████  | 396/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.mlp.fc1.bias]      Loading weights:  81%|████████  | 396/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.mlp.fc1.bias]Loading weights:  81%|████████  | 397/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.mlp.fc1.weight]Loading weights:  81%|████████  | 397/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.mlp.fc1.weight]Loading weights:  81%|████████▏ | 398/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.mlp.fc2.bias]  Loading weights:  81%|████████▏ | 398/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.mlp.fc2.bias]Loading weights:  82%|████████▏ | 399/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.mlp.fc2.weight]Loading weights:  82%|████████▏ | 399/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.mlp.fc2.weight]Loading weights:  82%|████████▏ | 400/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.k_proj.bias]Loading weights:  82%|████████▏ | 400/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.k_proj.bias]Loading weights:  82%|████████▏ | 401/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.k_proj.weight]Loading weights:  82%|████████▏ | 401/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.k_proj.weight]Loading weights:  82%|████████▏ | 402/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.out_proj.bias]Loading weights:  82%|████████▏ | 402/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.out_proj.bias]Loading weights:  82%|████████▏ | 403/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.out_proj.weight]Loading weights:  82%|████████▏ | 403/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.out_proj.weight]Loading weights:  83%|████████▎ | 404/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.q_proj.bias]    Loading weights:  83%|████████▎ | 404/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.q_proj.bias]Loading weights:  83%|████████▎ | 405/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.q_proj.weight]Loading weights:  83%|████████▎ | 405/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.q_proj.weight]Loading weights:  83%|████████▎ | 406/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.v_proj.bias]  Loading weights:  83%|████████▎ | 406/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.v_proj.bias]Loading weights:  83%|████████▎ | 407/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.v_proj.weight]Loading weights:  83%|████████▎ | 407/489 [00:09<00:01, 75.60it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.v_proj.weight]Loading weights:  83%|████████▎ | 408/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.6.self_attn.v_proj.weight]Loading weights:  83%|████████▎ | 408/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.layer_norm1.bias]       Loading weights:  83%|████████▎ | 408/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.layer_norm1.bias]Loading weights:  84%|████████▎ | 409/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.layer_norm1.weight]Loading weights:  84%|████████▎ | 409/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.layer_norm1.weight]Loading weights:  84%|████████▍ | 410/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.layer_norm2.bias]  Loading weights:  84%|████████▍ | 410/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.layer_norm2.bias]Loading weights:  84%|████████▍ | 411/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.layer_norm2.weight]Loading weights:  84%|████████▍ | 411/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.layer_norm2.weight]Loading weights:  84%|████████▍ | 412/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.mlp.fc1.bias]      Loading weights:  84%|████████▍ | 412/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.mlp.fc1.bias]Loading weights:  84%|████████▍ | 413/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.mlp.fc1.weight]Loading weights:  84%|████████▍ | 413/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.mlp.fc1.weight]Loading weights:  85%|████████▍ | 414/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.mlp.fc2.bias]  Loading weights:  85%|████████▍ | 414/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.mlp.fc2.bias]Loading weights:  85%|████████▍ | 415/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.mlp.fc2.weight]Loading weights:  85%|████████▍ | 415/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.mlp.fc2.weight]Loading weights:  85%|████████▌ | 416/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.k_proj.bias]Loading weights:  85%|████████▌ | 416/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.k_proj.bias]Loading weights:  85%|████████▌ | 417/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.k_proj.weight]Loading weights:  85%|████████▌ | 417/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.k_proj.weight]Loading weights:  85%|████████▌ | 418/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.out_proj.bias]Loading weights:  85%|████████▌ | 418/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.out_proj.bias]Loading weights:  86%|████████▌ | 419/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.out_proj.weight]Loading weights:  86%|████████▌ | 419/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.out_proj.weight]Loading weights:  86%|████████▌ | 420/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.q_proj.bias]    Loading weights:  86%|████████▌ | 420/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.q_proj.bias]Loading weights:  86%|████████▌ | 421/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.q_proj.weight]Loading weights:  86%|████████▌ | 421/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.q_proj.weight]Loading weights:  86%|████████▋ | 422/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.v_proj.bias]  Loading weights:  86%|████████▋ | 422/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.v_proj.bias]Loading weights:  87%|████████▋ | 423/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.v_proj.weight]Loading weights:  87%|████████▋ | 423/489 [00:09<00:00, 111.23it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.v_proj.weight]Loading weights:  87%|████████▋ | 424/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.7.self_attn.v_proj.weight]Loading weights:  87%|████████▋ | 424/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.layer_norm1.bias]       Loading weights:  87%|████████▋ | 424/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.layer_norm1.bias]Loading weights:  87%|████████▋ | 425/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.layer_norm1.weight]Loading weights:  87%|████████▋ | 425/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.layer_norm1.weight]Loading weights:  87%|████████▋ | 426/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.layer_norm2.bias]  Loading weights:  87%|████████▋ | 426/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.layer_norm2.bias]Loading weights:  87%|████████▋ | 427/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.layer_norm2.weight]Loading weights:  87%|████████▋ | 427/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.layer_norm2.weight]Loading weights:  88%|████████▊ | 428/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.mlp.fc1.bias]      Loading weights:  88%|████████▊ | 428/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.mlp.fc1.bias]Loading weights:  88%|████████▊ | 429/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.mlp.fc1.weight]Loading weights:  88%|████████▊ | 429/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.mlp.fc1.weight]Loading weights:  88%|████████▊ | 430/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.mlp.fc2.bias]  Loading weights:  88%|████████▊ | 430/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.mlp.fc2.bias]Loading weights:  88%|████████▊ | 431/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.mlp.fc2.weight]Loading weights:  88%|████████▊ | 431/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.mlp.fc2.weight]Loading weights:  88%|████████▊ | 432/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.k_proj.bias]Loading weights:  88%|████████▊ | 432/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.k_proj.bias]Loading weights:  89%|████████▊ | 433/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.k_proj.weight]Loading weights:  89%|████████▊ | 433/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.k_proj.weight]Loading weights:  89%|████████▉ | 434/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.out_proj.bias]Loading weights:  89%|████████▉ | 434/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.out_proj.bias]Loading weights:  89%|████████▉ | 435/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.out_proj.weight]Loading weights:  89%|████████▉ | 435/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.out_proj.weight]Loading weights:  89%|████████▉ | 436/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.q_proj.bias]    Loading weights:  89%|████████▉ | 436/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.q_proj.bias]Loading weights:  89%|████████▉ | 437/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.q_proj.weight]Loading weights:  89%|████████▉ | 437/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.q_proj.weight]Loading weights:  90%|████████▉ | 438/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.v_proj.bias]  Loading weights:  90%|████████▉ | 438/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.v_proj.bias]Loading weights:  90%|████████▉ | 439/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.v_proj.weight]Loading weights:  90%|████████▉ | 439/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.8.self_attn.v_proj.weight]Loading weights:  90%|████████▉ | 440/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.layer_norm1.bias]       Loading weights:  90%|████████▉ | 440/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.layer_norm1.bias]Loading weights:  90%|█████████ | 441/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.layer_norm1.weight]Loading weights:  90%|█████████ | 441/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.layer_norm1.weight]Loading weights:  90%|█████████ | 442/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.layer_norm2.bias]  Loading weights:  90%|█████████ | 442/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.layer_norm2.bias]Loading weights:  91%|█████████ | 443/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.layer_norm2.weight]Loading weights:  91%|█████████ | 443/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.layer_norm2.weight]Loading weights:  91%|█████████ | 444/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc1.bias]      Loading weights:  91%|█████████ | 444/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc1.bias]Loading weights:  91%|█████████ | 445/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc1.weight]Loading weights:  91%|█████████ | 445/489 [00:09<00:00, 113.11it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc1.weight]Loading weights:  91%|█████████ | 446/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc1.weight] Loading weights:  91%|█████████ | 446/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc2.bias]  Loading weights:  91%|█████████ | 446/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc2.bias]Loading weights:  91%|█████████▏| 447/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc2.weight]Loading weights:  91%|█████████▏| 447/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.mlp.fc2.weight]Loading weights:  92%|█████████▏| 448/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.k_proj.bias]Loading weights:  92%|█████████▏| 448/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.k_proj.bias]Loading weights:  92%|█████████▏| 449/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.k_proj.weight]Loading weights:  92%|█████████▏| 449/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.k_proj.weight]Loading weights:  92%|█████████▏| 450/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.out_proj.bias]Loading weights:  92%|█████████▏| 450/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.out_proj.bias]Loading weights:  92%|█████████▏| 451/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.out_proj.weight]Loading weights:  92%|█████████▏| 451/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.out_proj.weight]Loading weights:  92%|█████████▏| 452/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.q_proj.bias]    Loading weights:  92%|█████████▏| 452/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.q_proj.bias]Loading weights:  93%|█████████▎| 453/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.q_proj.weight]Loading weights:  93%|█████████▎| 453/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.q_proj.weight]Loading weights:  93%|█████████▎| 454/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.v_proj.bias]  Loading weights:  93%|█████████▎| 454/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.v_proj.bias]Loading weights:  93%|█████████▎| 455/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.v_proj.weight]Loading weights:  93%|█████████▎| 455/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.9.self_attn.v_proj.weight]Loading weights:  93%|█████████▎| 456/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.layer_norm1.bias]      Loading weights:  93%|█████████▎| 456/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.layer_norm1.bias]Loading weights:  93%|█████████▎| 457/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.layer_norm1.weight]Loading weights:  93%|█████████▎| 457/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.layer_norm1.weight]Loading weights:  94%|█████████▎| 458/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.layer_norm2.bias]  Loading weights:  94%|█████████▎| 458/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.layer_norm2.bias]Loading weights:  94%|█████████▍| 459/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.layer_norm2.weight]Loading weights:  94%|█████████▍| 459/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.layer_norm2.weight]Loading weights:  94%|█████████▍| 460/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc1.bias]      Loading weights:  94%|█████████▍| 460/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc1.bias]Loading weights:  94%|█████████▍| 461/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc1.weight]Loading weights:  94%|█████████▍| 461/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc1.weight]Loading weights:  94%|█████████▍| 462/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc2.bias]  Loading weights:  94%|█████████▍| 462/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc2.bias]Loading weights:  95%|█████████▍| 463/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc2.weight]Loading weights:  95%|█████████▍| 463/489 [00:10<00:00, 88.40it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc2.weight]Loading weights:  95%|█████████▍| 464/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.mlp.fc2.weight]Loading weights:  95%|█████████▍| 464/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.k_proj.bias]Loading weights:  95%|█████████▍| 464/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.k_proj.bias]Loading weights:  95%|█████████▌| 465/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.k_proj.weight]Loading weights:  95%|█████████▌| 465/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.k_proj.weight]Loading weights:  95%|█████████▌| 466/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.out_proj.bias]Loading weights:  95%|█████████▌| 466/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.out_proj.bias]Loading weights:  96%|█████████▌| 467/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.out_proj.weight]Loading weights:  96%|█████████▌| 467/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.out_proj.weight]Loading weights:  96%|█████████▌| 468/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.q_proj.bias]    Loading weights:  96%|█████████▌| 468/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.q_proj.bias]Loading weights:  96%|█████████▌| 469/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.q_proj.weight]Loading weights:  96%|█████████▌| 469/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.q_proj.weight]Loading weights:  96%|█████████▌| 470/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.v_proj.bias]  Loading weights:  96%|█████████▌| 470/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.v_proj.bias]Loading weights:  96%|█████████▋| 471/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.v_proj.weight]Loading weights:  96%|█████████▋| 471/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.10.self_attn.v_proj.weight]Loading weights:  97%|█████████▋| 472/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.layer_norm1.bias]       Loading weights:  97%|█████████▋| 472/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.layer_norm1.bias]Loading weights:  97%|█████████▋| 473/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.layer_norm1.weight]Loading weights:  97%|█████████▋| 473/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.layer_norm1.weight]Loading weights:  97%|█████████▋| 474/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.layer_norm2.bias]  Loading weights:  97%|█████████▋| 474/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.layer_norm2.bias]Loading weights:  97%|█████████▋| 475/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.layer_norm2.weight]Loading weights:  97%|█████████▋| 475/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.layer_norm2.weight]Loading weights:  97%|█████████▋| 476/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.mlp.fc1.bias]      Loading weights:  97%|█████████▋| 476/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.mlp.fc1.bias]Loading weights:  98%|█████████▊| 477/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.mlp.fc1.weight]Loading weights:  98%|█████████▊| 477/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.mlp.fc1.weight]Loading weights:  98%|█████████▊| 478/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.mlp.fc2.bias]  Loading weights:  98%|█████████▊| 478/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.mlp.fc2.bias]Loading weights:  98%|█████████▊| 479/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.mlp.fc2.weight]Loading weights:  98%|█████████▊| 479/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.mlp.fc2.weight]Loading weights:  98%|█████████▊| 480/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.k_proj.bias]Loading weights:  98%|█████████▊| 480/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.k_proj.bias]Loading weights:  98%|█████████▊| 481/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.k_proj.weight]Loading weights:  98%|█████████▊| 481/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.k_proj.weight]Loading weights:  99%|█████████▊| 482/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.out_proj.bias]Loading weights:  99%|█████████▊| 482/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.out_proj.bias]Loading weights:  99%|█████████▉| 483/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.out_proj.weight]Loading weights:  99%|█████████▉| 483/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.out_proj.weight]Loading weights:  99%|█████████▉| 484/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.q_proj.bias]    Loading weights:  99%|█████████▉| 484/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.q_proj.bias]Loading weights:  99%|█████████▉| 485/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.q_proj.weight]Loading weights:  99%|█████████▉| 485/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.q_proj.weight]Loading weights:  99%|█████████▉| 486/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.v_proj.bias]  Loading weights:  99%|█████████▉| 486/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.v_proj.bias]Loading weights: 100%|█████████▉| 487/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.v_proj.weight]Loading weights: 100%|█████████▉| 487/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.encoder.layers.11.self_attn.v_proj.weight]Loading weights: 100%|█████████▉| 488/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.post_layernorm.bias]                      Loading weights: 100%|█████████▉| 488/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.post_layernorm.bias]Loading weights: 100%|██████████| 489/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.post_layernorm.weight]Loading weights: 100%|██████████| 489/489 [00:10<00:00, 97.11it/s, Materializing param=model.vision_model.post_layernorm.weight]Loading weights: 100%|██████████| 489/489 [00:10<00:00, 48.19it/s, Materializing param=model.vision_model.post_layernorm.weight]
-Model loaded in 10.9s. Preparing image...
-Warm-up: profiling/pics/coco/000000000139.jpg
-Measuring image 1/10: profiling/pics/coco/000000000139.jpg
-  latency=4.249s, generated_tokens=32, peak_driver_memory=5506.6MB
-Measuring image 2/10: profiling/pics/coco/000000000285.jpg
-  latency=5.740s, generated_tokens=32, peak_driver_memory=9045.4MB
-Measuring image 3/10: profiling/pics/coco/000000000632.jpg
-  latency=5.375s, generated_tokens=32, peak_driver_memory=9096.4MB
-Measuring image 4/10: profiling/pics/coco/000000000724.jpg
-  latency=3.663s, generated_tokens=16, peak_driver_memory=9084.4MB
-Measuring image 5/10: profiling/pics/coco/000000000776.jpg
-  latency=4.379s, generated_tokens=32, peak_driver_memory=8535.4MB
-Measuring image 6/10: profiling/pics/coco/000000000785.jpg
-  latency=4.263s, generated_tokens=28, peak_driver_memory=8561.4MB
-Measuring image 7/10: profiling/pics/coco/000000000802.jpg
-  latency=4.415s, generated_tokens=32, peak_driver_memory=8574.4MB
-Measuring image 8/10: profiling/pics/coco/000000000872.jpg
-  latency=5.472s, generated_tokens=32, peak_driver_memory=11009.4MB
-Measuring image 9/10: profiling/pics/coco/000000000885.jpg
-  latency=4.430s, generated_tokens=32, peak_driver_memory=10677.4MB
-Measuring image 10/10: profiling/pics/coco/000000001000.jpg
-  latency=5.952s, generated_tokens=23, peak_driver_memory=9900.4MB
-{
-  "purpose": "multi-image baseline; warm-up excluded from measured statistics",
-  "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
-  "task": "caption",
-  "device": "mps",
-  "dtype": "torch.float16",
-  "attention_backend": "eager",
-  "load_on_cpu_first": false,
-  "prompt": "Describe the visible objects and their spatial relationships in this image in two or three sentences. Do not speculate about things that are not visible.",
-  "max_new_tokens": 32,
-  "max_image_side": 384,
-  "load_seconds_including_download_if_needed": 10.87206629100001,
-  "warmup": true,
-  "summary": {
-    "count": 10,
-    "mean_seconds": 4.793830391499796,
-    "median_seconds": 4.422356957999909,
-    "p90_seconds": 5.739808541999082,
-    "stdev_seconds": 0.7703864214642515,
-    "min_seconds": 3.6627446660004352,
-    "max_seconds": 5.952323499999693,
-    "memory": {
-      "peak_allocated_mb": {
-        "mean_mb": 2918.6721923828127,
-        "max_mb": 3306.359375
-      },
-      "peak_driver_allocated_mb": {
-        "mean_mb": 8999.13125,
-        "max_mb": 11009.421875
-      },
-      "peak_increment_allocated_mb": {
-        "mean_mb": 1950.7180908203125,
-        "max_mb": 2338.4052734375
-      },
-      "peak_increment_driver_mb": {
-        "mean_mb": 651.2796875,
-        "max_mb": 3538.75
-      }
-    },
-    "stages": {
-      "image_preprocessing": {
-        "mean_seconds": 0.4285337623001396,
-        "median_seconds": 0.2444214995002767,
-        "p90_seconds": 0.2897328330000164,
-        "stdev_seconds": 0.6241730296375162,
-        "min_seconds": 0.17930983299993386,
-        "max_seconds": 2.201450750000731,
-        "fraction_percent": 8.939276680710197
-      },
-      "vision_encoder": {
-        "mean_seconds": 2.0455901499999527,
-        "median_seconds": 1.87633868750072,
-        "p90_seconds": 2.4434818329991685,
-        "stdev_seconds": 0.2799943794896944,
-        "min_seconds": 1.8601440000002185,
-        "max_seconds": 2.4898727090003376,
-        "fraction_percent": 42.671308388947196
-      },
-      "multimodal_projection": {
-        "mean_seconds": 0.03894714970010682,
-        "median_seconds": 0.03275593649959774,
-        "p90_seconds": 0.047805043001062586,
-        "stdev_seconds": 0.013654544212981403,
-        "min_seconds": 0.0304409169984865,
-        "max_seconds": 0.0745580400016479,
-        "fraction_percent": 0.8124432138685205
-      },
-      "llm_prefill": {
-        "mean_seconds": 0.7082727585997418,
-        "median_seconds": 0.630256396500954,
-        "p90_seconds": 0.8838141659998655,
-        "stdev_seconds": 0.12495938033195006,
-        "min_seconds": 0.6267779999998311,
-        "max_seconds": 0.9009075839985599,
-        "fraction_percent": 14.774672876529364
-      },
-      "token_generation": {
-        "mean_seconds": 1.572486570899855,
-        "median_seconds": 1.6743690210005298,
-        "p90_seconds": 1.8374529580014496,
-        "stdev_seconds": 0.34894314437667123,
-        "min_seconds": 0.8054687490002834,
-        "max_seconds": 2.029006375998506,
-        "fraction_percent": 32.80229883994472
-      }
-    },
-    "stage_fraction_sum_percent": 100.0,
-    "stage_mean_sum_seconds": 4.793830391499796,
-    "mean_closure_error_seconds": 0.0
-  },
-  "images": [
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000139.jpg",
-      "image_size": [
-        384,
-        256
-      ],
-      "original_image_size": [
-        640,
-        426
-      ],
-      "input_tokens_including_visual_placeholders": 897,
-      "generated_tokens_including_special_tokens": 32,
-      "latency_seconds": 4.248720625000715,
-      "answer": "The image depicts a cozy living room with a television mounted on the wall, a dining table with chairs, and a woman standing in the kitchen area. The living",
-      "stages_seconds": {
-        "image_preprocessing": 0.17930983299993386,
-        "vision_encoder": 1.8601440000002185,
-        "multimodal_projection": 0.03144212500228605,
-        "llm_prefill": 0.6269209169986425,
-        "token_generation": 1.5509037499996339
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 1.8601440000002185,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 32,
-        "model_forward_durations_seconds": [
-          2.518507042001147,
-          0.04877637499885168,
-          0.05428270900119969,
-          0.04790116600088368,
-          0.04717858300136868,
-          0.047144041000137804,
-          0.04997883400028513,
-          0.0494191249999858,
-          0.048049375000118744,
-          0.046903915999791934,
-          0.04753487499874609,
-          0.047622541000237106,
-          0.0473129579986562,
-          0.048419834000014816,
-          0.04722370899980888,
-          0.04694983300032618,
-          0.04730462499901478,
-          0.0472552920000453,
-          0.04775299999892013,
-          0.047972500000469154,
-          0.050298458998440765,
-          0.04733216699969489,
-          0.04846591699970304,
-          0.04735037499995087,
-          0.04718533400045999,
-          0.04804337499990652,
-          0.049412333999498514,
-          0.048330333000194514,
-          0.047019958999953815,
-          0.04740645900164964,
-          0.04708029100038402,
-          0.04719516699879023
-        ],
-        "first_forward_seconds": 2.518507042001147,
-        "language_model_calls": 32,
-        "language_model_durations_seconds": [
-          0.6254499589995248,
-          0.047083708001082414,
-          0.052606125000238535,
-          0.04620062499998312,
-          0.04560362500160409,
-          0.0455292089991417,
-          0.04832545899989782,
-          0.04773354200005997,
-          0.04639408300135983,
-          0.045208999999886146,
-          0.04584337500091351,
-          0.046013125000172295,
-          0.04568962499979534,
-          0.046725665999474586,
-          0.04558350000115752,
-          0.04525808300058998,
-          0.04557458300041617,
-          0.04552333399988129,
-          0.04607837500043388,
-          0.046217208000598475,
-          0.04869708300066122,
-          0.04564833299991733,
-          0.046786957998847356,
-          0.04567370800032222,
-          0.0455595830007951,
-          0.04639916700034519,
-          0.04764958300074795,
-          0.046608415999799035,
-          0.04533887499928824,
-          0.04572545799965155,
-          0.04541799999969953,
-          0.04547866600114503
-        ],
-        "first_language_model_seconds": 0.6254499589995248,
-        "lm_head_calls": 32,
-        "lm_head_durations_seconds": [
-          0.0014709579991176724,
-          0.0013715420009248191,
-          0.0013494999984686729,
-          0.0013530830001400318,
-          0.0012764589992002584,
-          0.0013250420015538111,
-          0.0013360840002860641,
-          0.0013716249995923135,
-          0.0013241659999039257,
-          0.0013275420005811611,
-          0.001290792000872898,
-          0.001266292001673719,
-          0.0013380419986788183,
-          0.0013627499993162928,
-          0.001300707999689621,
-          0.001353208999717026,
-          0.0013350839999475284,
-          0.0013989590006531216,
-          0.001370332998703816,
-          0.0014020830003573792,
-          0.001302041999224457,
-          0.0013677499991899822,
-          0.0013627909993374487,
-          0.0013508339998224983,
-          0.0013110410000081174,
-          0.0013424590015347349,
-          0.0014534170004480984,
-          0.0014211660000000848,
-          0.0013783750000584405,
-          0.0013768749995506369,
-          0.0013568750000558794,
-          0.001399957998728496
-        ],
-        "first_lm_head_seconds": 0.0014709579991176724,
-        "merger_seconds": 0.010832833999302238,
-        "embedding_preparation_seconds": 0.02060929100298381,
-        "token_generation_model_forwards_seconds": 1.4901034609974886,
-        "generation_overhead_seconds": 0.06080028900214529,
-        "stage_sum_seconds": 4.248720625000715,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 5506.625,
-        "peak_allocated_mb": 2744.153076171875,
-        "peak_driver_allocated_mb": 5506.640625,
-        "peak_increment_allocated_mb": 1776.198974609375,
-        "peak_increment_driver_mb": 0.015625,
-        "after_allocated_mb": 1013.56982421875,
-        "after_driver_allocated_mb": 5506.625,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1013.56982421875,
-        "driver_allocated_mb": 5506.625
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000285.jpg",
-      "image_size": [
-        352,
-        384
-      ],
-      "original_image_size": [
-        586,
-        640
-      ],
-      "input_tokens_including_visual_placeholders": 1162,
-      "generated_tokens_including_special_tokens": 32,
-      "latency_seconds": 5.739808541999082,
-      "answer": "The image features a large brown bear in a grassy field. The bear is positioned in the center of the image, with its head turned slightly to the left.",
-      "stages_seconds": {
-        "image_preprocessing": 0.24546383300003072,
-        "vision_encoder": 2.4898727090003376,
-        "multimodal_projection": 0.0745580400016479,
-        "llm_prefill": 0.9009075839985599,
-        "token_generation": 2.029006375998506
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 2.4898727090003376,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 32,
-        "model_forward_durations_seconds": [
-          3.4653383330005454,
-          0.08234158300001582,
-          0.06715545800034306,
-          0.06189529199946264,
-          0.05897920799907297,
-          0.05906541600052151,
-          0.0586055830008263,
-          0.0584691659987584,
-          0.05966058299964061,
-          0.05889379199834366,
-          0.05932445899998129,
-          0.06088420899868652,
-          0.0621122499997,
-          0.06271441700118885,
-          0.06196329199883621,
-          0.067277500000273,
-          0.06254154199996265,
-          0.06998099999873375,
-          0.0642863329994725,
-          0.06291904199861165,
-          0.06215012499887962,
-          0.06262237500050105,
-          0.06341033399985463,
-          0.06436279199988348,
-          0.06611541700112866,
-          0.0637282090010558,
-          0.062885166000342,
-          0.0629865829996561,
-          0.06290008299947658,
-          0.06778795799982618,
-          0.06294399999933376,
-          0.06362829200043052
-        ],
-        "first_forward_seconds": 3.4653383330005454,
-        "language_model_calls": 32,
-        "language_model_durations_seconds": [
-          0.8993681249994552,
-          0.0806218749985419,
-          0.06537787500019476,
-          0.06023141699915868,
-          0.05726087500079302,
-          0.05734945799849811,
-          0.05696625000018685,
-          0.05681495799944969,
-          0.05795870900146838,
-          0.05711316599990823,
-          0.0576432499983639,
-          0.059238541000013356,
-          0.06042137499935052,
-          0.06104033299925504,
-          0.060327249999318155,
-          0.06558899999981804,
-          0.0608207079985732,
-          0.068328332999954,
-          0.06264025000018592,
-          0.0612172080000164,
-          0.06044537500019942,
-          0.06099579199872096,
-          0.06165345800036448,
-          0.06265595800141455,
-          0.06446595800116484,
-          0.06203816699962772,
-          0.06117787499897531,
-          0.0614415830004873,
-          0.061242375000801985,
-          0.06604191599944897,
-          0.061312707999604754,
-          0.061890082999525475
-        ],
-        "first_language_model_seconds": 0.8993681249994552,
-        "lm_head_calls": 32,
-        "lm_head_durations_seconds": [
-          0.0015394589991046814,
-          0.00136529200062796,
-          0.0014031659993634094,
-          0.0013579999995272374,
-          0.0013881670001865132,
-          0.0013956249986222247,
-          0.0013395830010267673,
-          0.0013309580008353805,
-          0.0013583330000983551,
-          0.0014631670001108432,
-          0.0013770410005236045,
-          0.001330582999798935,
-          0.0013784999991912628,
-          0.0013646669995068805,
-          0.001336790999630466,
-          0.001355625001451699,
-          0.0013652079996973043,
-          0.0013384579997364199,
-          0.0013259999996080296,
-          0.0013336669999262085,
-          0.0013437090001389151,
-          0.0012932500012539094,
-          0.0013977500002511078,
-          0.001390999999784981,
-          0.0013524170008167857,
-          0.0013792919999104924,
-          0.0013484999999491265,
-          0.0012583749994519167,
-          0.0013375420003285399,
-          0.0013820409985783044,
-          0.00132037500043225,
-          0.0013728339999943273
-        ],
-        "first_lm_head_seconds": 0.0015394589991046814,
-        "merger_seconds": 0.017033749998518033,
-        "embedding_preparation_seconds": 0.05752429000312986,
-        "token_generation_model_forwards_seconds": 1.9645914589927997,
-        "generation_overhead_seconds": 0.06441491700570623,
-        "stage_sum_seconds": 5.739808541999082,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 5506.625,
-        "peak_allocated_mb": 3306.359375,
-        "peak_driver_allocated_mb": 9045.375,
-        "peak_increment_allocated_mb": 2338.4052734375,
-        "peak_increment_driver_mb": 3538.75,
-        "after_allocated_mb": 1033.34228515625,
-        "after_driver_allocated_mb": 9045.375,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1033.34228515625,
-        "driver_allocated_mb": 9045.375
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000632.jpg",
-      "image_size": [
-        384,
-        290
-      ],
-      "original_image_size": [
-        640,
-        483
-      ],
-      "input_tokens_including_visual_placeholders": 1162,
-      "generated_tokens_including_special_tokens": 32,
-      "latency_seconds": 5.375491332999445,
-      "answer": "The image depicts a bedroom with a bed, a dresser, a mirror, a bookshelf, a plant, and a window. The bed is covered with",
-      "stages_seconds": {
-        "image_preprocessing": 0.24337916600052267,
-        "vision_encoder": 2.418182083998545,
-        "multimodal_projection": 0.03844862400183047,
-        "llm_prefill": 0.8825232919989503,
-        "token_generation": 1.7929581669995969
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 2.418182083998545,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 32,
-        "model_forward_durations_seconds": [
-          3.3391539999993256,
-          0.05730066700016323,
-          0.05815166700085683,
-          0.05622995900012029,
-          0.055206667000675225,
-          0.05481862499982526,
-          0.05964316700010386,
-          0.05575195799974608,
-          0.05762254199908057,
-          0.055636249999224674,
-          0.05549083300138591,
-          0.05531945800066751,
-          0.055740540999977384,
-          0.056064417000015965,
-          0.05744445799973619,
-          0.05581637499926728,
-          0.05549020800026483,
-          0.055270291999477195,
-          0.055953416998818284,
-          0.0560822499992355,
-          0.05871716600086074,
-          0.05521191700063355,
-          0.05661591600073734,
-          0.055331999999907566,
-          0.05521916700126894,
-          0.05490945899873623,
-          0.05531854099899647,
-          0.056392000000414555,
-          0.055870083000627346,
-          0.055799499999920954,
-          0.05528675000095973,
-          0.055560000000696164
-        ],
-        "first_forward_seconds": 3.3391539999993256,
-        "language_model_calls": 32,
-        "language_model_durations_seconds": [
-          0.8810682089988404,
-          0.05555212500075868,
-          0.056475707999197766,
-          0.054536042000108864,
-          0.05355391699959,
-          0.05280616699928942,
-          0.05796429200017883,
-          0.054042209001636365,
-          0.05591187500067463,
-          0.05394691699984833,
-          0.05383795799934887,
-          0.05364062500120781,
-          0.0540305829999852,
-          0.054407375000664615,
-          0.05587145899880852,
-          0.054079000001365785,
-          0.05379575000006298,
-          0.053586459000143805,
-          0.054270624999844586,
-          0.05441258299833862,
-          0.05694916600077704,
-          0.05354816699946241,
-          0.05495787499967264,
-          0.05372370800068893,
-          0.05357295800058637,
-          0.05326270899968222,
-          0.053679832999478094,
-          0.05461779100005515,
-          0.05417179100004432,
-          0.05409487500037358,
-          0.05371395899965137,
-          0.05386920899945835
-        ],
-        "first_language_model_seconds": 0.8810682089988404,
-        "lm_head_calls": 32,
-        "lm_head_durations_seconds": [
-          0.0014550830001098802,
-          0.0013564170003519394,
-          0.001359292000415735,
-          0.0013861669995094417,
-          0.0013397080001595896,
-          0.0016879590002645273,
-          0.0013137499990989454,
-          0.0013336659994820366,
-          0.0013697079994017258,
-          0.0013904170009482186,
-          0.0013475420000759186,
-          0.001322207999692182,
-          0.0013545420006266795,
-          0.00132241699975566,
-          0.0012717919998976868,
-          0.0013595830005215248,
-          0.0013888749999750871,
-          0.001316416999543435,
-          0.0013326669995876728,
-          0.0013239580002846196,
-          0.001360207999823615,
-          0.0013367090014071437,
-          0.0013447920009639347,
-          0.001312541000515921,
-          0.001318375001574168,
-          0.001330082999629667,
-          0.0013260830000945134,
-          0.0013920830006100005,
-          0.0013859169994248077,
-          0.0013879590005672071,
-          0.001284707999730017,
-          0.0013411669988272479
-        ],
-        "first_lm_head_seconds": 0.0014550830001098802,
-        "merger_seconds": 0.013887791999877663,
-        "embedding_preparation_seconds": 0.024560832001952804,
-        "token_generation_model_forwards_seconds": 1.7392662500024016,
-        "generation_overhead_seconds": 0.05369191699719522,
-        "stage_sum_seconds": 5.375491332999445,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 9045.375,
-        "peak_allocated_mb": 3301.359375,
-        "peak_driver_allocated_mb": 9096.375,
-        "peak_increment_allocated_mb": 2333.4052734375,
-        "peak_increment_driver_mb": 51.0,
-        "after_allocated_mb": 1027.84228515625,
-        "after_driver_allocated_mb": 9045.375,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1027.84228515625,
-        "driver_allocated_mb": 9045.375
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000724.jpg",
-      "image_size": [
-        288,
-        384
-      ],
-      "original_image_size": [
-        375,
-        500
-      ],
-      "input_tokens_including_visual_placeholders": 898,
-      "generated_tokens_including_special_tokens": 16,
-      "latency_seconds": 3.6627446660004352,
-      "answer": "A red stop sign is on a pole in front of a parking lot.",
-      "stages_seconds": {
-        "image_preprocessing": 0.2897328330000164,
-        "vision_encoder": 1.8758205409994844,
-        "multimodal_projection": 0.047805043001062586,
-        "llm_prefill": 0.6439174999995885,
-        "token_generation": 0.8054687490002834
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 1.8758205409994844,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 16,
-        "model_forward_durations_seconds": [
-          2.5675430840001354,
-          0.053997000000890694,
-          0.05225050000080955,
-          0.0497836249996908,
-          0.048882916000366095,
-          0.049260750000030384,
-          0.04933237499972165,
-          0.04884341700017103,
-          0.05748537500039674,
-          0.05058866599938483,
-          0.05046912499892642,
-          0.04957366700000421,
-          0.05045616600000358,
-          0.049094207999587525,
-          0.04934108300039952,
-          0.0544938330003788
-        ],
-        "first_forward_seconds": 2.5675430840001354,
-        "language_model_calls": 16,
-        "language_model_durations_seconds": [
-          0.642429292000088,
-          0.052269499999965774,
-          0.05065699999977369,
-          0.048004457999923034,
-          0.047096957998292055,
-          0.04758479200063448,
-          0.047638916001233156,
-          0.047227875000317,
-          0.05582341700028337,
-          0.049008792000677204,
-          0.04885325000032026,
-          0.04791645799923572,
-          0.048776749999888125,
-          0.047354250000353204,
-          0.04756999999881373,
-          0.052797457999986364
-        ],
-        "first_language_model_seconds": 0.642429292000088,
-        "lm_head_calls": 16,
-        "lm_head_durations_seconds": [
-          0.001488207999500446,
-          0.0013718750014959369,
-          0.0012794159993063658,
-          0.0013529580010072095,
-          0.001412499999787542,
-          0.0013330000001587905,
-          0.0013784580005449243,
-          0.0013087089992041001,
-          0.00134020899895404,
-          0.0012682090000453172,
-          0.0012948330004292075,
-          0.0013135409990354674,
-          0.0013348749998840503,
-          0.0014062080008443445,
-          0.0014508749991364311,
-          0.0013231670000095619
-        ],
-        "first_lm_head_seconds": 0.001488207999500446,
-        "merger_seconds": 0.010709915999541408,
-        "embedding_preparation_seconds": 0.03709512700152118,
-        "token_generation_model_forwards_seconds": 0.7638527060007618,
-        "generation_overhead_seconds": 0.041616042999521596,
-        "stage_sum_seconds": 3.6627446660004352,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 9045.375,
-        "peak_allocated_mb": 2767.510498046875,
-        "peak_driver_allocated_mb": 9084.375,
-        "peak_increment_allocated_mb": 1799.556396484375,
-        "peak_increment_driver_mb": 39.0,
-        "after_allocated_mb": 1013.48095703125,
-        "after_driver_allocated_mb": 8229.40625,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1013.48095703125,
-        "driver_allocated_mb": 8229.40625
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000776.jpg",
-      "image_size": [
-        257,
-        384
-      ],
-      "original_image_size": [
-        428,
-        640
-      ],
-      "input_tokens_including_visual_placeholders": 898,
-      "generated_tokens_including_special_tokens": 32,
-      "latency_seconds": 4.3792911669988825,
-      "answer": "There are three teddy bears in the image. One teddy bear is brown, one is tan, and one is orange. The brown teddy bear is lying down,",
-      "stages_seconds": {
-        "image_preprocessing": 0.18935004199920513,
-        "vision_encoder": 1.8720215419998567,
-        "multimodal_projection": 0.03246091599976353,
-        "llm_prefill": 0.6293372919990361,
-        "token_generation": 1.656121375001021
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 1.8720215419998567,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 32,
-        "model_forward_durations_seconds": [
-          2.5338197499986563,
-          0.08191820799947891,
-          0.05081833300027938,
-          0.04993312499937019,
-          0.04896487500082003,
-          0.05034258299929206,
-          0.04883095900004264,
-          0.04974283400042623,
-          0.05291724999915459,
-          0.05279087499911839,
-          0.050872875001005013,
-          0.04958983300093678,
-          0.049874125001224456,
-          0.0494304160001775,
-          0.0496536249993369,
-          0.05017316599878541,
-          0.049109166000562254,
-          0.050270084000658244,
-          0.04988824999963981,
-          0.04952845899970271,
-          0.04944199999954435,
-          0.050284833001569496,
-          0.05263729199941736,
-          0.05014670899981866,
-          0.05137904200091725,
-          0.05063816700021562,
-          0.049887250001120265,
-          0.050587499999892316,
-          0.04988425000010466,
-          0.050010750001092674,
-          0.04959483299899148,
-          0.057825750000120024
-        ],
-        "first_forward_seconds": 2.5338197499986563,
-        "language_model_calls": 32,
-        "language_model_durations_seconds": [
-          0.6265244579990394,
-          0.07986179200088372,
-          0.04903408300015144,
-          0.04826770900035626,
-          0.04725579200021457,
-          0.04865366600097332,
-          0.047136875000433065,
-          0.047999917000197456,
-          0.05111974999999802,
-          0.05115170899989607,
-          0.04916145900097035,
-          0.04787854199821595,
-          0.04813787499915634,
-          0.04772620800031291,
-          0.04792920799991407,
-          0.04855341599977692,
-          0.047459000001254026,
-          0.04858829100157891,
-          0.04821254200032854,
-          0.04783441700055846,
-          0.04766220800047449,
-          0.048596499998893705,
-          0.05103820799922687,
-          0.048353875001339475,
-          0.04968600000029255,
-          0.04900187500061293,
-          0.04823066700009804,
-          0.04891495799893164,
-          0.048235541999019915,
-          0.04835020800055645,
-          0.047895125000650296,
-          0.05626612500054762
-        ],
-        "first_language_model_seconds": 0.6265244579990394,
-        "lm_head_calls": 32,
-        "lm_head_durations_seconds": [
-          0.0028128339999966556,
-          0.0013962499997433042,
-          0.0014289999999164138,
-          0.0013469999994413229,
-          0.0013769170000159647,
-          0.0013561659998231335,
-          0.0013349999990168726,
-          0.0013947080005891621,
-          0.0014241669996408746,
-          0.0013056669995421544,
-          0.0013441249993775273,
-          0.001336625000476488,
-          0.0013814160010952037,
-          0.0013760420006292406,
-          0.0014086249993852107,
-          0.0013139580005372409,
-          0.001269708000108949,
-          0.0013450410006043967,
-          0.0013633750004373724,
-          0.0013666250015376136,
-          0.0014226670009520603,
-          0.001356083001155639,
-          0.00130445800095913,
-          0.001450040999770863,
-          0.0013868330006516771,
-          0.0013345829993340885,
-          0.0013526250004360918,
-          0.001316207999479957,
-          0.0013591670012829127,
-          0.0013335000003280584,
-          0.0013784589991701068,
-          0.0012630840010388056
-        ],
-        "first_lm_head_seconds": 0.0028128339999966556,
-        "merger_seconds": 0.010712958001022344,
-        "embedding_preparation_seconds": 0.021747957998741185,
-        "token_generation_model_forwards_seconds": 1.5969674170028156,
-        "generation_overhead_seconds": 0.05915395799820544,
-        "stage_sum_seconds": 4.3792911669988825,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 8229.40625,
-        "peak_allocated_mb": 2767.510498046875,
-        "peak_driver_allocated_mb": 8535.421875,
-        "peak_increment_allocated_mb": 1799.556396484375,
-        "peak_increment_driver_mb": 306.015625,
-        "after_allocated_mb": 1013.577880859375,
-        "after_driver_allocated_mb": 8535.421875,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1013.577880859375,
-        "driver_allocated_mb": 8535.421875
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000785.jpg",
-      "image_size": [
-        384,
-        255
-      ],
-      "original_image_size": [
-        640,
-        425
-      ],
-      "input_tokens_including_visual_placeholders": 897,
-      "generated_tokens_including_special_tokens": 28,
-      "latency_seconds": 4.263116666001224,
-      "answer": "A person wearing a red jacket and black pants is skiing down a snowy slope. There are red poles on the side of the slope.",
-      "stages_seconds": {
-        "image_preprocessing": 0.27346304100137786,
-        "vision_encoder": 1.8763274160010042,
-        "multimodal_projection": 0.0304409169984865,
-        "llm_prefill": 0.6280160420010361,
-        "token_generation": 1.4548692499993194
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 1.8763274160010042,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 28,
-        "model_forward_durations_seconds": [
-          2.534784375000527,
-          0.08370908300094015,
-          0.05094970899881446,
-          0.051551125001424225,
-          0.04961420899962832,
-          0.04927858299924992,
-          0.04899850000037986,
-          0.04896816699874762,
-          0.05064983300144377,
-          0.04971141700116277,
-          0.0639482919996226,
-          0.05261200000131794,
-          0.050012625000817934,
-          0.04962924999927054,
-          0.04964079099954688,
-          0.052991417000157526,
-          0.05108670800109394,
-          0.05230058300003293,
-          0.04919225000048755,
-          0.04913279099855572,
-          0.049356165998688084,
-          0.04973462500129244,
-          0.04958720799913863,
-          0.05005958299989288,
-          0.04985729200052447,
-          0.04967258299984678,
-          0.05058699999972305,
-          0.05006820900052844
-        ],
-        "first_forward_seconds": 2.534784375000527,
-        "language_model_calls": 28,
-        "language_model_durations_seconds": [
-          0.625621917000899,
-          0.08152245899873378,
-          0.04924799999935203,
-          0.04974679200131504,
-          0.04792079199978616,
-          0.047651292001319234,
-          0.047338958000182174,
-          0.04730379200009338,
-          0.04892666700106929,
-          0.048003958001572755,
-          0.06231900000057067,
-          0.05094095799904608,
-          0.04839758299931418,
-          0.04797895800038532,
-          0.04796212500150432,
-          0.05127070900016406,
-          0.04933829199944739,
-          0.050678584000706905,
-          0.04754437500014319,
-          0.04743616700034181,
-          0.04770674999963376,
-          0.048049541999716894,
-          0.04791145800118102,
-          0.048386166999989655,
-          0.048167584000111674,
-          0.0479279579994909,
-          0.04886054099915782,
-          0.04824479099988821
-        ],
-        "first_language_model_seconds": 0.625621917000899,
-        "lm_head_calls": 28,
-        "lm_head_durations_seconds": [
-          0.0023941250001371372,
-          0.0013833749999321299,
-          0.0013684580007975455,
-          0.0014596670007449575,
-          0.0013755410000158008,
-          0.001313208000283339,
-          0.0013465000010910444,
-          0.0013320840007509105,
-          0.001357708000796265,
-          0.0013756249991274672,
-          0.0012947079994773958,
-          0.0013075829992885701,
-          0.0013070829991193023,
-          0.0013335419989743968,
-          0.0013412499993137317,
-          0.0013716249995923135,
-          0.001430541999070556,
-          0.001301374999457039,
-          0.0013388330007728655,
-          0.001346082999589271,
-          0.0013310829999682028,
-          0.0013601660011772765,
-          0.0013831659998686519,
-          0.0013642089998029405,
-          0.001332250001723878,
-          0.001339791999271256,
-          0.0013640830002259463,
-          0.0014337499997054692
-        ],
-        "first_lm_head_seconds": 0.0023941250001371372,
-        "merger_seconds": 0.010744500001237611,
-        "embedding_preparation_seconds": 0.01969641699724889,
-        "token_generation_model_forwards_seconds": 1.4028999990023294,
-        "generation_overhead_seconds": 0.05196925099699001,
-        "stage_sum_seconds": 4.263116666001224,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 8535.421875,
-        "peak_allocated_mb": 2743.653076171875,
-        "peak_driver_allocated_mb": 8561.421875,
-        "peak_increment_allocated_mb": 1775.698974609375,
-        "peak_increment_driver_mb": 26.0,
-        "after_allocated_mb": 1013.48095703125,
-        "after_driver_allocated_mb": 8535.421875,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1013.48095703125,
-        "driver_allocated_mb": 8535.421875
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000802.jpg",
-      "image_size": [
-        254,
-        384
-      ],
-      "original_image_size": [
-        424,
-        640
-      ],
-      "input_tokens_including_visual_placeholders": 898,
-      "generated_tokens_including_special_tokens": 32,
-      "latency_seconds": 4.414563374999489,
-      "answer": "The image depicts a small kitchen with a white refrigerator, a white stove, and a white oven. The kitchen has wooden cabinets on the walls, and the floor",
-      "stages_seconds": {
-        "image_preprocessing": 0.18748849999974482,
-        "vision_encoder": 1.8763883749998058,
-        "multimodal_projection": 0.03044274999956542,
-        "llm_prefill": 0.6267779999998311,
-        "token_generation": 1.6934657500005414
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 1.8763883749998058,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 32,
-        "model_forward_durations_seconds": [
-          2.5336091249992023,
-          0.0917598750002071,
-          0.050950999999258784,
-          0.050510334000136936,
-          0.050132500000472646,
-          0.04989999999997963,
-          0.049255125000854605,
-          0.06299541700172995,
-          0.05082008299905283,
-          0.04951649999929941,
-          0.04978691699943738,
-          0.04973641699871223,
-          0.04922699999951874,
-          0.049170749998666,
-          0.04982779099918844,
-          0.05346800000006624,
-          0.05117445799987763,
-          0.049922500000320724,
-          0.050522208999609575,
-          0.05034625000007509,
-          0.052499457999147126,
-          0.05035354199935682,
-          0.05364308299976983,
-          0.05143633400075487,
-          0.04965629199978139,
-          0.05047675000059826,
-          0.049733333000403945,
-          0.04966375000003609,
-          0.0498709580006107,
-          0.054555708999032504,
-          0.05178075000003446,
-          0.0507941670002765
-        ],
-        "first_forward_seconds": 2.5336091249992023,
-        "language_model_calls": 32,
-        "language_model_durations_seconds": [
-          0.6243013749990496,
-          0.08980274999885296,
-          0.04928404199927172,
-          0.048816665999765974,
-          0.04844845799925679,
-          0.04834550000123272,
-          0.04759979199843656,
-          0.06128379100118764,
-          0.04915979099860124,
-          0.04772329200022796,
-          0.0481225830008043,
-          0.04807266699936008,
-          0.047655000000304426,
-          0.047473165999690536,
-          0.04809741700046288,
-          0.051887416000681696,
-          0.04950887499944656,
-          0.04820537500017963,
-          0.048725624999860884,
-          0.04874825000115379,
-          0.05075208300149825,
-          0.04862095899989072,
-          0.05197758400026942,
-          0.049647583000478335,
-          0.04794266700082517,
-          0.04874637500142853,
-          0.048085207999974955,
-          0.047948167000868125,
-          0.04823541699988709,
-          0.05289629199978663,
-          0.050162125000497326,
-          0.049057875001381035
-        ],
-        "first_language_model_seconds": 0.6243013749990496,
-        "lm_head_calls": 32,
-        "lm_head_durations_seconds": [
-          0.002476625000781496,
-          0.001294166999286972,
-          0.0013403749999270076,
-          0.001322207999692182,
-          0.001354333999188384,
-          0.0012592090006364742,
-          0.0013187500007916242,
-          0.0013323330003913725,
-          0.0012983340002392652,
-          0.0014559169994754484,
-          0.0013422089996311115,
-          0.0013393749995884718,
-          0.001278624999031308,
-          0.0013452080002025468,
-          0.0013417079990176717,
-          0.0012702089989033993,
-          0.0012827089994971175,
-          0.001299084000493167,
-          0.00143029099854175,
-          0.0012671669992414536,
-          0.0013882920011383248,
-          0.0014179589998093434,
-          0.0013689170009456575,
-          0.0013858750007784693,
-          0.0013596250009868527,
-          0.0013362919999053702,
-          0.0012769590011885157,
-          0.001337499999863212,
-          0.0012995840006624348,
-          0.001305125000726548,
-          0.0012889999998151325,
-          0.0013830419993610121
-        ],
-        "first_lm_head_seconds": 0.002476625000781496,
-        "merger_seconds": 0.010713084000599338,
-        "embedding_preparation_seconds": 0.019729665998966084,
-        "token_generation_model_forwards_seconds": 1.6234872519962664,
-        "generation_overhead_seconds": 0.06997849800427502,
-        "stage_sum_seconds": 4.414563374999489,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 8535.421875,
-        "peak_allocated_mb": 2767.510498046875,
-        "peak_driver_allocated_mb": 8574.421875,
-        "peak_increment_allocated_mb": 1799.556396484375,
-        "peak_increment_driver_mb": 39.0,
-        "after_allocated_mb": 1013.577880859375,
-        "after_driver_allocated_mb": 8535.421875,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1013.577880859375,
-        "driver_allocated_mb": 8535.421875
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000872.jpg",
-      "image_size": [
-        373,
-        384
-      ],
-      "original_image_size": [
-        621,
-        640
-      ],
-      "input_tokens_including_visual_placeholders": 1162,
-      "generated_tokens_including_special_tokens": 32,
-      "latency_seconds": 5.472093499998664,
-      "answer": "The image depicts a baseball game with two players in the foreground, one in a white uniform and the other in a green uniform, both running towards the pitcher.",
-      "stages_seconds": {
-        "image_preprocessing": 0.2681703339985688,
-        "vision_encoder": 2.4434818329991685,
-        "multimodal_projection": 0.03917420899961144,
-        "llm_prefill": 0.8838141659998655,
-        "token_generation": 1.8374529580014496
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 2.4434818329991685,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 32,
-        "model_forward_durations_seconds": [
-          3.3664702079986455,
-          0.058198708000418264,
-          0.07716854200043599,
-          0.058968542000002344,
-          0.056603749999339925,
-          0.056811749998814776,
-          0.058998749998863786,
-          0.055624541999350186,
-          0.0586530419986957,
-          0.056043541999315494,
-          0.055348541998682776,
-          0.055479333001130726,
-          0.05553866599984758,
-          0.055705000000671134,
-          0.056176332998802536,
-          0.05570554199948674,
-          0.0572363339997537,
-          0.056150000000343425,
-          0.05589762499948847,
-          0.05570079099925351,
-          0.05971870800021861,
-          0.055950083000425366,
-          0.056554666998636094,
-          0.0553004579996923,
-          0.05633474999922328,
-          0.05876833300135331,
-          0.05719458299972757,
-          0.05654800000047544,
-          0.05663958399964031,
-          0.05601841600037005,
-          0.05582387499998731,
-          0.0558807910001633
-        ],
-        "first_forward_seconds": 3.3664702079986455,
-        "language_model_calls": 32,
-        "language_model_durations_seconds": [
-          0.8823850830012816,
-          0.056320125000638654,
-          0.0754666670000006,
-          0.05727291599941964,
-          0.054859708001458785,
-          0.05510316700019757,
-          0.05728379099855374,
-          0.05392195899912622,
-          0.05684524999924179,
-          0.054316458001267165,
-          0.05366512500040699,
-          0.053845417000047746,
-          0.05386666699996567,
-          0.05404962499960675,
-          0.05444741700011946,
-          0.05403229200055648,
-          0.05550600000060513,
-          0.054474250000566826,
-          0.05420316700110561,
-          0.05406391699943924,
-          0.05807629199989606,
-          0.054283583000142244,
-          0.05492233299992222,
-          0.05362783300006413,
-          0.05462749999969674,
-          0.056972041998960776,
-          0.05553295800018532,
-          0.05443783299961069,
-          0.05498283300039475,
-          0.05437441699905321,
-          0.05422879199977615,
-          0.05420787500042934
-        ],
-        "first_language_model_seconds": 0.8823850830012816,
-        "lm_head_calls": 32,
-        "lm_head_durations_seconds": [
-          0.0014290829985839082,
-          0.0014923750004527392,
-          0.0013281669998832513,
-          0.0013262499996926636,
-          0.0013263330001791473,
-          0.0013384580015554093,
-          0.001340249998975196,
-          0.001315249999606749,
-          0.001421708999259863,
-          0.0014078330004849704,
-          0.0013474170009430964,
-          0.0013139169986970956,
-          0.001332124998953077,
-          0.0013207080010033678,
-          0.0013318750006874325,
-          0.0013301669987413334,
-          0.0014052090009499807,
-          0.0013621250000142027,
-          0.0013823330009472556,
-          0.0013131659998180112,
-          0.001305125000726548,
-          0.0013200419998611324,
-          0.0013043750004726462,
-          0.0013019589987379732,
-          0.0013978330007375916,
-          0.0014301249993877718,
-          0.0013515000009647338,
-          0.0018058330006169854,
-          0.0012666659986280138,
-          0.0013070420009171357,
-          0.001266750001377659,
-          0.0013178330009395722
-        ],
-        "first_lm_head_seconds": 0.0014290829985839082,
-        "merger_seconds": 0.013912207999965176,
-        "embedding_preparation_seconds": 0.02526200099964626,
-        "token_generation_model_forwards_seconds": 1.77674158199261,
-        "generation_overhead_seconds": 0.06071137600883958,
-        "stage_sum_seconds": 5.472093499998664,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 8535.421875,
-        "peak_allocated_mb": 3301.359375,
-        "peak_driver_allocated_mb": 11009.421875,
-        "peak_increment_allocated_mb": 2333.4052734375,
-        "peak_increment_driver_mb": 2474.0,
-        "after_allocated_mb": 1027.84228515625,
-        "after_driver_allocated_mb": 10677.421875,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1027.84228515625,
-        "driver_allocated_mb": 10677.421875
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000000885.jpg",
-      "image_size": [
-        384,
-        256
-      ],
-      "original_image_size": [
-        640,
-        427
-      ],
-      "input_tokens_including_visual_placeholders": 897,
-      "generated_tokens_including_special_tokens": 32,
-      "latency_seconds": 4.43015054100033,
-      "answer": "A tennis player is on a blue court, wearing a white shirt and blue shorts, and is holding a red and white tennis racket. He is in the",
-      "stages_seconds": {
-        "image_preprocessing": 0.20752929100126494,
-        "vision_encoder": 1.8673130410006706,
-        "multimodal_projection": 0.03164791599738237,
-        "llm_prefill": 0.6310436260009737,
-        "token_generation": 1.6926166670000384
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 1.8673130410006706,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 32,
-        "model_forward_durations_seconds": [
-          2.5300045829990268,
-          0.0775260000009439,
-          0.050302166999244946,
-          0.05088404200068908,
-          0.05042866700023296,
-          0.05015929200089886,
-          0.06615145799878519,
-          0.05143054200016195,
-          0.0494669170002453,
-          0.05082441699960327,
-          0.04932258299959358,
-          0.05858491700018931,
-          0.049932624999200925,
-          0.04990320800061454,
-          0.06441270799950871,
-          0.05502349999915168,
-          0.050887958001112565,
-          0.05012312500002736,
-          0.049259791001531994,
-          0.049304666001262376,
-          0.04943629199988209,
-          0.049276959000053466,
-          0.05041820800033747,
-          0.04939883299994108,
-          0.04948095799954899,
-          0.050450291999368346,
-          0.049315959000523435,
-          0.04942645799928869,
-          0.049577707999560516,
-          0.05475304200081155,
-          0.04945154100096261,
-          0.049509791999298614
-        ],
-        "first_forward_seconds": 2.5300045829990268,
-        "language_model_calls": 32,
-        "language_model_durations_seconds": [
-          0.6273798340007488,
-          0.07549337499949615,
-          0.048655916998541215,
-          0.04916525000044203,
-          0.04872849999992468,
-          0.04846370800078148,
-          0.06447574999947392,
-          0.04978508299973328,
-          0.047821875001318404,
-          0.04904470899964508,
-          0.04770716699931654,
-          0.05688933300007193,
-          0.04829749999953492,
-          0.04822958400109201,
-          0.06273858399981691,
-          0.052667541000118945,
-          0.049188999999387306,
-          0.048454917001436115,
-          0.047629291999328416,
-          0.047590625001248554,
-          0.047821707999901264,
-          0.0475841669995134,
-          0.04877179100003559,
-          0.047702083000331186,
-          0.04774741700020968,
-          0.048761457999717095,
-          0.04754766600126459,
-          0.04775225000048522,
-          0.04784308299895201,
-          0.05303141699914704,
-          0.0478263330005575,
-          0.0477971250002156
-        ],
-        "first_language_model_seconds": 0.6273798340007488,
-        "lm_head_calls": 32,
-        "lm_head_durations_seconds": [
-          0.0036637920002249302,
-          0.0012822909993701614,
-          0.0013281660012580687,
-          0.0014175420001265593,
-          0.0013555000004998874,
-          0.0013813340010528918,
-          0.0013511249999282882,
-          0.0013475420000759186,
-          0.0013352920013858238,
-          0.001443041999664274,
-          0.0013140420014678966,
-          0.0013442919989756774,
-          0.0013329169996723067,
-          0.0013209579992690124,
-          0.0013165420004952466,
-          0.0020128329997533,
-          0.0013858330003131414,
-          0.0013473750004777685,
-          0.0013203329999669222,
-          0.0013605839994852431,
-          0.0012569160007842584,
-          0.0013345000006665941,
-          0.0013137909991201013,
-          0.0013450000005832408,
-          0.0013451660015562084,
-          0.0013419999995676335,
-          0.001364167001156602,
-          0.0013042499995208345,
-          0.0013549169998441357,
-          0.0013258750004752073,
-          0.0012965000005351612,
-          0.001346499999272055
-        ],
-        "first_lm_head_seconds": 0.0036637920002249302,
-        "merger_seconds": 0.010934165999060497,
-        "embedding_preparation_seconds": 0.020713749998321873,
-        "token_generation_model_forwards_seconds": 1.6244246250025753,
-        "generation_overhead_seconds": 0.0681920419974631,
-        "stage_sum_seconds": 4.43015054100033,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 10677.421875,
-        "peak_allocated_mb": 2743.653076171875,
-        "peak_driver_allocated_mb": 10677.4375,
-        "peak_increment_allocated_mb": 1775.698974609375,
-        "peak_increment_driver_mb": 0.015625,
-        "after_allocated_mb": 1013.56982421875,
-        "after_driver_allocated_mb": 9861.421875,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1013.56982421875,
-        "driver_allocated_mb": 9861.421875
-      },
-      "measured": true
-    },
-    {
-      "image": "/Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval/profiling/pics/coco/000000001000.jpg",
-      "image_size": [
-        384,
-        288
-      ],
-      "original_image_size": [
-        640,
-        480
-      ],
-      "input_tokens_including_visual_placeholders": 897,
-      "generated_tokens_including_special_tokens": 23,
-      "latency_seconds": 5.952323499999693,
-      "answer": "There are several children standing on a tennis court. The children are wearing tennis clothes and holding tennis rackets.",
-      "stages_seconds": {
-        "image_preprocessing": 2.201450750000731,
-        "vision_encoder": 1.8763499590004358,
-        "multimodal_projection": 0.033050956999431946,
-        "llm_prefill": 0.6294691670009342,
-        "token_generation": 1.2120026669981598
-      },
-      "stage_diagnostics": {
-        "visual_module_total_seconds": 1.8763499590004358,
-        "visual_module_calls": 1,
-        "merger_calls": 1,
-        "expected_merger_calls": 1,
-        "model_forward_calls": 23,
-        "model_forward_durations_seconds": [
-          2.538870083000802,
-          0.07899012500092795,
-          0.050812542000130634,
-          0.04939308299981349,
-          0.04967995900005917,
-          0.04930008300107147,
-          0.05285225000079663,
-          0.049026208000213956,
-          0.05095520800023223,
-          0.04921391700008826,
-          0.06249033299900475,
-          0.051983999999720254,
-          0.051273125000079744,
-          0.05209758300043177,
-          0.050579583999933675,
-          0.05001195799923153,
-          0.05063591699945391,
-          0.05046804199992039,
-          0.04992891700021573,
-          0.050316667000515736,
-          0.05326674999923853,
-          0.05054966600073385,
-          0.05309266699987347
-        ],
-        "first_forward_seconds": 2.538870083000802,
-        "language_model_calls": 23,
-        "language_model_durations_seconds": [
-          0.6270183329997963,
-          0.07666491700001643,
-          0.04913999999916996,
-          0.04772516699995322,
-          0.04789554200033308,
-          0.04757741700086626,
-          0.05116337499930523,
-          0.047329125000032946,
-          0.049125542000183486,
-          0.047565832999680424,
-          0.060798750000685686,
-          0.0503389170007722,
-          0.04961104200083355,
-          0.05040979200020956,
-          0.048947625000437256,
-          0.0482945829990058,
-          0.048917041000095196,
-          0.04874183300125878,
-          0.04823654199935845,
-          0.048601458000121056,
-          0.051498582999556675,
-          0.04885912499958067,
-          0.05141558300056204
-        ],
-        "first_language_model_seconds": 0.6270183329997963,
-        "lm_head_calls": 23,
-        "lm_head_durations_seconds": [
-          0.0024508340011379914,
-          0.0013220830005593598,
-          0.0013182910006435122,
-          0.0013434579996101093,
-          0.0014536250000674045,
-          0.001375666999592795,
-          0.001365542000712594,
-          0.0013418329999694834,
-          0.001506791000792873,
-          0.0013333750011952361,
-          0.0013757919987256173,
-          0.001312791000600555,
-          0.0013453750016196864,
-          0.001377957998556667,
-          0.0013276249992486555,
-          0.0014102089990046807,
-          0.0014009160004206933,
-          0.0014006250003149034,
-          0.001373417000650079,
-          0.0013918329987063771,
-          0.0014390420001291204,
-          0.0013471249985741451,
-          0.0013232080000307178
-        ],
-        "first_lm_head_seconds": 0.0024508340011379914,
-        "merger_seconds": 0.010736666999946465,
-        "embedding_preparation_seconds": 0.02231428999948548,
-        "token_generation_model_forwards_seconds": 1.1569185840016871,
-        "generation_overhead_seconds": 0.055084082996472716,
-        "stage_sum_seconds": 5.952323499999693,
-        "closure_error_seconds": 0.0
-      },
-      "memory": {
-        "sampling_interval_ms": 10.0,
-        "baseline_allocated_mb": 967.9541015625,
-        "baseline_driver_allocated_mb": 9861.421875,
-        "peak_allocated_mb": 2743.653076171875,
-        "peak_driver_allocated_mb": 9900.421875,
-        "peak_increment_allocated_mb": 1775.698974609375,
-        "peak_increment_driver_mb": 39.0,
-        "after_allocated_mb": 1013.475341796875,
-        "after_driver_allocated_mb": 9855.421875,
-        "recommended_max_memory_mb": 10922.671875,
-        "peak_is_sampled": true
-      },
-      "memory_after": {
-        "allocated_mb": 1013.475341796875,
-        "driver_allocated_mb": 9855.421875
-      },
-      "measured": true
-    }
-  ],
-  "environment": {
-    "python": "3.12.14",
-    "torch": "2.10.0",
-    "torchvision": "0.25.0",
-    "transformers": "5.2.0",
-    "accelerate": "1.15.0",
-    "Pillow": "12.3.0",
-    "timm": "1.0.30",
-    "num2words": "0.5.14"
-  },
-  "stage_profiling": "on"
-}

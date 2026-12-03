@@ -3,6 +3,10 @@
 
 Code, data, and experiments for our paper "Multi-Modal LLMs at the Edge: A Comparative Study Against Specialized Edge Pipelines". Specifically, we organized the repo in two main parts: (1) five different subdirectories, corresponding to the five tasks considered in the first part (`OC`, `ASR`, `IC`, `AR`, `HD`), and (2) one subdirectory with the source code and experiments for `EdgeMMEval`.
 
+The [VLM profiling experiments](profiling/README.md) extend EdgeMMEval with
+single-image latency and memory measurements on Mac, Jetson Orin Nano and
+Raspberry Pi 5, plus energy measurements on the two edge devices.
+
 ## [PART 1 - 5 tasks] Reproducibility
 ### Getting models from HuggingFace
 As we used HuggingFace for downloading the MMLLMs, to also successfully download the models (as you run the code), you need to have a [HuggingFace token](https://huggingface.co/docs/hub/en/security-tokens#) configured, and saved under `~/.cache/huggingface/token` on your machine. Subsequently, you need to accept the licence for each of the models. For convenience, once you are logged into your HuggingFace account, simply navigate to each of the following links, and accept the terms and conditions for using the particular models:

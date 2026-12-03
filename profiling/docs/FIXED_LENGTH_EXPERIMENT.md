@@ -1,8 +1,8 @@
-# Fixed generation length comparison — preparation only
+# Historical three-image fixed-length comparison
 
-Historical experiment20 (three images, 48 requests). For the current ten-image, 160-request entry and slow-request flag-only policy, use `FIXED_LENGTH_10_IMAGES.md`. Preserve experiment20 results; do not resume them with the new schedule.
+Historical experiment20 (three images, 48 requests). The [ten-image protocol](FIXED_LENGTH_10_IMAGES.md) describes the current runner. Preserve experiment20 results; do not resume them with the new schedule.
 
-No device execution has been performed for this experiment. Default and `--dry-run` read saved JSON and source hashes only. Heavy imports and loading are inside the explicit worker execution path. Analysis imports plotting libraries only.
+This document records the original protocol. The saved run records which requests completed.
 
 ## Fixed workload
 
@@ -40,49 +40,11 @@ Requests are saved atomically individually. OOM, interruption and length failure
 
 Resume only with an identical plan/source hashes. Completed request IDs are skipped, including recorded failed-length requests (they remain invalid for analysis). Incomplete requests are retried only by explicit resume, in a new attempt directory. Every recovered process repeats its warmups; interpret resumed data with this changed context. A failed configuration is not silently repaired. A force-killed process may lack its final snapshot; partial results and log remain available.
 
-## Commands (run manually on the Mac)
+## Saved run
 
-Plan only; no loading and no output directory creation:
-
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --mode formal --output-dir profiling/results/20_fixed_length_formal --dry-run
-```
-
-Separate smoke test:
-
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --mode smoke --output-dir profiling/results/20_fixed_length_smoke --execute
-```
-
-Formal experiment (only after reviewing smoke results):
-
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --mode formal --output-dir profiling/results/20_fixed_length_formal --execute
-```
-
-Analysis only (also works on partial runs):
-
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --output-dir profiling/results/20_fixed_length_formal --analyze
-```
-
-Explicit recovery:
-
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/fixed_length_comparison.py --mode formal --output-dir profiling/results/20_fixed_length_formal --execute --resume
-```
-
-For smoke analysis, replace the analysis output directory with `profiling/results/20_fixed_length_smoke`.
+The original records are in [experiment 20](../results/20_fixed_length_formal/).
+Use the script version and plan recorded for that run if reproducing the
+original schedule.
 
 ## Reading results
 

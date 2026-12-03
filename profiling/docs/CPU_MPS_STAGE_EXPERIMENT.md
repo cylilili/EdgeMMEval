@@ -1,13 +1,15 @@
-# CPU / MPS FP32 stage profiling — preparation only
+# CPU and MPS stage profiling at FP32
 
-No models/processors loaded or downloaded, and no device checks, warmups or inference performed while preparing this experiment. Default/--dry-run uses standard-library plan construction only. --execute is required to launch model workers. --analyze only reads saved experiment files and renders figures.
+This protocol compares CPU and MPS on the same Mac at fixed precision.
+The [results index](../results/README.md#mac-experiments) links to the
+recorded comparison.
 
 ## Fixed configuration
 
 - Qwen/Qwen3-VL-2B-Instruct, revision 89644892e4d85e24eaac8bacfd4f463576704203.
 - HuggingFaceTB/SmolVLM2-500M-Video-Instruct, revision 7b375e1b73b11138ff12fe22c8f2822d8fe03467.
 - Source: experiment19 metadata/config evidence for the original Phase4 checkpoints. Original Phase4 did not pin/save revisions; these are the recovered local snapshots. The pinned processor dictionaries, full chat templates and original caption prompt are copied into plan.json and checked when loading locally cached models.
-- Ten-image fixed cohort: configs/fixed_length_phase4_images.json, verified against all three Phase4 result lists and image hashes. IDs: 139,285,632,724,776,785,802,872,885,1000 (12 digits).
+- Ten-image fixed cohort: docs/configs/fixed_length_phase4_images.json, verified against all three Phase4 result lists and image hashes. IDs: 139,285,632,724,776,785,802,872,885,1000 (12 digits).
 - CPU and MPS on the same Mac; both FP32, eager, batch 1, eval and inference_mode, external longest-side thumbnail cap 384. Actual parameter and input devices/dtypes and attention backends are checked and saved.
 - Fixed actual new length16: min_new_tokens=max_new_tokens=16, greedy, one beam, use_cache=True. EOS suppressed before N; forced EOS/BOS, time/string stops disabled. Counts include special tokens. All output IDs and text saved. Length mismatch is a validation exception. CPU/MPS differing text/IDs is recorded and is not automatically a failure.
 - CPU intra-op threads4, inter-op1, set for BOTH devices before loading. OMP_NUM_THREADS and MKL_NUM_THREADS set in workers. Actual values saved. Override --cpu-threads only before starting a fresh experiment; resume must match.
@@ -46,38 +48,31 @@ Root/language/vision hooks are nested. Never sum their raw totals. Decomposition
 
 Slow requests (>=2x earlier same-condition observation) are flagged only and continue. All records retained. Real exceptions preserve request context/error.json, metadata, logs and completed files; no dtype/watermark changes or empty_cache. Request results are saved before stage decomposition so decomposition errors also retain raw timing/IDs. Resume reruns missing/incomplete measurements, backing up incomplete raw records in the new attempt; completed invalid-length results remain saved and invalid, not silently rerun. Plans/source hashes must match. A force kill may leave no final snapshot. Do not run two coordinators into the same output directory.
 
-## Manual commands
+## Run or analyze
 
-Plan only:
+From the repository root, activate the environment described in the
+[setup guide](../README.md#setup). The current plan builders read the saved
+Phase 4 cohort and processor metadata in experiments 15 and 19. The cohort
+manifest paths are relative to the repository root. Start a fresh output
+directory for a new plan. Archived plans retain their original paths
+and source hashes.
+
+Preview a new run:
 
 ```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --dry-run
+python profiling/mac_ex/cpu_mps_stage_comparison.py \
+  --output-dir profiling/results/mac_cpu_mps_repeat --cpu-threads 4 --dry-run
 ```
 
-Formal experiment:
+Replace `--dry-run` with `--execute` to collect new measurements. Add
+`--resume` to continue only the missing requests. Keep the CPU thread count and the saved plan fixed when resuming.
+
+Rebuild the analysis for the recorded run using a temporary copy:
 
 ```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --execute
-```
-
-Resume:
-
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --execute --resume
-```
-
-Read-only analysis (partial runs allowed):
-
-```bash
-cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
-source env-profile312/bin/activate &&
-python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --analyze
+analysis_copy=$(mktemp -d)
+cp -R profiling/results/22_cpu_mps_fp32_stages/. "$analysis_copy/"
+python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir "$analysis_copy" --analyze
 ```
 
 ## Outputs
