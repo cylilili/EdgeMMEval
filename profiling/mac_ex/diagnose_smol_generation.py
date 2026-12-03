@@ -17,11 +17,14 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from analyze_model_comparison import STAGES, STAGE_LABELS, render_table
+from analysis.analyze_model_comparison import STAGES, STAGE_LABELS, render_table
 
 
 def now():
@@ -156,7 +159,7 @@ def execute_study(args, output, samples):
         save_json(output / "execution_status.json", {"time_utc": now(), "executed": False, "preflight": check.stdout, "error": check.stderr, "reason": "MPS unavailable; no model experiment was executed."})
         print("MPS unavailable: static analysis completed; no model experiment executed.")
         return
-    worker = Path(__file__).with_name("pipeline_profile.py")
+    worker = PROFILING_ROOT / "pipeline_profile.py"
     launches = []
     def launch(mode, round_index, hooks, repeats):
         run_id = f"{mode}_{hooks}_r{round_index}"

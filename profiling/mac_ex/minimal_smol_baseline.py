@@ -10,6 +10,10 @@ import os
 import statistics
 import time
 from pathlib import Path
+import sys
+
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
 
 import torch
 from PIL import Image
@@ -18,7 +22,7 @@ from diagnostic_capture import digest, input_metadata, model_metadata, snapshot,
 from pipeline_profile import SMOL_MODEL_ID, audit_stage_hooks, prompt_for_task, versions
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = PROFILING_ROOT.parent
 IMAGE = ROOT / "profiling/pics/coco/000000000802.jpg"
 REFERENCE = ROOT / "profiling/results/17_smol_hooks_abba_20261102_124421/runs/P2_off.json"
 INPUT_KEYS = ("tensor_metadata", "input_ids", "input_ids_sha256", "effective_input_lengths",
@@ -56,8 +60,8 @@ def make_plan():
             "warmup_count": 1, "formal_count": 3, "disabled_relative_to_diagnostic_off": DISABLED,
             "timing_boundary": "Start after request-start synchronization, before image open/RGB/resize. Include processor, device transfer, FP16 pixel cast, generate and final CPU text decode. End after request-end synchronization. Retain the original preprocessing-complete synchronization; no stage clock is recorded.",
             "input_check_scope": "Image file SHA256 once before testing; per-request tensor shapes/dtypes/devices, input IDs and effective attention mask lengths after timing. No full pixel tensor content hash or GPU pixel readback; metadata equality does not prove pixel tensor equality.",
-            "source_sha256": {name: digest(Path(__file__).with_name(name).read_bytes()) for name in
-                              ("minimal_smol_baseline.py", "diagnostic_capture.py", "pipeline_profile.py")}}
+            "source_sha256": {str(path.relative_to(PROFILING_ROOT)): digest(path.read_bytes()) for path in
+                              (Path(__file__).resolve(), PROFILING_ROOT / "diagnostic_capture.py", PROFILING_ROOT / "pipeline_profile.py")}}
 
 
 def require_no_hooks(model):
@@ -125,7 +129,7 @@ def collect_requests(request, record):
 
 
 def render_results(record, output):
-    from analyze_model_comparison import render_table
+    from analysis.analyze_model_comparison import render_table
     warmup, requests = record["warmup"], record["requests"]
     all_rows = [warmup, *requests]
     for row in all_rows:

@@ -1,4 +1,4 @@
-"""Profile five-stage latency and memory for Qwen3-VL image inference."""
+"""Profile five-stage latency and memory with a reusable model session."""
 import argparse
 import importlib.metadata
 import json
@@ -57,7 +57,10 @@ def build_parser():
     )
     parser.add_argument("--device", choices=("auto", "mps", "cuda", "cpu"), default="auto")
     parser.add_argument("--max-new-tokens", type=int, default=64)
+    parser.add_argument("--revision", help="Pinned model and processor revision")
     parser.add_argument("--dtype", choices=("auto", "float16", "bfloat16", "float32"), default="auto")
+    parser.add_argument("--quantization", choices=("none", "quanto-int4"), default="none",
+                        help="Quantize language-model linear weights to INT4 during loading")
     parser.add_argument("--max-image-side", type=int, default=0,
                         help="Resize the longest side before processing; 0 keeps original size")
     parser.add_argument("--local-files-only", action="store_true", help="Use cached model files without downloading")
@@ -215,9 +218,10 @@ def summarize_measurements(per_image):
 
 
 class ModuleTimer:
-    """Record synchronized durations for every hooked forward call."""
+    """Record synchronized durations and optionally retain actual hook windows."""
 
-    def __init__(self, synchronize):
+    def __init__(self, synchronize, record_windows=False):
+        self.record_windows = record_windows
         self.synchronize = synchronize
         self.reset()
 
@@ -226,6 +230,7 @@ class ModuleTimer:
         self.elapsed_seconds = 0.0
         self.call_count = 0
         self.durations_seconds = []
+        self.windows_perf_counter_s = []
 
     def before_forward(self, module, args):
         self.synchronize()
@@ -238,6 +243,8 @@ class ModuleTimer:
         duration = time.perf_counter() - self.started_at
         self.elapsed_seconds += duration
         self.durations_seconds.append(duration)
+        if self.record_windows:
+            self.windows_perf_counter_s.append([self.started_at, self.started_at + duration])
         self.call_count += 1
         self.started_at = None
 
@@ -482,458 +489,590 @@ def decompose_stage_timings(
     return stages, diagnostics
 
 
+
+class PipelineProfiler:
+    """Own one loaded model and measure independent single-image requests.
+
+    Experiment drivers own scheduling, persistence and failure policy. Model loading,
+    preprocessing, generation, synchronization and stage timing live here only.
+    Energy experiments can opt into real hook windows with record_stage_windows;
+    ordinary profiling leaves that extra recording disabled.
+    """
+
+    def __init__(self, args, image_paths=None, *, prompt=None,
+                 generation_settings=None, include_visual_metadata=False,
+                 record_stage_windows=False):
+        self._handles = []
+        self._measure = None
+        self._default_run = None
+        self._closed = False
+        if record_stage_windows and args.stage_profiling != "on":
+            raise ValueError("Stage windows require stage profiling on")
+        parser = build_parser()
+        image_paths = collect_image_paths(args, parser) if image_paths is None else image_paths
+        try:
+            self._initialize(args, image_paths, parser, prompt, generation_settings,
+                             include_visual_metadata, record_stage_windows)
+        except BaseException:
+            self.close()
+            raise
+
+    def measure(self, image, *, measured=True, execution_index=0, repeat_index=0):
+        """Measure one request; warm-ups use the same path with measured=False."""
+        if self._closed:
+            raise RuntimeError("The profiler session is closed")
+        return self._measure(Path(image), measured, execution_index, repeat_index)
+
+    def run_default(self):
+        """Run the original command-line warm-up and image-list workflow."""
+        if self._closed:
+            raise RuntimeError("The profiler session is closed")
+        return self._default_run()
+
+    def close(self):
+        """Remove timing hooks and release session-owned model references."""
+        for handle in self._handles:
+            handle.remove()
+        self._handles.clear()
+        self._measure = None
+        self._default_run = None
+        self._closed = True
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.close()
+
+    def _initialize(self, args, image_paths, parser, prompt_override,
+                    generation_settings, include_visual_metadata, record_stage_windows):
+        environment = versions()
+        import torch
+        from PIL import Image
+        from transformers import (
+            AutoProcessor,
+            Gemma3nForConditionalGeneration,
+            Qwen3VLForConditionalGeneration,
+            SmolVLMForConditionalGeneration,
+        )
+
+        device = args.device
+        if device == "auto":
+            device = ("cuda" if torch.cuda.is_available() else
+                      "mps" if torch.backends.mps.is_available() else "cpu")
+        if device == "mps" and not torch.backends.mps.is_available():
+            parser.error("MPS is unavailable in this Python/PyTorch environment")
+        if device == "cuda" and not torch.cuda.is_available():
+            parser.error("CUDA is unavailable in this Python/PyTorch environment")
+        if args.load_on_cpu_first and device != "mps":
+            parser.error("--load-on-cpu-first requires --device mps")
+        dtype = (torch.float32 if device == "cpu" else torch.float16) if args.dtype == "auto" else getattr(torch, args.dtype)
+
+        def synchronize():
+            if device == "cuda":
+                torch.cuda.synchronize()
+            elif device == "mps":
+                torch.mps.synchronize()
+
+        # Model loading and hook setup
+        if args.diagnostic_recording:
+            from diagnostic_capture import digest, input_metadata, model_metadata, snapshot, system_metadata, utc_now
+            import os
+            lifecycle = {"model_loading_start_utc": utc_now()}
+        print(f"Loading {args.model_id} on {device} ({dtype}). First use downloads weights.", flush=True)
+        start = time.perf_counter()
+        load_kwargs = {"local_files_only": args.local_files_only}
+        if args.revision:
+            load_kwargs["revision"] = args.revision
+        processor = AutoProcessor.from_pretrained(args.model_id, **load_kwargs)
+        model_class = {
+            DEFAULT_MODEL_ID: Qwen3VLForConditionalGeneration,
+            GEMMA_MODEL_ID: Gemma3nForConditionalGeneration,
+            SMOL_MODEL_ID: SmolVLMForConditionalGeneration,
+            SMOL_500M_MODEL_ID: SmolVLMForConditionalGeneration,
+        }[args.model_id]
+        load_device = "cpu" if args.load_on_cpu_first else device
+        quantization_kwargs = {}
+        if args.quantization == "quanto-int4":
+            from weight_quantization import int4_config
+            quantization_kwargs["quantization_config"] = int4_config(args.model_id)
+        model = model_class.from_pretrained(
+            args.model_id, dtype=dtype, device_map={"": load_device},
+            attn_implementation="eager",
+            **load_kwargs,
+            **quantization_kwargs,
+        )
+        if args.load_on_cpu_first:
+            print("Moving model from CPU to MPS; this can use substantial unified memory.", flush=True)
+            model = model.to(device)
+        model.eval()
+        quantization_details = None
+        if args.quantization == "quanto-int4":
+            from weight_quantization import audit_int4
+            quantization_details = audit_int4(model, args.model_id)
+            quantization_details["activation_dtype"] = str(dtype)
+            quantization_details["inference_context"] = "no_grad"
+            print(f"Verified INT4 weights in {quantization_details['quantized_linear_count']} "
+                  "language-model linear layers", flush=True)
+
+        diagnostic_record = None
+        if args.diagnostic_recording:
+            synchronize()
+            lifecycle["model_loading_end_utc"] = utc_now()
+            diagnostic_record = model_metadata(model, processor, args.max_new_tokens)
+            diagnostic_record["lifecycle"] = lifecycle
+            diagnostic_record["system"] = system_metadata()
+            diagnostic_record["memory_sample_interval_ms"] = args.memory_sample_interval_ms
+            diagnostic_record["input_digests_enabled"] = args.diagnostic_input_digests
+            diagnostic_record["run_id"] = args.run_id
+            diagnostic_record["process_id"] = os.getpid()
+            diagnostic_record["pipeline_source_sha256"] = digest(Path(__file__).read_bytes())
+            diagnostic_record["capture_source_sha256"] = digest(Path(__file__).with_name("diagnostic_capture.py").read_bytes())
+            diagnostic_record["image_sha256"] = {p.stem: digest(p.read_bytes()) for p in image_paths}
+            diagnostic_record["snapshots"] = [snapshot(torch, device, "after_model_load")]
+
+
+        # Select the modules used by the timing hooks.
+        if args.model_id == DEFAULT_MODEL_ID:
+            visual_module = model.model.visual
+            language_module = model.model.language_model
+            merger_modules = [
+                model.model.visual.merger,
+                *model.model.visual.deepstack_merger_list,
+            ]
+            projection_inside_visual = True
+
+        elif args.model_id in (SMOL_MODEL_ID, SMOL_500M_MODEL_ID):
+            visual_module = model.model.vision_model
+            language_module = model.model.text_model
+            merger_modules = [
+                model.model.connector,
+            ]
+            projection_inside_visual = False
+
+        else:
+            parser.error(
+                "Pipeline stage profiling currently supports only "
+                "Qwen3-VL-2B, SmolVLM2-2.2B, and SmolVLM2-500M"
+            )
+
+        if args.stage_profiling == "on":
+            visual_timer = ModuleTimer(synchronize, record_windows=record_stage_windows)
+
+            visual_pre_hook = visual_module.register_forward_pre_hook(
+                visual_timer.before_forward
+            )
+
+            visual_post_hook = visual_module.register_forward_hook(
+                visual_timer.after_forward
+            )
+
+
+            merger_timer = ModuleTimer(synchronize, record_windows=record_stage_windows)
+
+            merger_hook_handles = []
+
+            for merger_module in merger_modules:
+                merger_hook_handles.extend([
+                    merger_module.register_forward_pre_hook(
+                        merger_timer.before_forward
+                    ),
+                    merger_module.register_forward_hook(
+                        merger_timer.after_forward
+                    ),
+                ])
+
+            expected_merger_calls = len(merger_modules)
+
+
+            model_forward_timer = ModuleTimer(synchronize, record_windows=record_stage_windows)
+
+            model_forward_pre_hook = model.register_forward_pre_hook(
+                model_forward_timer.before_forward
+            )
+
+            model_forward_post_hook = model.register_forward_hook(
+                model_forward_timer.after_forward
+            )
+
+
+            language_model_timer = ModuleTimer(synchronize, record_windows=record_stage_windows)
+
+            language_model_pre_hook = (
+                language_module.register_forward_pre_hook(
+                    language_model_timer.before_forward
+                )
+            )
+
+            language_model_post_hook = (
+                language_module.register_forward_hook(
+                    language_model_timer.after_forward
+                )
+            )
+
+
+            lm_head_timer = ModuleTimer(synchronize, record_windows=record_stage_windows)
+
+            lm_head_pre_hook = model.lm_head.register_forward_pre_hook(
+                lm_head_timer.before_forward
+            )
+
+            lm_head_post_hook = model.lm_head.register_forward_hook(
+                lm_head_timer.after_forward
+            )
+
+
+        if args.stage_profiling == "on":
+            self._handles.extend([
+                visual_pre_hook, visual_post_hook, *merger_hook_handles,
+                model_forward_pre_hook, model_forward_post_hook,
+                language_model_pre_hook, language_model_post_hook,
+                lm_head_pre_hook, lm_head_post_hook,
+            ])
+        synchronize()
+        load_s = time.perf_counter() - start
+        if args.diagnostic_recording:
+            diagnostic_record["all_module_hook_audit"] = audit_stage_hooks(model, args.stage_profiling == "on")
+            diagnostic_record["hook_inventory"] = {
+                name: {"pre": len(module._forward_pre_hooks), "post": len(module._forward_hooks)}
+                for name, module in [("model", model), ("vision", visual_module),
+                                     ("language", language_module), ("lm_head", model.lm_head),
+                                     *[(f"projection_{j}", m) for j, m in enumerate(merger_modules)]]
+            }
+        print(f"Model loaded in {load_s:.1f}s. Preparing image...", flush=True)
+
+        prompt = prompt_for_task(args.task) if prompt_override is None else prompt_override
+        generation_kwargs = (dict(generation_settings) if generation_settings is not None else
+                             {"max_new_tokens": args.max_new_tokens, "do_sample": False})
+
+        # Per-request memory tracking
+        class MPSMemorySampler:
+            """Estimate per-request MPS peak memory by periodic sampling."""
+
+            def __init__(self, interval_seconds):
+                self.interval_seconds = interval_seconds
+                self.stop_event = threading.Event()
+                self.thread = None
+                self.baseline_allocated_mb = 0.0
+                self.baseline_driver_mb = 0.0
+                self.peak_allocated_mb = 0.0
+                self.peak_driver_mb = 0.0
+
+            @staticmethod
+            def read():
+                return (
+                    torch.mps.current_allocated_memory() / 2**20,
+                    torch.mps.driver_allocated_memory() / 2**20,
+                )
+
+            def sample(self):
+                allocated_mb, driver_mb = self.read()
+                self.peak_allocated_mb = max(self.peak_allocated_mb, allocated_mb)
+                self.peak_driver_mb = max(self.peak_driver_mb, driver_mb)
+
+            def run(self):
+                while not self.stop_event.wait(self.interval_seconds):
+                    self.sample()
+
+            def start(self):
+                synchronize()
+                self.baseline_allocated_mb, self.baseline_driver_mb = self.read()
+                self.peak_allocated_mb = self.baseline_allocated_mb
+                self.peak_driver_mb = self.baseline_driver_mb
+                self.stop_event.clear()
+                self.thread = threading.Thread(target=self.run, daemon=True)
+                self.thread.start()
+
+            def stop(self):
+                synchronize()
+                self.sample()
+                self.stop_event.set()
+                if self.thread is not None:
+                    self.thread.join()
+                after_allocated_mb, after_driver_mb = self.read()
+                return {
+                    "sampling_interval_ms": self.interval_seconds * 1000,
+                    "baseline_allocated_mb": self.baseline_allocated_mb,
+                    "baseline_driver_allocated_mb": self.baseline_driver_mb,
+                    "peak_allocated_mb": self.peak_allocated_mb,
+                    "peak_driver_allocated_mb": self.peak_driver_mb,
+                    "peak_increment_allocated_mb": (
+                        self.peak_allocated_mb - self.baseline_allocated_mb
+                    ),
+                    "peak_increment_driver_mb": (
+                        self.peak_driver_mb - self.baseline_driver_mb
+                    ),
+                    "after_allocated_mb": after_allocated_mb,
+                    "after_driver_allocated_mb": after_driver_mb,
+                    "recommended_max_memory_mb": torch.mps.recommended_max_memory() / 2**20,
+                    "peak_is_sampled": True,
+                }
+
+        def start_memory_tracking():
+            if device == "mps":
+                tracker = MPSMemorySampler(args.memory_sample_interval_ms / 1000)
+                tracker.start()
+                return tracker
+            if device == "cuda":
+                synchronize()
+                torch.cuda.reset_peak_memory_stats()
+                return {
+                    "baseline_allocated_mb": torch.cuda.memory_allocated() / 2**20,
+                    "baseline_reserved_mb": torch.cuda.memory_reserved() / 2**20,
+                }
+            return None
+
+        def stop_memory_tracking(tracker):
+            if device == "mps":
+                return tracker.stop()
+            if device == "cuda":
+                synchronize()
+                after_allocated_mb = torch.cuda.memory_allocated() / 2**20
+                after_reserved_mb = torch.cuda.memory_reserved() / 2**20
+                peak_allocated_mb = torch.cuda.max_memory_allocated() / 2**20
+                peak_reserved_mb = torch.cuda.max_memory_reserved() / 2**20
+                return {
+                    **tracker,
+                    "peak_allocated_mb": peak_allocated_mb,
+                    "peak_reserved_mb": peak_reserved_mb,
+                    "peak_increment_allocated_mb": (
+                        peak_allocated_mb - tracker["baseline_allocated_mb"]
+                    ),
+                    "peak_increment_reserved_mb": (
+                        peak_reserved_mb - tracker["baseline_reserved_mb"]
+                    ),
+                    "after_allocated_mb": after_allocated_mb,
+                    "after_reserved_mb": after_reserved_mb,
+                    "peak_is_sampled": False,
+                }
+            return {}
+
+        # Single-image preprocessing, generation, and stage decomposition
+        def run_one(path: Path, measured: bool, execution_index=0, repeat_index=0):
+            extra = {}
+            if args.diagnostic_recording:
+                extra = {"run_id": args.run_id, "process_id": os.getpid(),
+                         "image_id": path.stem, "execution_index": execution_index,
+                         "repeat_index": repeat_index, "is_warmup": not measured,
+                         "before_request": snapshot(torch, device, "before_request")}
+            synchronize()
+            memory_tracker = start_memory_tracking()
+            if args.diagnostic_recording:
+                extra["timed_start_utc"] = utc_now()
+            total_start = time.perf_counter()
+            preprocessing_start = total_start
+
+            try:
+                with Image.open(path) as source:
+                    picture = source.convert("RGB")
+                original_size = picture.size
+                if args.max_image_side:
+                    picture.thumbnail((args.max_image_side, args.max_image_side), Image.Resampling.LANCZOS)
+                messages = [{"role": "user", "content": [
+                    {"type": "image", "image": picture},
+                    {"type": "text", "text": prompt},
+                ]}]
+
+                inputs = processor.apply_chat_template(
+                    messages, tokenize=True, add_generation_prompt=True,
+                    return_dict=True, return_tensors="pt",
+                )
+                # Retain CPU references only; hash them outside the timed interval.
+                processor_cpu_inputs = dict(inputs) if args.diagnostic_input_digests else None
+                inputs = inputs.to(device)
+                if "pixel_values" in inputs:
+                    inputs["pixel_values"] = inputs["pixel_values"].to(dtype=dtype)
+
+                preprocessing_s = calculate_preprocessing_stage(
+                    preprocessing_start,
+                    synchronize,
+                )
+
+                if args.stage_profiling == "on":
+                    visual_timer.reset()
+                    merger_timer.reset()
+                    model_forward_timer.reset()
+                    language_model_timer.reset()
+                    lm_head_timer.reset()
+
+                input_tokens = inputs["input_ids"].shape[-1]
+                # Quanto tensor views need version counters with PyTorch 2.10.
+                with (torch.no_grad() if args.quantization != "none" else torch.inference_mode()):
+                    if args.diagnostic_recording:
+                        extra["inference_mode_enabled"] = torch.is_inference_mode_enabled()
+                    output = model.generate(**inputs, **generation_kwargs)
+
+                generated = output[0, input_tokens:]
+                answer = processor.decode(generated, skip_special_tokens=True).strip()
+                empty_answer_diagnostics = {}
+                if not answer:
+                    empty_answer_diagnostics = {
+                        "raw_generated_text": processor.decode(generated, skip_special_tokens=False),
+                        "generated_token_ids": generated.tolist(),
+                    }
+                    print("  Warning: generated tokens decoded to an empty answer; raw tokens saved in JSON.", flush=True)
+
+                synchronize()
+                total_end = time.perf_counter()
+                elapsed_s = total_end - total_start
+                if args.diagnostic_recording:
+                    extra["timed_end_utc"] = utc_now()
+
+                stages_seconds = None
+                stage_diagnostics = None
+
+                if args.stage_profiling == "on":
+                    stages_seconds, stage_diagnostics = decompose_stage_timings(
+                        preprocessing_s,
+                        elapsed_s,
+                        visual_timer,
+                        merger_timer,
+                        expected_merger_calls,
+                        model_forward_timer,
+                        language_model_timer,
+                        lm_head_timer,
+                        projection_inside_visual,
+                    )
+
+            finally:
+                memory = stop_memory_tracking(memory_tracker)
+            if args.diagnostic_recording:
+                extra["after_request"] = snapshot(torch, device, "after_request")
+                before = extra["before_request"]["swap_used_bytes"]
+                after = extra["after_request"]["swap_used_bytes"]
+                extra["system_swap_delta_bytes"] = after - before if before is not None and after is not None else None
+                extra["inputs"] = input_metadata(inputs, processor_cpu_inputs)
+                extra["generated_token_ids"] = generated.detach().cpu().tolist()
+                extra["output_requires_grad"] = output.requires_grad
+                extra["cache_note"] = "No cache is supplied by the caller or retained in the returned record."
+            # Export actual hook timestamps only when an energy experiment requests them.
+            # Partitioning and power integration remain the experiment driver's responsibility.
+            timing = {}
+            if record_stage_windows:
+                timing = {
+                    "request_start_perf_counter_s": total_start,
+                    "request_end_perf_counter_s": total_end,
+                    "preprocessing_end_perf_counter_s": total_start + preprocessing_s,
+                    "projection_inside_visual": projection_inside_visual,
+                    "raw_hook_windows_perf_counter_s": {
+                        "visual": visual_timer.windows_perf_counter_s,
+                        "mergers": merger_timer.windows_perf_counter_s,
+                        "model_forwards": model_forward_timer.windows_perf_counter_s,
+                        "language_forwards": language_model_timer.windows_perf_counter_s,
+                        "lm_head": lm_head_timer.windows_perf_counter_s,
+                    },
+                }
+            memory_after = {
+                key.removeprefix("after_"): value
+                for key, value in memory.items()
+                if key.startswith("after_")
+            }
+            return {
+                "image": str(path.resolve()), "image_size": picture.size,
+                "original_image_size": original_size,
+                "input_tokens_including_visual_placeholders": input_tokens,
+                "generated_tokens_including_special_tokens": generated.numel(),
+                "latency_seconds": elapsed_s,
+                "answer": answer,
+                "stages_seconds": stages_seconds,
+                "stage_diagnostics": stage_diagnostics,
+                **empty_answer_diagnostics,
+                "memory": memory, "memory_after": memory_after,
+                "measured": measured, **timing,
+                **({
+                    "joint_images": [str(path.resolve())], "image_sizes": [picture.size],
+                    "original_image_sizes": [original_size],
+                    "tensor_shapes": {key: list(value.shape) for key, value in inputs.items()},
+                    "image_grid_thw": inputs["image_grid_thw"].detach().cpu().tolist() if "image_grid_thw" in inputs else None,
+                    "visual_placeholder_token_id": getattr(model.config, "image_token_id", None),
+                    "visual_placeholder_tokens": int((inputs["input_ids"] == model.config.image_token_id).sum().item()) if getattr(model.config, "image_token_id", None) is not None else None,
+                } if include_visual_metadata else {}),
+                **({"diagnostic": extra} if args.diagnostic_recording else {}),
+            }
+
+
+        self.metadata = {
+            "model": args.model_id,
+            "revision": getattr(model.config, "_commit_hash", None) or args.revision,
+            "device": device, "dtype": str(dtype), "quantization": args.quantization,
+            "quantization_details": quantization_details,
+            "environment": {
+                **environment, "platform": platform.platform(),
+                "cpu_threads": torch.get_num_threads(),
+                "interop_threads": torch.get_num_interop_threads(),
+                "torch_cuda_build": torch.version.cuda,
+            },
+            "attention_backend": "eager", "stage_profiling": args.stage_profiling,
+            "prompt": prompt, "load_seconds": load_s,
+        }
+        self._measure = run_one
+
+        def run_default():
+            if not args.no_warmup:
+                if args.diagnostic_recording:
+                    lifecycle["warmup_start_utc"] = utc_now()
+                print(f"Warm-up: {image_paths[0]}", flush=True)
+                warmup_record = run_one(image_paths[0], measured=False)
+                if args.diagnostic_recording:
+                    lifecycle["warmup_end_utc"] = utc_now()
+                    diagnostic_record["warmup"] = warmup_record
+                    diagnostic_record["snapshots"].append(snapshot(torch, device, "after_warmup"))
+
+            per_image = []
+            if args.diagnostic_recording:
+                lifecycle["measurements_start_utc"] = utc_now()
+            for i, path in enumerate(image_paths * args.request_repeats, 1):
+                print(f"Measuring image {i}/{len(image_paths) * args.request_repeats}: {path}", flush=True)
+                item = run_one(path, measured=True, execution_index=i,
+                               repeat_index=(i - 1) // len(image_paths) + 1)
+                per_image.append(item)
+                memory_text = ""
+                if "peak_driver_allocated_mb" in item["memory"]:
+                    memory_text = f", peak_driver_memory={item['memory']['peak_driver_allocated_mb']:.1f}MB"
+                elif "peak_allocated_mb" in item["memory"]:
+                    memory_text = f", peak_memory={item['memory']['peak_allocated_mb']:.1f}MB"
+                print(
+                    f"  latency={item['latency_seconds']:.3f}s, "
+                    f"generated_tokens={item['generated_tokens_including_special_tokens']}"
+                    f"{memory_text}",
+                    flush=True,
+                )
+
+            if args.diagnostic_recording:
+                lifecycle["measurements_end_utc"] = utc_now()
+            summary = summarize_measurements(per_image)
+
+            record = {
+                "purpose": "multi-image baseline; warm-up excluded from measured statistics",
+                "model": args.model_id, "task": args.task, "device": device,
+                "dtype": str(dtype), "attention_backend": "eager",
+                "quantization": args.quantization, "quantization_details": quantization_details,
+                "load_on_cpu_first": args.load_on_cpu_first,
+                "prompt": prompt, "max_new_tokens": args.max_new_tokens,
+                "max_image_side": args.max_image_side,
+                "load_seconds_including_download_if_needed": load_s,
+                "warmup": not args.no_warmup, "summary": summary,
+                "images": per_image, "environment": environment,
+                "stage_profiling": args.stage_profiling,
+                **({"diagnostic": diagnostic_record} if args.diagnostic_recording else {}),
+            }
+            print(json.dumps(record, indent=2, ensure_ascii=False))
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+
+        self._default_run = run_default
+
+
 def main():
     parser = build_parser()
     args = parser.parse_args()
-    environment = versions()
     if args.check_env:
-        print(json.dumps(environment, indent=2))
+        print(json.dumps(versions(), indent=2))
         return
     image_paths = collect_image_paths(args, parser)
-
-    import torch
-    from PIL import Image
-    from transformers import (
-        AutoProcessor,
-        Gemma3nForConditionalGeneration,
-        Qwen3VLForConditionalGeneration,
-        SmolVLMForConditionalGeneration,
-    )
-
-    device = args.device
-    if device == "auto":
-        device = ("cuda" if torch.cuda.is_available() else
-                  "mps" if torch.backends.mps.is_available() else "cpu")
-    if device == "mps" and not torch.backends.mps.is_available():
-        parser.error("MPS is unavailable in this Python/PyTorch environment")
-    if device == "cuda" and not torch.cuda.is_available():
-        parser.error("CUDA is unavailable in this Python/PyTorch environment")
-    if args.load_on_cpu_first and device != "mps":
-        parser.error("--load-on-cpu-first requires --device mps")
-    dtype = (torch.float32 if device == "cpu" else torch.float16) if args.dtype == "auto" else getattr(torch, args.dtype)
-
-    def synchronize():
-        if device == "cuda":
-            torch.cuda.synchronize()
-        elif device == "mps":
-            torch.mps.synchronize()
-
-    # Model loading and hook setup
-    if args.diagnostic_recording:
-        from diagnostic_capture import digest, input_metadata, model_metadata, snapshot, system_metadata, utc_now
-        import os
-        lifecycle = {"model_loading_start_utc": utc_now()}
-    print(f"Loading {args.model_id} on {device} ({dtype}). First use downloads weights.", flush=True)
-    start = time.perf_counter()
-    processor = AutoProcessor.from_pretrained(args.model_id, local_files_only=args.local_files_only)
-    model_class = {
-        DEFAULT_MODEL_ID: Qwen3VLForConditionalGeneration,
-        GEMMA_MODEL_ID: Gemma3nForConditionalGeneration,
-        SMOL_MODEL_ID: SmolVLMForConditionalGeneration,
-        SMOL_500M_MODEL_ID: SmolVLMForConditionalGeneration,
-    }[args.model_id]
-    load_device = "cpu" if args.load_on_cpu_first else device
-    model = model_class.from_pretrained(
-        args.model_id, dtype=dtype, device_map={"": load_device},
-        attn_implementation="eager",
-        local_files_only=args.local_files_only,
-    )
-    if args.load_on_cpu_first:
-        print("Moving model from CPU to MPS; this can use substantial unified memory.", flush=True)
-        model = model.to(device)
-    model.eval()
-
-    diagnostic_record = None
-    if args.diagnostic_recording:
-        synchronize()
-        lifecycle["model_loading_end_utc"] = utc_now()
-        diagnostic_record = model_metadata(model, processor, args.max_new_tokens)
-        diagnostic_record["lifecycle"] = lifecycle
-        diagnostic_record["system"] = system_metadata()
-        diagnostic_record["memory_sample_interval_ms"] = args.memory_sample_interval_ms
-        diagnostic_record["input_digests_enabled"] = args.diagnostic_input_digests
-        diagnostic_record["run_id"] = args.run_id
-        diagnostic_record["process_id"] = os.getpid()
-        diagnostic_record["pipeline_source_sha256"] = digest(Path(__file__).read_bytes())
-        diagnostic_record["capture_source_sha256"] = digest(Path(__file__).with_name("diagnostic_capture.py").read_bytes())
-        diagnostic_record["image_sha256"] = {p.stem: digest(p.read_bytes()) for p in image_paths}
-        diagnostic_record["snapshots"] = [snapshot(torch, device, "after_model_load")]
-
-
-    # Select the modules used by the timing hooks.
-    if args.model_id == DEFAULT_MODEL_ID:
-        visual_module = model.model.visual
-        language_module = model.model.language_model
-        merger_modules = [
-            model.model.visual.merger,
-            *model.model.visual.deepstack_merger_list,
-        ]
-        projection_inside_visual = True
-
-    elif args.model_id in (SMOL_MODEL_ID, SMOL_500M_MODEL_ID):
-        visual_module = model.model.vision_model
-        language_module = model.model.text_model
-        merger_modules = [
-            model.model.connector,
-        ]
-        projection_inside_visual = False
-
-    else:
-        parser.error(
-            "Pipeline stage profiling currently supports only "
-            "Qwen3-VL-2B, SmolVLM2-2.2B, and SmolVLM2-500M"
-        )
-
-    if args.stage_profiling == "on":
-        visual_timer = ModuleTimer(synchronize)
-
-        visual_pre_hook = visual_module.register_forward_pre_hook(
-            visual_timer.before_forward
-        )
-
-        visual_post_hook = visual_module.register_forward_hook(
-            visual_timer.after_forward
-        )
-
-
-        merger_timer = ModuleTimer(synchronize)
-
-        merger_hook_handles = []
-
-        for merger_module in merger_modules:
-            merger_hook_handles.extend([
-                merger_module.register_forward_pre_hook(
-                    merger_timer.before_forward
-                ),
-                merger_module.register_forward_hook(
-                    merger_timer.after_forward
-                ),
-            ])
-
-        expected_merger_calls = len(merger_modules)
-
-
-        model_forward_timer = ModuleTimer(synchronize)
-
-        model_forward_pre_hook = model.register_forward_pre_hook(
-            model_forward_timer.before_forward
-        )
-
-        model_forward_post_hook = model.register_forward_hook(
-            model_forward_timer.after_forward
-        )
-
-
-        language_model_timer = ModuleTimer(synchronize)
-
-        language_model_pre_hook = (
-            language_module.register_forward_pre_hook(
-                language_model_timer.before_forward
-            )
-        )
-
-        language_model_post_hook = (
-            language_module.register_forward_hook(
-                language_model_timer.after_forward
-            )
-        )
-
-
-        lm_head_timer = ModuleTimer(synchronize)
-
-        lm_head_pre_hook = model.lm_head.register_forward_pre_hook(
-            lm_head_timer.before_forward
-        )
-
-        lm_head_post_hook = model.lm_head.register_forward_hook(
-            lm_head_timer.after_forward
-        )
-
-
-    synchronize()
-    load_s = time.perf_counter() - start
-    if args.diagnostic_recording:
-        diagnostic_record["all_module_hook_audit"] = audit_stage_hooks(model, args.stage_profiling == "on")
-        diagnostic_record["hook_inventory"] = {
-            name: {"pre": len(module._forward_pre_hooks), "post": len(module._forward_hooks)}
-            for name, module in [("model", model), ("vision", visual_module),
-                                 ("language", language_module), ("lm_head", model.lm_head),
-                                 *[(f"projection_{j}", m) for j, m in enumerate(merger_modules)]]
-        }
-    print(f"Model loaded in {load_s:.1f}s. Preparing image...", flush=True)
-
-    prompt = prompt_for_task(args.task)
-
-    # Per-request memory tracking
-    class MPSMemorySampler:
-        """Estimate per-request MPS peak memory by periodic sampling."""
-
-        def __init__(self, interval_seconds):
-            self.interval_seconds = interval_seconds
-            self.stop_event = threading.Event()
-            self.thread = None
-            self.baseline_allocated_mb = 0.0
-            self.baseline_driver_mb = 0.0
-            self.peak_allocated_mb = 0.0
-            self.peak_driver_mb = 0.0
-
-        @staticmethod
-        def read():
-            return (
-                torch.mps.current_allocated_memory() / 2**20,
-                torch.mps.driver_allocated_memory() / 2**20,
-            )
-
-        def sample(self):
-            allocated_mb, driver_mb = self.read()
-            self.peak_allocated_mb = max(self.peak_allocated_mb, allocated_mb)
-            self.peak_driver_mb = max(self.peak_driver_mb, driver_mb)
-
-        def run(self):
-            while not self.stop_event.wait(self.interval_seconds):
-                self.sample()
-
-        def start(self):
-            synchronize()
-            self.baseline_allocated_mb, self.baseline_driver_mb = self.read()
-            self.peak_allocated_mb = self.baseline_allocated_mb
-            self.peak_driver_mb = self.baseline_driver_mb
-            self.stop_event.clear()
-            self.thread = threading.Thread(target=self.run, daemon=True)
-            self.thread.start()
-
-        def stop(self):
-            synchronize()
-            self.sample()
-            self.stop_event.set()
-            if self.thread is not None:
-                self.thread.join()
-            after_allocated_mb, after_driver_mb = self.read()
-            return {
-                "sampling_interval_ms": self.interval_seconds * 1000,
-                "baseline_allocated_mb": self.baseline_allocated_mb,
-                "baseline_driver_allocated_mb": self.baseline_driver_mb,
-                "peak_allocated_mb": self.peak_allocated_mb,
-                "peak_driver_allocated_mb": self.peak_driver_mb,
-                "peak_increment_allocated_mb": (
-                    self.peak_allocated_mb - self.baseline_allocated_mb
-                ),
-                "peak_increment_driver_mb": (
-                    self.peak_driver_mb - self.baseline_driver_mb
-                ),
-                "after_allocated_mb": after_allocated_mb,
-                "after_driver_allocated_mb": after_driver_mb,
-                "recommended_max_memory_mb": torch.mps.recommended_max_memory() / 2**20,
-                "peak_is_sampled": True,
-            }
-
-    def start_memory_tracking():
-        if device == "mps":
-            tracker = MPSMemorySampler(args.memory_sample_interval_ms / 1000)
-            tracker.start()
-            return tracker
-        if device == "cuda":
-            synchronize()
-            torch.cuda.reset_peak_memory_stats()
-            return {
-                "baseline_allocated_mb": torch.cuda.memory_allocated() / 2**20,
-                "baseline_reserved_mb": torch.cuda.memory_reserved() / 2**20,
-            }
-        return None
-
-    def stop_memory_tracking(tracker):
-        if device == "mps":
-            return tracker.stop()
-        if device == "cuda":
-            synchronize()
-            after_allocated_mb = torch.cuda.memory_allocated() / 2**20
-            after_reserved_mb = torch.cuda.memory_reserved() / 2**20
-            peak_allocated_mb = torch.cuda.max_memory_allocated() / 2**20
-            peak_reserved_mb = torch.cuda.max_memory_reserved() / 2**20
-            return {
-                **tracker,
-                "peak_allocated_mb": peak_allocated_mb,
-                "peak_reserved_mb": peak_reserved_mb,
-                "peak_increment_allocated_mb": (
-                    peak_allocated_mb - tracker["baseline_allocated_mb"]
-                ),
-                "peak_increment_reserved_mb": (
-                    peak_reserved_mb - tracker["baseline_reserved_mb"]
-                ),
-                "after_allocated_mb": after_allocated_mb,
-                "after_reserved_mb": after_reserved_mb,
-                "peak_is_sampled": False,
-            }
-        return {}
-
-    # Single-image preprocessing, generation, and stage decomposition
-    def run_one(path: Path, measured: bool, execution_index=0, repeat_index=0):
-        extra = {}
-        if args.diagnostic_recording:
-            extra = {"run_id": args.run_id, "process_id": os.getpid(),
-                     "image_id": path.stem, "execution_index": execution_index,
-                     "repeat_index": repeat_index, "is_warmup": not measured,
-                     "before_request": snapshot(torch, device, "before_request")}
-        synchronize()
-        memory_tracker = start_memory_tracking()
-        if args.diagnostic_recording:
-            extra["timed_start_utc"] = utc_now()
-        total_start = time.perf_counter()
-        preprocessing_start = total_start
-
-        try:
-            with Image.open(path) as source:
-                picture = source.convert("RGB")
-            original_size = picture.size
-            if args.max_image_side:
-                picture.thumbnail((args.max_image_side, args.max_image_side), Image.Resampling.LANCZOS)
-            messages = [{"role": "user", "content": [
-                {"type": "image", "image": picture},
-                {"type": "text", "text": prompt},
-            ]}]
-
-            inputs = processor.apply_chat_template(
-                messages, tokenize=True, add_generation_prompt=True,
-                return_dict=True, return_tensors="pt",
-            )
-            # Retain CPU references only; hash them outside the timed interval.
-            processor_cpu_inputs = dict(inputs) if args.diagnostic_input_digests else None
-            inputs = inputs.to(device)
-            if "pixel_values" in inputs:
-                inputs["pixel_values"] = inputs["pixel_values"].to(dtype=dtype)
-
-            preprocessing_s = calculate_preprocessing_stage(
-                preprocessing_start,
-                synchronize,
-            )
-
-            if args.stage_profiling == "on":
-                visual_timer.reset()
-                merger_timer.reset()
-                model_forward_timer.reset()
-                language_model_timer.reset()
-                lm_head_timer.reset()
-
-            input_tokens = inputs["input_ids"].shape[-1]
-            with torch.inference_mode():
-                if args.diagnostic_recording:
-                    extra["inference_mode_enabled"] = torch.is_inference_mode_enabled()
-                output = model.generate(**inputs, max_new_tokens=args.max_new_tokens, do_sample=False)
-
-            generated = output[0, input_tokens:]
-            answer = processor.decode(generated, skip_special_tokens=True).strip()
-            empty_answer_diagnostics = {}
-            if not answer:
-                empty_answer_diagnostics = {
-                    "raw_generated_text": processor.decode(generated, skip_special_tokens=False),
-                    "generated_token_ids": generated.tolist(),
-                }
-                print("  Warning: generated tokens decoded to an empty answer; raw tokens saved in JSON.", flush=True)
-
-            synchronize()
-            elapsed_s = time.perf_counter() - total_start
-            if args.diagnostic_recording:
-                extra["timed_end_utc"] = utc_now()
-
-            stages_seconds = None
-            stage_diagnostics = None
-
-            if args.stage_profiling == "on":
-                stages_seconds, stage_diagnostics = decompose_stage_timings(
-                    preprocessing_s,
-                    elapsed_s,
-                    visual_timer,
-                    merger_timer,
-                    expected_merger_calls,
-                    model_forward_timer,
-                    language_model_timer,
-                    lm_head_timer,
-                    projection_inside_visual,
-                )
-
-        finally:
-            memory = stop_memory_tracking(memory_tracker)
-        if args.diagnostic_recording:
-            extra["after_request"] = snapshot(torch, device, "after_request")
-            before = extra["before_request"]["swap_used_bytes"]
-            after = extra["after_request"]["swap_used_bytes"]
-            extra["system_swap_delta_bytes"] = after - before if before is not None and after is not None else None
-            extra["inputs"] = input_metadata(inputs, processor_cpu_inputs)
-            extra["generated_token_ids"] = generated.detach().cpu().tolist()
-            extra["output_requires_grad"] = output.requires_grad
-            extra["cache_note"] = "No cache is supplied by the caller or retained in the returned record."
-        memory_after = {
-            key.removeprefix("after_"): value
-            for key, value in memory.items()
-            if key.startswith("after_")
-        }
-        return {
-            "image": str(path.resolve()), "image_size": picture.size,
-            "original_image_size": original_size,
-            "input_tokens_including_visual_placeholders": input_tokens,
-            "generated_tokens_including_special_tokens": generated.numel(),
-            "latency_seconds": elapsed_s,
-            "answer": answer,
-            "stages_seconds": stages_seconds,
-            "stage_diagnostics": stage_diagnostics,
-            **empty_answer_diagnostics,
-            "memory": memory, "memory_after": memory_after,
-            "measured": measured,
-            **({"diagnostic": extra} if args.diagnostic_recording else {}),
-        }
-
-    # Warm-up, measured runs, and output
-    if not args.no_warmup:
-        if args.diagnostic_recording:
-            lifecycle["warmup_start_utc"] = utc_now()
-        print(f"Warm-up: {image_paths[0]}", flush=True)
-        warmup_record = run_one(image_paths[0], measured=False)
-        if args.diagnostic_recording:
-            lifecycle["warmup_end_utc"] = utc_now()
-            diagnostic_record["warmup"] = warmup_record
-            diagnostic_record["snapshots"].append(snapshot(torch, device, "after_warmup"))
-
-    per_image = []
-    if args.diagnostic_recording:
-        lifecycle["measurements_start_utc"] = utc_now()
-    for i, path in enumerate(image_paths * args.request_repeats, 1):
-        print(f"Measuring image {i}/{len(image_paths) * args.request_repeats}: {path}", flush=True)
-        item = run_one(path, measured=True, execution_index=i,
-                       repeat_index=(i - 1) // len(image_paths) + 1)
-        per_image.append(item)
-        memory_text = ""
-        if "peak_driver_allocated_mb" in item["memory"]:
-            memory_text = f", peak_driver_memory={item['memory']['peak_driver_allocated_mb']:.1f}MB"
-        elif "peak_allocated_mb" in item["memory"]:
-            memory_text = f", peak_memory={item['memory']['peak_allocated_mb']:.1f}MB"
-        print(
-            f"  latency={item['latency_seconds']:.3f}s, "
-            f"generated_tokens={item['generated_tokens_including_special_tokens']}"
-            f"{memory_text}",
-            flush=True,
-        )
-
-    if args.diagnostic_recording:
-        lifecycle["measurements_end_utc"] = utc_now()
-    summary = summarize_measurements(per_image)
-
-    record = {
-        "purpose": "multi-image baseline; warm-up excluded from measured statistics",
-        "model": args.model_id, "task": args.task, "device": device,
-        "dtype": str(dtype), "attention_backend": "eager",
-        "load_on_cpu_first": args.load_on_cpu_first,
-        "prompt": prompt, "max_new_tokens": args.max_new_tokens,
-        "max_image_side": args.max_image_side,
-        "load_seconds_including_download_if_needed": load_s,
-        "warmup": not args.no_warmup, "summary": summary,
-        "images": per_image, "environment": environment,
-        "stage_profiling": args.stage_profiling,
-        **({"diagnostic": diagnostic_record} if args.diagnostic_recording else {}),
-    }
-    print(json.dumps(record, indent=2, ensure_ascii=False))
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+    with PipelineProfiler(args, image_paths) as profiler:
+        profiler.run_default()
 
 
 if __name__ == "__main__":

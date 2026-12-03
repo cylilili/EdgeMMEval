@@ -8,11 +8,14 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
 import time
 
 from fixed_length_comparison import prepare as fixed_plan, overrides, save, sha, now, MODELS
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = PROFILING_ROOT.parent
 STAGES = ('image_preprocessing','vision_encoder','multimodal_projection','llm_prefill','token_generation')
 LABELS = ('Preprocessing','Vision','Projection / preparation','LLM Prefill','Generation')
 TITLE = 'Stage profiling ON | CPU / MPS FP32'
@@ -48,8 +51,9 @@ def prepare(threads):
                         'stage_profiling':'on','request_memory_sampler':False,'generation':overrides(16)},
             'warmup_rule':'Each new process: one full fixed-16 request on image139 before pending formal requests. Save all warmups, including recovery warmups.',
             'wait_seconds':30,'measurement_notes':NOTES,
-            'source_hashes':{f:sha(Path(__file__).with_name(f)) for f in
-                             ('cpu_mps_stage_comparison.py','fixed_length_comparison.py','pipeline_profile.py','diagnostic_capture.py')}}
+            'source_hashes':{str(path.relative_to(PROFILING_ROOT)):sha(path) for path in
+                             (Path(__file__).resolve(), PROFILING_ROOT/'fixed_length_comparison.py',
+                              PROFILING_ROOT/'pipeline_profile.py', PROFILING_ROOT/'diagnostic_capture.py')}}
 
 
 def worker(output,index,recovery):
@@ -178,7 +182,7 @@ def analyze(output):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    from analyze_model_comparison import render_table
+    from analysis.analyze_model_comparison import render_table
     plan=json.loads((output/'plan.json').read_text())
     all_rows=[json.loads(f.read_text()) for f in sorted((output/'requests').glob('*.json'))]
     groups={(m,d,i):[] for m in MODELS for d in ('cpu','mps') for i in plan['images']}

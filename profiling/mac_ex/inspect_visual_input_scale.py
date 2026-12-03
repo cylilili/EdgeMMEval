@@ -11,6 +11,10 @@ import inspect
 import json
 import os
 from pathlib import Path
+import sys
+
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
 
 # Never resolve a missing optional processor file over the network.
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -22,12 +26,12 @@ from huggingface_hub import snapshot_download
 from PIL import Image
 from transformers import AutoConfig, AutoProcessor
 
-from analyze_model_comparison import render_table
+from analysis.analyze_model_comparison import render_table
 from diagnostic_capture import digest, utc_now
 from pipeline_profile import prompt_for_task
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = PROFILING_ROOT.parent
 DEFAULT_EXPERIMENT = ROOT / "profiling/results/15_three_model_sweeps_20261031_153748"
 FOLDERS = ("qwen_2b", "smol_2_2b", "smol_500m")
 CAPS = (("Original", 0), ("768 cap", 768), ("384 cap", 384))
@@ -69,10 +73,10 @@ def collect_sources():
                  qm.Qwen3VLVisionPatchMerger.forward, qm.Qwen3VLModel.get_image_features,
                  qm.Qwen3VLTextModel._deepstack_process, qm.Qwen3VLModel.forward]
     result = [source_ref(f) for f in functions]
-    pipeline = Path(__file__).with_name("pipeline_profile.py")
+    pipeline = PROFILING_ROOT / "pipeline_profile.py"
     for n, line in enumerate(pipeline.read_text().splitlines(), 1):
         if "picture.thumbnail(" in line or "inputs = processor.apply_chat_template(" in line:
-            result.append({"file": str(pipeline), "function": "main.run_one", "line": n,
+            result.append({"file": str(pipeline), "function": "PipelineProfiler._initialize.run_one", "line": n,
                            "file_sha256": digest(pipeline.read_bytes())})
     return result
 

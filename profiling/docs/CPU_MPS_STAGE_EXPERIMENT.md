@@ -53,7 +53,7 @@ Plan only:
 ```bash
 cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
 source env-profile312/bin/activate &&
-python profiling/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --dry-run
+python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --dry-run
 ```
 
 Formal experiment:
@@ -61,7 +61,7 @@ Formal experiment:
 ```bash
 cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
 source env-profile312/bin/activate &&
-python profiling/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --execute
+python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --execute
 ```
 
 Resume:
@@ -69,7 +69,7 @@ Resume:
 ```bash
 cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
 source env-profile312/bin/activate &&
-python profiling/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --execute --resume
+python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --cpu-threads 4 --execute --resume
 ```
 
 Read-only analysis (partial runs allowed):
@@ -77,7 +77,7 @@ Read-only analysis (partial runs allowed):
 ```bash
 cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval &&
 source env-profile312/bin/activate &&
-python profiling/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --analyze
+python profiling/mac_ex/cpu_mps_stage_comparison.py --output-dir profiling/results/22_cpu_mps_fp32_stages --analyze
 ```
 
 ## Outputs

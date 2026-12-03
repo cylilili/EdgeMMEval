@@ -2,12 +2,16 @@
 
 import unittest
 from pathlib import Path
+import sys
+
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
 from types import SimpleNamespace
 
 import torch
 from PIL import Image
 
-import inspect_visual_input_scale as scale
+from mac_ex import inspect_visual_input_scale as scale
 
 
 class VisualInputScaleTests(unittest.TestCase):

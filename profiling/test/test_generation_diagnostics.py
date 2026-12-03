@@ -5,12 +5,16 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+import sys
+
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import torch
 
-import diagnose_smol_generation as study
+from mac_ex import diagnose_smol_generation as study
 from diagnostic_capture import input_metadata, snapshot
 from pipeline_profile import build_parser
 

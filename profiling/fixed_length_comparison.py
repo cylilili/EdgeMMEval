@@ -13,8 +13,10 @@ import sys
 import time
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parent.parent
-IMAGE_MANIFEST = ROOT / 'profiling/configs/fixed_length_phase4_images.json'
+PROFILING_ROOT = Path(__file__).resolve().parent
+ROOT = PROFILING_ROOT.parent
+sys.path.insert(0, str(PROFILING_ROOT))
+IMAGE_MANIFEST = PROFILING_ROOT / 'docs/configs/fixed_length_phase4_images.json'
 MODELS = ('qwen_2b', 'smol_500m')
 LENGTHS = (16, 64, 128, 256)
 
@@ -78,7 +80,9 @@ def prepare(mode):
             'warmup_rule': 'Every new process: one full request on the same first image for EACH target length, ascending; all warmups saved. Recovery repeats these warmups and is flagged as a new process context.',
             'wait_seconds_between_processes': 30, 'formal_requests': sum(len(p['requests']) for p in processes),
             'slow_request_flag_ratio': 2.0, 'slow_request_action': 'Save and continue; never stop solely for elapsed time.',
-            'source_hashes': {f: sha(Path(__file__).with_name(f)) for f in ('fixed_length_comparison.py', 'minimal_smol_baseline.py', 'diagnostic_capture.py', 'pipeline_profile.py')},
+            'source_hashes': {str(path.relative_to(PROFILING_ROOT)): sha(path) for path in
+                              (Path(__file__).resolve(), PROFILING_ROOT/'mac_ex/minimal_smol_baseline.py',
+                               PROFILING_ROOT/'diagnostic_capture.py', PROFILING_ROOT/'pipeline_profile.py')},
             'scope': 'Fixed generation steps; no language quality evaluation. No internal visual budget changes.'}
 
 
@@ -96,7 +100,7 @@ def worker(output, index, recovery=False):
     import torch
     from transformers import AutoProcessor, Qwen3VLForConditionalGeneration, SmolVLMForConditionalGeneration
     from diagnostic_capture import model_metadata, snapshot, system_metadata, utc_now
-    from minimal_smol_baseline import run_request, require_no_hooks
+    from mac_ex.minimal_smol_baseline import run_request, require_no_hooks
     from pipeline_profile import versions
     plan = json.loads((output/'plan.json').read_text())
     process = plan['processes'][index]
@@ -198,7 +202,7 @@ def analyze(output):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    from analyze_model_comparison import render_table
+    from analysis.analyze_model_comparison import render_table
     plan = json.loads((output/'plan.json').read_text())
     entries = [json.loads(p.read_text()) for p in sorted((output/'requests').glob('*.json'))]
     groups, checks, rows = {}, [], []

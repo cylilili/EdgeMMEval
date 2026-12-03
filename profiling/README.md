@@ -1,5 +1,70 @@
 # Vision-Language Model Profiling
 
+## Shared profiler and E2–E4
+
+`pipeline_profile.py` exposes `PipelineProfiler`, a context-managed session that
+loads one model and measures independent single-image requests. Its CLI uses the
+same implementation. Experiment drivers can supply a prompt, generation settings
+and optional visual-input metadata without copying loading or stage-timing code.
+
+`e234/run_matrix.py` contains both campaign and workload execution. `run_campaign()`
+schedules isolated model/device/workload processes and monitors memory and timeouts.
+Each child runs the same file with the internal `--worker` flag. `run_worker()`
+creates the shared `PipelineProfiler`; `run_workload()` owns per-image warm-ups,
+rotated/reversed rounds, validation and incremental output. INT4 support comes from
+the single parent `weight_quantization.py`.
+
+E234 still uses its original caption prompt, pinned revisions, fixed generation
+lengths, single-image requests and result schema. Source hashes now include the
+shared implementation and helpers. Use a new campaign output directory after a
+code change; existing plans and historical results are not migrated or overwritten.
+
+E5 follows the same single-driver layout in `e5/run_matrix.py`. It requests real
+hook windows from `PipelineProfiler`, integrates power outside request timing,
+and uses `power_monitor.py` for both Jetson and Pi sampling. Its campaign design and sensor boundaries
+are documented in `e5/README.md`.
+
+`e5_10ms_r3/run_matrix.py` selects the independent 10 ms / three-round protocol
+and reuses the E5 driver above. Its measured-cadence reporting and P90-based short
+stage coverage are opt-in; the original E5 defaults remain 100 ms / ten rounds.
+
+## Shared power monitor
+
+`pipeline_profile.py` measures inference and `power_monitor.py` measures power.
+Experiment drivers compose these independent interfaces; importing the power
+module does not load models or start a sampler.
+
+```python
+from pathlib import Path
+from power_monitor import create_monitor
+
+with create_monitor("jetson", Path("results/run/profile.json")) as power:
+    power.baseline(30)
+    # Obtain real request start/end timestamps from the profiler, then:
+    # energy = power.measure(request_start, request_end)
+```
+
+Use `"rpi5"` for the Pi backend. Both expose `read_power()`, `baseline()`,
+`measure()` and `summary()`. Raw readings are logged in an independent subprocess;
+CSV columns and sensor boundaries retain their original meanings. Jetson VDD_IN
+module input and the uncalibrated Pi PMIC output sum are distinct measurements.
+`python profiling/power_monitor.py --source jetson` (or `rpi5`) performs a read-only
+sensor check without loading a model or creating a power CSV.
+
+E1 is implemented entirely in `e1/run_matrix.py` and uses the shared single-image
+profiler. It retains only the current single-image experiment: a 384 px cap,
+exactly 16 output tokens, one separate warm-up and five formal requests, with
+stage profiling off in the standard campaign. Legacy joint-image experiments
+remain historical results and are no longer offered by the E1 driver.
+
+Preview a device campaign with `python profiling/e1/run_matrix.py --host jetson`
+(or `rpi5`). Add `--execute` to run; `--out PATH` must name a new directory, or the
+driver creates a fresh campaign directory automatically. Each configuration gets
+a fresh supervisor and model worker, preserving per-configuration memory peaks.
+The same file provides `run`, `report` and `cache` commands; `report` exports CSV
+tables and PNG figures without a text report. No E1 shell launcher or copied
+profiler is required.
+
 This directory measures single-image inference latency, token counts, and
 accelerator memory for supported vision-language models. It can run resolution,
 generation-length, sample-stability, and optional hardware-backend experiments.
@@ -12,19 +77,42 @@ batch size 1, after one unmeasured warm-up request.
 profiling/
 ├── README.md
 ├── requirements.txt
-├── single_image.py             # Runs one profiling configuration
-├── summarize_results.py        # Builds an English PNG report
+├── requirements-quantization.txt
+├── pipeline_profile.py         # Shared inference and stage timing
+├── power_monitor.py            # Shared Jetson / Pi power sampling
+├── diagnostic_capture.py       # Optional diagnostics
+├── weight_quantization.py      # Shared INT4 loading and checks
+├── fixed_length_comparison.py  # Fixed-token Mac runner and shared helpers
+├── e1/run_matrix.py            # Current single-image E1 campaign
+├── e234/                       # E2–E4 driver and launcher
+├── e5/                         # E5 driver, launcher and protocol
+├── e5_10ms_r3/                 # 10 ms / three-round entry using the E5 driver
+├── mac_ex/                     # Earlier Mac experiments and diagnostics
+├── analysis/                   # PNG report generators
+├── test/                       # Existing CPU regression checks
+├── docs/
+│   ├── *.md                   # Earlier experiment protocols
+│   └── configs/               # Image manifest and archived plan snapshots
 ├── pics/coco/                  # Input images, sorted by filename
-└── results/
-    ├── README.md               # Experiment index
-    ├── 01_.../                 # One complete experiment per folder
-    ├── 02_.../
-    └── NN_experiment_YYYY-MM-DD/
-        ├── README.md
-        ├── sweep/
-        ├── stability/          # Optional
-        └── summary_metrics.png
+└── results/                    # Historical raw results and generated reports
+    ├── README.md
+    ├── 01_.../
+    └── Edge_Results/
 ```
+
+Moved scripts resolve shared code from the profiling root, so direct script paths
+and module entry points both work without a caller-supplied `PYTHONPATH`. Run the
+existing checks from the repository root with:
+
+```bash
+python -m unittest discover -s profiling/test -p 'test_*.py'
+```
+
+`docs/configs/*_plan.json` are archived plan snapshots. Their original paths and
+hashes are intentionally retained. Current fixed-token and CPU/MPS plan generation
+reads `docs/configs/fixed_length_phase4_images.json` and records the current source
+locations. Use a fresh output directory after code/path changes; do not overwrite
+historical plans or resume them under changed source hashes.
 
 Numbered result directories record experiment order. A model name may appear in
 the folder name for clarity, but results are organized by experiment, not by
@@ -39,7 +127,7 @@ cd /Volumes/thinkplus/MyEdgeMMEval/EdgeMMEval
 source env-profile312/bin/activate
 python --version
 python -m pip install -r profiling/requirements.txt
-python profiling/single_image.py --check-env
+python profiling/mac_ex/single_image.py --check-env
 ```
 
 Python 3.12 is expected. Supported model IDs are:
@@ -97,7 +185,7 @@ old and new JSON files from being mixed in one report.
 Run a pilot before a new model or a memory-intensive configuration:
 
 ```bash
-python profiling/single_image.py \
+python profiling/mac_ex/single_image.py \
   --model-id "$MODEL_ID" \
   --image-dir profiling/pics/coco \
   --max-images 1 \
@@ -138,7 +226,7 @@ capture_resolution_run() {
   /usr/sbin/sysctl vm.swapusage > "${prefix}_swap_before.txt"
   /usr/bin/memory_pressure -Q > "${prefix}_pressure_before.txt"
 
-  python profiling/single_image.py "$@" --output "$output"
+  python profiling/mac_ex/single_image.py "$@" --output "$output"
   local run_exit=$?
 
   /usr/sbin/sysctl vm.swapusage > "${prefix}_swap_after.txt"
@@ -192,7 +280,7 @@ tokens. The report fits latency against the actual generated-token count.
 
 ```bash
 for tokens in 16 32 64 128; do
-  python profiling/single_image.py \
+  python profiling/mac_ex/single_image.py \
     --model-id "$MODEL_ID" \
     --image-dir profiling/pics/coco \
     --max-images 10 \
@@ -212,7 +300,7 @@ original resolution. Swap is intentionally not collected for this group.
 
 ```bash
 for n in 10 50; do
-  python profiling/single_image.py \
+  python profiling/mac_ex/single_image.py \
     --model-id "$MODEL_ID" \
     --image-dir profiling/pics/coco \
     --max-images "$n" \
@@ -223,7 +311,7 @@ for n in 10 50; do
     --memory-sample-interval-ms 10 \
     --output "$EXPERIMENT_DIR/stability/classification_n${n}.json"
 
-  python profiling/single_image.py \
+  python profiling/mac_ex/single_image.py \
     --model-id "$MODEL_ID" \
     --image-dir profiling/pics/coco \
     --max-images "$n" \
@@ -246,7 +334,7 @@ collected or attributed to these runs.
 
 ```bash
 for device in mps cpu; do
-  python profiling/single_image.py \
+  python profiling/mac_ex/single_image.py \
     --model-id "$MODEL_ID" \
     --image-dir profiling/pics/coco \
     --max-images 10 \
@@ -257,7 +345,7 @@ for device in mps cpu; do
     --memory-sample-interval-ms 10 \
     --output "$EXPERIMENT_DIR/sweep/hardware_cls_${device}.json"
 
-  python profiling/single_image.py \
+  python profiling/mac_ex/single_image.py \
     --model-id "$MODEL_ID" \
     --image-dir profiling/pics/coco \
     --max-images 10 \
@@ -279,7 +367,7 @@ on both backends only when a precision-controlled comparison is required.
 Generate the report for one experiment directory:
 
 ```bash
-python profiling/summarize_results.py \
+python profiling/analysis/summarize_results.py \
   --experiment-dir "$EXPERIMENT_DIR"
 ```
 
@@ -288,7 +376,7 @@ writes `summary_metrics.png` into the same experiment directory and opens the
 image in the system viewer. Use `--no-show` to save without opening it:
 
 ```bash
-python profiling/summarize_results.py \
+python profiling/analysis/summarize_results.py \
   --experiment-dir "$EXPERIMENT_DIR" \
   --no-show
 ```
@@ -299,7 +387,7 @@ required. All JSON files included in one report must use the same model.
 The older explicit-directory interface remains available:
 
 ```bash
-python profiling/summarize_results.py \
+python profiling/analysis/summarize_results.py \
   --input-dir "$EXPERIMENT_DIR/sweep" \
   --stability-dir "$EXPERIMENT_DIR/stability" \
   --output "$EXPERIMENT_DIR/summary_metrics.png"

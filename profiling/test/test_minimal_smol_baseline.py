@@ -6,12 +6,16 @@ import tempfile
 import unittest
 import weakref
 from pathlib import Path
+import sys
+
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
 from unittest.mock import patch
 
 import torch
 from PIL import Image
 
-import minimal_smol_baseline as baseline
+from mac_ex import minimal_smol_baseline as baseline
 
 
 class MinimalBaselineTests(unittest.TestCase):
@@ -85,7 +89,7 @@ class MinimalBaselineTests(unittest.TestCase):
                         "processor_instance_id": 1, "model_instance_id": 2, "prompt_sha256": "fixture",
                         "generation_overrides": {"max_new_tokens": 64, "do_sample": False}}
             record = {"warmup": item(0), "requests": [item(n) for n in range(1, 4)]}
-            with patch("analyze_model_comparison.render_table"):
+            with patch("analysis.analyze_model_comparison.render_table"):
                 baseline.render_results(record, Path(folder))
             summary = json.loads((Path(folder) / "results.json").read_text())["summary"]
             self.assertTrue(summary["all_formal_ids_equal"])

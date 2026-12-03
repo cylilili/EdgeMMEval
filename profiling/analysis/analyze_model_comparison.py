@@ -5,7 +5,7 @@ Statistics are recalculated from measured per-image records, not copied from
 the stored summary. Input JSON and logs are never modified.
 
 Usage (from the repository root):
-    python profiling/analyze_model_comparison.py --experiment-dir PATH
+    python profiling/analysis/analyze_model_comparison.py --experiment-dir PATH
 
 Outputs: analysis/*.png and analysis/answers/*.png. No text reports are saved.
 """

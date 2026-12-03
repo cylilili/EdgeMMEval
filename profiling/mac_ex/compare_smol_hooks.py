@@ -13,7 +13,10 @@ import sys
 import time
 from pathlib import Path
 
-from analyze_model_comparison import render_table
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
+
+from analysis.analyze_model_comparison import render_table
 from diagnostic_capture import digest, utc_now
 from pipeline_profile import SMOL_MODEL_ID, prompt_for_task
 
@@ -58,7 +61,7 @@ def build_plan(source, output, idle_seconds):
         raise ValueError("Source request order differs from samples.json")
     if any(i["memory"]["sampling_interval_ms"] != 10 for i in reference["images"]):
         raise ValueError("Source memory sampling interval is not the expected 10 ms")
-    worker = Path(__file__).with_name("pipeline_profile.py").resolve()
+    worker = (PROFILING_ROOT / "pipeline_profile.py").resolve()
     processes = []
     for index, hooks in enumerate(ORDER, 1):
         run_id = f"P{index}_{hooks}"
@@ -108,7 +111,7 @@ def execute(plan, output):
         print(f"Starting {entry['run_id']} at {record['start_utc']}", flush=True)
         with destination.with_suffix(".log").open("x") as log:
             child = subprocess.Popen(entry["command"], stdout=log, stderr=subprocess.STDOUT,
-                                     cwd=Path(__file__).resolve().parent.parent)
+                                     cwd=PROFILING_ROOT.parent)
             record["pid"] = child.pid
             launches.append(record)
             save(output / "launches.json", launches)

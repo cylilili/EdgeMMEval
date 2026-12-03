@@ -5,12 +5,16 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+import sys
+
+PROFILING_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROFILING_ROOT))
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import torch
 
-import compare_smol_hooks as study
+from mac_ex import compare_smol_hooks as study
 from diagnostic_capture import digest, input_metadata
 from pipeline_profile import ModuleTimer, audit_stage_hooks, build_parser, collect_image_paths, summarize_measurements
 
