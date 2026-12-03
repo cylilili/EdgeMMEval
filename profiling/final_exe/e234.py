@@ -7,6 +7,7 @@ The internal --worker entry starts a fresh process for each fixed workload.
 import argparse
 import csv
 import hashlib
+from itertools import product
 import json
 import os
 from pathlib import Path
@@ -20,10 +21,12 @@ from diagnostic_capture import utc_now
 from final_exe.workload import (
     CAPTION_PROMPT,
     IMAGES,
+    MEMORY_LOG_COLUMNS,
     MODELS,
     caption_generation_settings,
     read_memory_mib,
     run_workload,
+    watch_worker,
     workload_parser,
 )
 from pipeline_profile import (
@@ -32,6 +35,10 @@ from pipeline_profile import (
     save_json,
     versions,
 )
+
+WORKLOADS = ((384, 16), (768, 16), (768, 64), (384, 64))
+FORMAL_ROUNDS = 10
+
 
 def swap_counters():
     """Read cumulative Linux swap-in and swap-out page counters.
@@ -58,17 +65,20 @@ def run_campaign(argv=None):
         if not p.is_file():
             parser.error(f'Missing image: {p}')
     devices = ['cuda','cpu'] if args.host == 'jetson' else ['cpu']
+    jobs = list(product(devices, MODELS, WORKLOADS))
+    requests_per_process = len(images) * FORMAL_ROUNDS
     # Pin inputs, workload settings and shared source hashes for reproducibility.
     sources = [Path(__file__).resolve(), ROOT/'pipeline_profile.py',
                ROOT/'weight_quantization.py', ROOT/'diagnostic_capture.py',
                Path(__file__).with_name('workload.py')]
-    plan = {'schema':'e234-independent-workload-v2', 'host':args.host, 'rounds':10,
+    plan = {'schema':'e234-independent-workload-v2', 'host':args.host, 'rounds':FORMAL_ROUNDS,
             'images':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in images},
-            'caps_px':[384,768], 'generated_tokens':[16,64], 'devices':devices,
+            'caps_px':sorted({cap for cap, _ in WORKLOADS}),
+            'generated_tokens':sorted({tokens for _, tokens in WORKLOADS}), 'devices':devices,
             'models':[{'name':n,'checkpoint':m,'revision':r,'quantization':q} for n,m,r,q in MODELS],
-            'formal_requests':len(devices)*4*3*4*10,
-            'model_processes':len(devices)*4*4,
-            'requests_per_process':30,
+            'formal_requests':len(jobs)*requests_per_process,
+            'model_processes':len(jobs),
+            'requests_per_process':requests_per_process,
             'cooldown_seconds':30,
             'threads':6 if args.host=='jetson' else 4,
             'scheduling':'One new process per model/device/cap/token workload. Three images per process. CUDA then CPU on Jetson. No simultaneous jobs. Swap and OS caches are never cleared.',
@@ -86,19 +96,21 @@ def run_campaign(argv=None):
     else:
         save_json(planpath,plan)
     # Each job gets a fresh process; three single-image conditions share its model.
-    jobs = [(device, name, model, revision, quantization, cap, tokens)
-            for device in devices for name,model,revision,quantization in MODELS
-            for cap,tokens in [(384,16),(768,16),(768,64),(384,64)]]
     executed_jobs = 0
-    for device,name,model,revision,quantization,cap,tokens in jobs:
+    for device, (name, model, revision, quantization), (cap, tokens) in jobs:
         job=args.out/device/name/f'cap_{cap}_tokens_{tokens}'
         job.mkdir(parents=True,exist_ok=True)
         # Resume only fully completed workloads; incomplete attempts remain archived.
         completed=[]
-        for p in job.glob('attempt_*/profile.json'):
-            d=json.loads(p.read_text())
-            if d.get('complete') and len(d.get('images',[]))==30 and all(r.get('cap_px')==cap and r.get('target_tokens')==tokens for r in d['images']):
-                completed.append(p)
+        for path in job.glob('attempt_*/profile.json'):
+            profile = json.loads(path.read_text())
+            requests = profile.get('images', [])
+            if (
+                profile.get('complete')
+                and len(requests) == requests_per_process
+                and all(row.get('cap_px') == cap and row.get('target_tokens') == tokens for row in requests)
+            ):
+                completed.append(path)
         if completed:
             print(f'Skipping completed job: {device}/{name}/cap_{cap}_tokens_{tokens}',flush=True)
             continue
@@ -106,7 +118,9 @@ def run_campaign(argv=None):
             print('Cooling down for 30 seconds after the previous process exited; swap unchanged.',flush=True)
             time.sleep(30)
         executed_jobs += 1
-        attempt=job/f'attempt_{len(list(job.glob("attempt_*")))+1:03d}'
+        attempt_numbers = (path.name.removeprefix('attempt_') for path in job.glob('attempt_*'))
+        last_attempt = max((int(number) for number in attempt_numbers if number.isdecimal()), default=0)
+        attempt = job / f'attempt_{last_attempt + 1:03d}'
         attempt.mkdir()
         context = {'platform':os.uname()._asdict() if hasattr(os.uname(), '_asdict') else list(os.uname()),
                    'memory_before_load_mib':read_memory_mib(os.getpid()), 'swap_counters_before':swap_counters(),
@@ -124,42 +138,37 @@ def run_campaign(argv=None):
         command=[sys.executable,'-u',str(Path(__file__).resolve()),'--worker','--model-id',model,'--revision',revision,
                  '--device',device,'--dtype','float32','--quantization',quantization,'--task','caption',
                  '--max-new-tokens',str(tokens),'--max-image-side',str(cap),
-                 '--local-files-only','--stage-profiling','on','--request-repeats','10',
+                 '--local-files-only','--stage-profiling','on','--request-repeats',str(FORMAL_ROUNDS),
                  '--output',str(attempt/'profile.json'),'--state-file',str(state)]
         for image in images:
             command.extend(['--image',str(image)])
         env=dict(os.environ,HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_DEACTIVATE_ASYNC_LOAD='1',
                  MAX_JOBS='1',OMP_NUM_THREADS=str(plan['threads']),MKL_NUM_THREADS=str(plan['threads']))
+
         print(f'Starting {device}/{name}/cap_{cap}_tokens_{tokens}: {attempt}',flush=True)
-        forced=None;low=0;start=time.monotonic();last_progress=start
-        with (attempt/'run.log').open('w') as log,(attempt/'memory.csv').open('w',newline='') as mem:
-            writer=csv.writer(mem)
-            writer.writerow(['elapsed_s','available_mib','system_ram_est_mib','swap_used_mib','process_rss_mib','phase','image','cap_px','target_tokens','round'])
+        started_at = time.monotonic()
+        with (attempt/'run.log').open('w') as log, (attempt/'memory.csv').open('w', newline='') as mem:
+            csv.writer(mem).writerow(MEMORY_LOG_COLUMNS)
             # Sample memory outside request timing and stop stalled or memory-starved jobs.
-            with subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env) as child:
-                while child.poll() is None:
-                    phase=json.loads(state.read_text())
-                    values=read_memory_mib(child.pid)
-                    writer.writerow([time.monotonic()-start,*values,*[phase.get(k) for k in ['phase','image','cap_px','target_tokens','round']]])
-                    mem.flush()
-                    if time.monotonic()-last_progress >= 60:
-                        print(f"Progress {device}/{name}/cap_{cap}_tokens_{tokens}: phase={phase['phase']} image={phase.get('image')} cap={phase.get('cap_px')} tokens={phase.get('target_tokens')} round={phase.get('round')}",flush=True)
-                        last_progress=time.monotonic()
-                    low=low+1 if values[0]<256 else 0
-                    limit=1800 if phase['phase']=='loading' else 7200
-                    if low>=4 or time.monotonic()-phase['phase_started_monotonic']>limit:
-                        forced='Low-memory guard' if low>=4 else 'Phase timeout'
-                        child.terminate()
-                        try:child.wait(timeout=10)
-                        except subprocess.TimeoutExpired:child.kill();child.wait()
-                        break
-                    time.sleep(.5)
+            with subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env) as child:
+                forced = watch_worker(
+                    child, state, mem, started_at, job=job.relative_to(args.out),
+                    phase_timeouts={'loading': plan['limits']['load_timeout_s']},
+                    request_timeout=plan['limits']['request_timeout_s'],
+                )
+                if forced is not None:
+                    child.terminate()
+                    try:
+                        child.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        child.kill()
+                        child.wait()
         profile=attempt/'profile.json'
         data=json.loads(profile.read_text()) if profile.exists() else {}
         status={'host':args.host,'device':device,'model':name,'exit_code':child.returncode,
                 'memory_after_exit_mib':read_memory_mib(os.getpid()),'swap_counters_after':swap_counters(),
                 'forced_stop':forced,'complete':bool(data.get('complete')) and child.returncode==0 and not forced,
-                'saved_requests':len(data.get('images',[])),'planned_requests':30,'cap_px':cap,'target_tokens':tokens,
+                'saved_requests':len(data.get('images',[])),'planned_requests':requests_per_process,'cap_px':cap,'target_tokens':tokens,
                 'ended_utc':utc_now(),'attempt':str(attempt)}
         save_json(attempt/'status.json',status)
         print(json.dumps(status),flush=True)

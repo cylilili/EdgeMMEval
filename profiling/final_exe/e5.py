@@ -14,6 +14,7 @@ import math
 import os
 from pathlib import Path
 from functools import partial
+from itertools import product
 import signal
 import shutil
 import subprocess
@@ -28,10 +29,12 @@ from diagnostic_capture import utc_now
 from final_exe.workload import (
     CAPTION_PROMPT,
     IMAGES,
+    MEMORY_LOG_COLUMNS,
     MODELS,
     caption_generation_settings,
     read_memory_mib,
     run_workload,
+    watch_worker,
     workload_parser,
 )
 from pipeline_profile import (
@@ -140,6 +143,19 @@ def stop_group(child):
     except subprocess.TimeoutExpired:
         os.killpg(child.pid,signal.SIGKILL);child.wait()
 
+
+def attempt_complete(path, expected_requests):
+    """Check that one attempt contains every request once with valid energy."""
+    profile = json.loads(path.read_text())
+    requests = profile.get('images', [])
+    if not profile.get('complete') or len(requests) != len(expected_requests):
+        return False
+    actual_requests = {(Path(request['image']).name, request['round']) for request in requests}
+    return actual_requests == expected_requests and all(
+        request.get('power', {}).get('valid') for request in requests
+    )
+
+
 def run_campaign(argv=None):
     """Plan and optionally execute the selected E5 model/device/workload matrix.
 
@@ -178,6 +194,10 @@ def run_campaign(argv=None):
     devices=args.devices or (['cuda','cpu'] if args.host=='jetson' else ['cpu'])
     workloads=[tuple(map(int,w.split(':'))) for w in args.workloads]
     if len(set(devices))!=len(devices) or len(set(workloads))!=len(workloads):parser.error('Duplicate conditions are not allowed')
+    jobs = list(product(devices, models, workloads))
+    expected_requests = {(image.name, round_id)
+                         for image in images for round_id in range(1, args.rounds + 1)}
+    requests_per_process = len(expected_requests)
     # Hash shared inference, quantization and the unified sensor module as well as this driver.
     sources = [Path(__file__).resolve(), ROOT/'pipeline_profile.py',
                ROOT/'weight_quantization.py', ROOT/'diagnostic_capture.py',
@@ -188,9 +208,9 @@ def run_campaign(argv=None):
         'models':[{'name':n,'checkpoint':m,'revision':r,'quantization':q} for n,m,r,q in models],
         'devices':devices,'workloads':workloads,'stage_profiling':'on','power_monitoring':'on',
         'task':'caption','prompt':CAPTION_PROMPT,'batch_size':1,'images_per_request':1,
-        'planned_processes':len(models)*len(devices)*len(workloads),
-        'planned_measured_requests':len(models)*len(devices)*len(workloads)*3*args.rounds,
-        'warmups_per_process':3,'loaded_idle_seconds':30,'power_interval_ms':args.power_interval_ms,
+        'planned_processes':len(jobs),
+        'planned_measured_requests':len(jobs)*requests_per_process,
+        'warmups_per_process':len(images),'loaded_idle_seconds':30,'power_interval_ms':args.power_interval_ms,
         'threads':6 if args.host=='jetson' else 4,'cooldown_seconds':30,
         'isolation':'Fresh process per model/device/workload; three independent single-image conditions within each process.',
         'swap_policy':'Swap and OS caches unchanged. No swapoff, swapon, drop_caches or power-mode changes.',
@@ -218,23 +238,22 @@ def run_campaign(argv=None):
     if planpath.exists() and json.loads(planpath.read_text())!=plan:
         parser.error('Existing E5 plan/code differs; use a new output directory')
     save_json(planpath,plan);save_json(args.out/'sensor_preflight.json',sensor_check)
-    completed=0;executed=0
-    for device in devices:
-      for name,model,revision,quant in models:
-       for cap,tokens in workloads:
-        job=args.out/device/name/f'cap_{cap}_tokens_{tokens}';job.mkdir(parents=True,exist_ok=True)
-        # Resume only full per-image rounds with valid request energy; never merge partial attempts.
-        good=[]
-        for path in job.glob('attempt_*/profile.json'):
-            p=json.loads(path.read_text())
-            expected={(str(im.name),r) for im in images for r in range(1,args.rounds+1)}
-            actual={(Path(r['image']).name,r['round']) for r in p.get('images',[])}
-            if p.get('complete') and actual==expected and len(p['images'])==len(expected) and all(r.get('power',{}).get('valid') for r in p['images']):good.append(path)
-        if good:
-            completed+=1;print(f'Skipping completed E5 process: {job}',flush=True);continue
-        if executed:print('Cooling down 30 seconds; swap unchanged.',flush=True);time.sleep(30)
-        executed+=1
-        attempt=job/f'attempt_{max([int(p.name.split("_")[-1]) for p in job.glob("attempt_*") if p.is_dir()]+[0])+1:03d}'
+    completed = 0
+    executed = 0
+    for device, (name, model, revision, quant), (cap, tokens) in jobs:
+        job = args.out / device / name / f'cap_{cap}_tokens_{tokens}'
+        job.mkdir(parents=True, exist_ok=True)
+        if any(attempt_complete(path, expected_requests) for path in job.glob('attempt_*/profile.json')):
+            completed += 1
+            print(f'Skipping completed E5 process: {job}', flush=True)
+            continue
+        if executed:
+            print('Cooling down 30 seconds; swap unchanged.', flush=True)
+            time.sleep(30)
+        executed += 1
+        last_attempt = max((int(path.name.rsplit('_', 1)[-1])
+                            for path in job.glob('attempt_*') if path.is_dir()), default=0)
+        attempt = job / f'attempt_{last_attempt + 1:03d}'
         attempt.mkdir()
         state=attempt/'state.json';save_json(state,{'phase':'loading','phase_started_monotonic':time.monotonic()})
         command=build_command(args,device,model,revision,quant,cap,tokens,attempt,images)
@@ -243,33 +262,32 @@ def run_campaign(argv=None):
         save_json(attempt/'system_context.json',context)
         env=dict(os.environ,HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_DEACTIVATE_ASYNC_LOAD='1',MAX_JOBS='1',
                  OMP_NUM_THREADS=str(plan['threads']),MKL_NUM_THREADS=str(plan['threads']),TOKENIZERS_PARALLELISM='false')
-        forced=None;low=0;start=time.monotonic();last_progress=start;interrupted=False
+
+        started_at = time.monotonic()
         print(f'Starting {device}/{name}/{cap}px/{tokens}tokens -> {attempt}',flush=True)
-        with (attempt/'run.log').open('w') as log,(attempt/'memory.csv').open('w',newline='') as mem:
-            writer=csv.writer(mem);writer.writerow(['elapsed_s','available_mib','system_ram_est_mib','swap_used_mib','process_rss_mib','phase','image','cap_px','target_tokens','round'])
+        with (attempt/'run.log').open('w') as log, (attempt/'memory.csv').open('w', newline='') as mem:
+            csv.writer(mem).writerow(MEMORY_LOG_COLUMNS)
             # A new process group includes the worker and its independent sensor subprocess.
-            child=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+            child = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
             try:
-                while child.poll() is None:
-                    phase=json.loads(state.read_text());values=read_memory_mib(child.pid)
-                    writer.writerow([time.monotonic()-start,*values,*[phase.get(k) for k in ['phase','image','cap_px','target_tokens','round']]]);mem.flush()
-                    if time.monotonic()-last_progress>=60:
-                        print(f'Progress: {job} phase={phase.get("phase")} image={phase.get("image")} round={phase.get("round")}',flush=True);last_progress=time.monotonic()
-                    low=low+1 if values[0]<256 else 0
-                    limit=1800 if phase['phase']=='loading' else 600 if phase['phase']=='idle_baseline' else 7200
-                    if low>=4 or time.monotonic()-phase['phase_started_monotonic']>limit:
-                        forced='Low-memory guard' if low>=4 else 'Phase timeout';stop_group(child);break
-                    time.sleep(.5)
+                forced = watch_worker(
+                    child, state, mem, started_at, job=job,
+                    phase_timeouts={'loading': plan['limits']['loading_s'], 'idle_baseline': plan['limits']['idle_baseline_s']},
+                    request_timeout=plan['limits']['request_s'],
+                )
+                if forced is not None:
+                    stop_group(child)
             except BaseException:
-                interrupted=True;forced='Queue interrupted';raise
+                forced = 'Queue interrupted'
+                raise
             finally:
                 stop_group(child)
                 profile=attempt/'profile.json';data=json.loads(profile.read_text()) if profile.exists() else {}
                 valid=sum(r.get('power',{}).get('valid',False) for r in data.get('images',[]))
                 status={'host':args.host,'device':device,'model':name,'cap_px':cap,'target_tokens':tokens,
                     'exit_code':child.returncode,'forced_stop':forced,'complete':bool(data.get('complete')) and child.returncode==0 and not forced,
-                    'saved_requests':len(data.get('images',[])),'valid_energy_requests':valid,'planned_requests':3*args.rounds,
-                    'ended_utc':utc_now(),'elapsed_seconds':time.monotonic()-start,'attempt':str(attempt)}
+                    'saved_requests':len(data.get('images',[])),'valid_energy_requests':valid,'planned_requests':requests_per_process,
+                    'ended_utc':utc_now(),'elapsed_seconds':time.monotonic()-started_at,'attempt':str(attempt)}
                 save_json(attempt/'status.json',status);print(json.dumps(status),flush=True)
         if status['complete']:completed+=1
     save_json(args.out/'queue_status.json',{'ended_utc':utc_now(),'complete_processes':completed,'planned_processes':plan['planned_processes'],

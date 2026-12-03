@@ -1,8 +1,10 @@
-"""Shared single-image workload for the latency and energy experiments."""
+"""Shared workload and process monitoring for the latency and energy experiments."""
 
+import csv
 import gc
 import glob
 import hashlib
+import json
 import time
 import traceback
 from pathlib import Path
@@ -13,11 +15,21 @@ from pipeline_profile import build_parser, fixed_generation_settings, save_json
 
 CAPTION_PROMPT = "Briefly describe the provided images."
 IMAGES = ("000000000139.jpg", "000000000285.jpg", "000000000632.jpg")
+MODEL_CHECKPOINTS = {
+    "smol500": ("HuggingFaceTB/SmolVLM2-500M-Video-Instruct", "7b375e1b73b11138ff12fe22c8f2822d8fe03467"),
+    "qwen3": ("Qwen/Qwen3-VL-2B-Instruct", "89644892e4d85e24eaac8bacfd4f463576704203"),
+    "smol22": ("HuggingFaceTB/SmolVLM2-2.2B-Instruct", "482adb537c021c86670beed01cd58990d01e72e4"),
+}
 MODELS = (
-    ("smol500_fp32", "HuggingFaceTB/SmolVLM2-500M-Video-Instruct", "7b375e1b73b11138ff12fe22c8f2822d8fe03467", "none"),
-    ("smol500_int4", "HuggingFaceTB/SmolVLM2-500M-Video-Instruct", "7b375e1b73b11138ff12fe22c8f2822d8fe03467", "quanto-int4"),
-    ("qwen3_int4", "Qwen/Qwen3-VL-2B-Instruct", "89644892e4d85e24eaac8bacfd4f463576704203", "quanto-int4"),
-    ("smol22_int4", "HuggingFaceTB/SmolVLM2-2.2B-Instruct", "482adb537c021c86670beed01cd58990d01e72e4", "quanto-int4"),
+    ("smol500_fp32", *MODEL_CHECKPOINTS["smol500"], "none"),
+    ("smol500_int4", *MODEL_CHECKPOINTS["smol500"], "quanto-int4"),
+    ("qwen3_int4", *MODEL_CHECKPOINTS["qwen3"], "quanto-int4"),
+    ("smol22_int4", *MODEL_CHECKPOINTS["smol22"], "quanto-int4"),
+)
+PHASE_COLUMNS = ("phase", "image", "cap_px", "target_tokens", "round")
+MEMORY_LOG_COLUMNS = (
+    "elapsed_s", "available_mib", "system_ram_est_mib", "swap_used_mib",
+    "process_rss_mib", *PHASE_COLUMNS,
 )
 
 
@@ -36,6 +48,32 @@ def read_memory_mib(pid):
         pass
     available = fields["MemAvailable"]
     return available, fields["MemTotal"] - available, fields["SwapTotal"] - fields["SwapFree"], rss
+
+
+def watch_worker(child, state_file, memory_log, started_at, *,
+                 job, phase_timeouts, request_timeout):
+    """Sample a worker until it exits or reaches a memory or phase limit."""
+    writer = csv.writer(memory_log)
+    last_progress = started_at
+    low_samples = 0
+    while child.poll() is None:
+        phase = json.loads(state_file.read_text())
+        values = read_memory_mib(child.pid)
+        writer.writerow([time.monotonic() - started_at, *values, *(phase.get(key) for key in PHASE_COLUMNS)])
+        memory_log.flush()
+        if time.monotonic() - last_progress >= 60:
+            print(f"Progress: {job} phase={phase['phase']} image={phase.get('image')} "
+                  f"cap={phase.get('cap_px')} tokens={phase.get('target_tokens')} round={phase.get('round')}",
+                  flush=True)
+            last_progress = time.monotonic()
+        low_samples = low_samples + 1 if values[0] < 256 else 0
+        limit = phase_timeouts.get(phase["phase"], request_timeout)
+        if low_samples >= 4:
+            return "Low-memory guard"
+        if time.monotonic() - phase["phase_started_monotonic"] > limit:
+            return "Phase timeout"
+        time.sleep(0.5)
+    return None
 
 
 def system_context():

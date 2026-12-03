@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from final_exe.workload import MODEL_CHECKPOINTS
 from pipeline_profile import (
     PipelineProfiler,
     build_parser as pipeline_parser,
@@ -33,12 +34,7 @@ from pipeline_profile import (
     versions,
 )
 
-MODELS = {
-    'smol500': ('HuggingFaceTB/SmolVLM2-500M-Video-Instruct', '7b375e1b73b11138ff12fe22c8f2822d8fe03467'),
-    'qwen3': ('Qwen/Qwen3-VL-2B-Instruct', '89644892e4d85e24eaac8bacfd4f463576704203'),
-    'smol22': ('HuggingFaceTB/SmolVLM2-2.2B-Instruct', '482adb537c021c86670beed01cd58990d01e72e4'),
-}
-IMAGE_IDS = (139,)
+IMAGE_NAME = '000000000139.jpg'
 CONFIGS = ('jetson-cuda', 'jetson-cpu', 'pi-cpu')
 SAMPLE_SECONDS = 0.25
 FORMAL_ROUNDS = 5
@@ -75,11 +71,10 @@ def run_configuration(args):
     if sys.platform != 'linux':
         raise SystemExit('Run the E1 experiment on the Linux testbed.')
     driver = Path(__file__).resolve()
-    images = [args.image_dir / f'{i:012d}.jpg' for i in IMAGE_IDS[:args.images]]
-    for image in images:
-        if not image.is_file():
-            raise SystemExit(f'Missing input image: {image}')
-    model_id, revision = MODELS[args.model]
+    image = args.image_dir / IMAGE_NAME
+    if not image.is_file():
+        raise SystemExit(f'Missing input image: {image}')
+    model_id, revision = MODEL_CHECKPOINTS[args.model]
     device = args.config.split('-')[1]
     rounds = 1 if args.pilot else FORMAL_ROUNDS
     out = args.out / args.config / args.model / args.dtype
@@ -87,24 +82,21 @@ def run_configuration(args):
         out = out / args.quantization
     if args.stage_profiling == 'on':
         out = out / 'stage_on'
-    out = out / f'n{args.images}' / ('pilot' if args.pilot else 'formal')
+    out = out / 'n1' / ('pilot' if args.pilot else 'formal')
     out.mkdir(parents=True, exist_ok=False)
     # This supervisor launches a model worker from the same file and samples memory externally.
     command = [sys.executable, '-u', str(driver), '--worker', '--model-id', model_id, '--revision', revision,
                '--device', device, '--dtype', args.dtype, '--task', 'caption', '--local-files-only',
-               '--joint-images', '--quantization', args.quantization, '--stage-profiling', args.stage_profiling,
-               '--max-image-side', '384',
-               '--max-new-tokens', '16', '--fixed-output-tokens', '--request-repeats', str(rounds),
-               '--save-progress', '--output', str(out / 'profile.json')]
-    for image in images:
-        command.extend(['--image', str(image)])
+               '--quantization', args.quantization, '--stage-profiling', args.stage_profiling,
+               '--max-image-side', '384', '--max-new-tokens', '16', '--request-repeats', str(rounds),
+               '--output', str(out / 'profile.json'), '--image', str(image)]
     if args.pilot:
         command.append('--no-warmup')
 
     start_utc = utc_now()
     baseline_available, baseline_ram, baseline_swap = sys_memory()
     available, used, swap = baseline_available, baseline_ram, baseline_swap
-    print(f'Running {args.config} {args.model} {args.dtype} | {args.images} images | {rounds} rounds: {out}', flush=True)
+    print(f'Running {args.config} {args.model} {args.dtype} | 1 image | {rounds} rounds: {out}', flush=True)
     forced = None
     with (out / 'run.log').open('w') as log, (out / 'memory.csv').open('w', newline='') as mem:
         writer = csv.writer(mem)
@@ -145,7 +137,7 @@ def run_configuration(args):
     profile_path = out / 'profile.json'
     profile = json.loads(profile_path.read_text()) if profile_path.exists() else {}
     requests = profile.get('images', [])
-    expected_images = [p.name for p in images]
+    expected_images = [image.name]
     valid = [r for r in requests if r['generated_tokens_including_special_tokens'] == 16 and
              [Path(p).name for p in r.get('joint_images', [r['image']])] == expected_images]
     profile_matches = (profile.get('quantization', 'none') == args.quantization and
@@ -178,12 +170,12 @@ def run_configuration(args):
     reserved = [r['memory']['peak_reserved_mb'] for r in valid if 'peak_reserved_mb' in r['memory']]
     # Whole-process peaks include model loading and warm-up, while latency excludes warm-up.
     record = dict(config=args.config, host=os.uname().nodename, kernel=os.uname().release,
-        model=args.model, model_id=model_id, revision=revision, dtype=args.dtype, image_count=args.images,
+        model=args.model, model_id=model_id, revision=revision, dtype=args.dtype, image_count=1,
         quantization=args.quantization, stage_profiling=args.stage_profiling,
         load_environment={'HF_DEACTIVATE_ASYNC_LOAD': env.get('HF_DEACTIVATE_ASYNC_LOAD')},
         quantization_details=profile.get('quantization_details'),
         stage_summary=profile.get('summary', {}).get('stages'),
-        image_ids=expected_images, image_sha256=[hashlib.sha256(p.read_bytes()).hexdigest() for p in images],
+        image_ids=expected_images, image_sha256=[hashlib.sha256(image.read_bytes()).hexdigest()],
         batch_size=1, cap_px=384, output_tokens=16, mode='pilot' if args.pilot else 'formal',
         start_utc=start_utc, end_utc=utc_now(), status=status, exit_code=child.returncode,
         failure_phase=None if status=='Pass' else 'inference' if attempted else 'warmup' if 'Warm-up:' in log else 'load/setup',
@@ -232,19 +224,19 @@ def run_campaign(argv=None):
     parser.add_argument('--out', type=Path)
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args(argv)
-    image = ROOT/'pics/coco/000000000139.jpg'
+    image = ROOT / 'pics/coco' / IMAGE_NAME
     if not image.is_file():
         parser.error(f'Missing image: {image}')
     configs = ['jetson-cuda', 'jetson-cpu'] if args.host == 'jetson' else ['pi-cpu']
-    jobs = [(config, model, quant) for config in configs for model in MODELS
+    jobs = [(config, model, quant) for config in configs for model in MODEL_CHECKPOINTS
             for quant in ['none', 'quanto-int4']]
     sources = [Path(__file__).resolve(), ROOT/'pipeline_profile.py',
                ROOT/'diagnostic_capture.py',
-               ROOT/'weight_quantization.py']
+               ROOT/'weight_quantization.py', ROOT/'final_exe/workload.py']
     plan = {
         'schema': 'e1-single-image-stageoff-r5-v1', 'host': args.host,
         'models': {name: {'checkpoint': model, 'revision': revision}
-                   for name, (model, revision) in MODELS.items()},
+                   for name, (model, revision) in MODEL_CHECKPOINTS.items()},
         'configurations': configs, 'quantization': ['none', 'quanto-int4'],
         'image': str(image), 'image_sha256': hashlib.sha256(image.read_bytes()).hexdigest(),
         'images_per_request': 1, 'cap_px': 384, 'output_tokens': 16,
@@ -319,9 +311,6 @@ def build_worker_parser():
     parser.description = __doc__
     parser.set_defaults(max_new_tokens=16, max_image_side=384, request_repeats=FORMAL_ROUNDS,
                         stage_profiling='off', task='caption')
-    parser.add_argument('--joint-images', action='store_true', help='Compatibility flag; only one image is supported')
-    parser.add_argument('--fixed-output-tokens', action='store_true')
-    parser.add_argument('--save-progress', action='store_true')
     return parser
 
 
@@ -335,6 +324,7 @@ def run_worker(argv=None):
     images = collect_image_paths(args, parser)
     if len(images) != 1:
         parser.error('The current E1 experiment supports exactly one image per request')
+    image = images[0]
     if args.task != 'caption' or args.max_new_tokens != 16 or args.max_image_side != 384:
         parser.error('E1 uses caption, a 384 px cap and exactly 16 generated tokens')
     if args.output is None or args.output.exists():
@@ -359,7 +349,7 @@ def run_worker(argv=None):
         save_json(args.output, record)
         def measure(measured, index):
             """Call the shared request path and retain the E1 result fields and token check."""
-            item = profiler.measure(images[0], measured=measured, execution_index=index,
+            item = profiler.measure(image, measured=measured, execution_index=index,
                                     repeat_index=index if measured else 0)
             # These extra shared visual fields were not part of the E1 profile schema.
             for key in ['image_grid_thw', 'visual_placeholder_token_id', 'visual_placeholder_tokens']:
@@ -368,7 +358,7 @@ def run_worker(argv=None):
             return item
         # Warm-up uses the same shared request implementation but stays outside the formal list.
         if not args.no_warmup:
-            print(f'Warm-up: {images[0]}', flush=True)
+            print(f'Warm-up: {image}', flush=True)
             item = measure(False, 0)
             record['warmup_request'] = item
             save_json(args.output, record)
@@ -376,7 +366,7 @@ def run_worker(argv=None):
                 raise RuntimeError('Warm-up did not generate exactly 16 tokens')
         # Save every formal result before validating its length, preserving partial evidence on failure.
         for index in range(1, args.request_repeats+1):
-            print(f'Measuring request {index}/{args.request_repeats}: 1 images', flush=True)
+            print(f'Measuring request {index}/{args.request_repeats}: 1 image', flush=True)
             item = measure(True, index)
             record['images'].append(item)
             save_json(args.output, record)
@@ -453,7 +443,7 @@ def report(args):
 def cache(args):
     """Download the pinned checkpoint for the requested model into the Hugging Face cache."""
     from huggingface_hub import snapshot_download
-    model_id, revision = MODELS[args.model]
+    model_id, revision = MODEL_CHECKPOINTS[args.model]
     print(snapshot_download(model_id, revision=revision, allow_patterns=['*.json','*.safetensors','*.txt','*.jinja','*.model']))
     return 0
 
@@ -464,7 +454,7 @@ def run_command(argv=None):
     commands = parser.add_subparsers(dest='command_name', required=True)
     runner = commands.add_parser('run')
     runner.add_argument('--config', required=True, choices=CONFIGS)
-    runner.add_argument('--model', required=True, choices=MODELS)
+    runner.add_argument('--model', required=True, choices=MODEL_CHECKPOINTS)
     runner.add_argument('--dtype', default='float32', choices=('float32','float16','bfloat16'))
     runner.add_argument('--quantization', default='none', choices=('none', 'quanto-int4'))
     runner.add_argument('--stage-profiling', default='off', choices=('off', 'on'))
@@ -477,12 +467,10 @@ def run_command(argv=None):
     renderer.add_argument('--input', required=True, type=Path)
     renderer.add_argument('--out', required=True, type=Path)
     downloader = commands.add_parser('cache')
-    downloader.add_argument('--model', required=True, choices=MODELS)
+    downloader.add_argument('--model', required=True, choices=MODEL_CHECKPOINTS)
     args = parser.parse_args(argv)
     if args.command_name == 'run' and args.timeout < 1:
         parser.error('--timeout must be positive')
-    if args.command_name == 'run' and args.stage_profiling == 'on' and args.images != 1:
-        parser.error('Stage profiling currently supports --images 1')
     return {'run':run_configuration, 'report':report, 'cache':cache}[args.command_name](args)
 
 
