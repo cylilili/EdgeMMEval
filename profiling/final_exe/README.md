@@ -128,3 +128,77 @@ maximum for that condition.
 
 The [results index](../results/README.md#edge-experiments) identifies the saved
 tables and figures for each protocol.
+
+## E6 latency and selected energy configurations
+
+E6 runs SmolVLM2-500M INT4 and Qwen3-VL-2B INT4 at 384/768 px caps and
+16/32/48/64 fixed output tokens. It uses the E234 images, caption prompt,
+FP32 compute and five-stage timing. Each configuration loads the model once
+in a fresh process, warms up each of the three images once and runs five
+measured requests per image. The queue waits 30 seconds between configurations.
+
+| Host | Configurations | Measured requests | Warm-ups |
+| --- | ---: | ---: | ---: |
+| Jetson CPU and CUDA | 32 | 480 | 96 |
+| Raspberry Pi 5 CPU | 16 | 240 | 48 |
+| Total | 48 | 720 | 144 |
+
+Preview the Jetson and Pi plans from the repository root.
+
+```bash
+python profiling/final_exe/e6.py --host jetson --dry-run
+python profiling/final_exe/e6.py --host rpi5 --dry-run
+```
+
+After caching `smol500` and `qwen3` on each target host, start the respective
+latency session. Repeating the same command resumes that session, skips
+complete configurations and saves retries in a new attempt directory. Use a
+fresh `--out` for an independent model reload or a change to the filters,
+repeat count or code.
+
+```bash
+python profiling/final_exe/e6.py --host jetson --out profiling/results/e6/jetson_latency_01 --execute
+python profiling/final_exe/e6.py --host rpi5 --out profiling/results/e6/rpi5_latency_01 --execute
+```
+
+Use the filters to run an individual configuration. Here `--repeats 1`
+plans three measured requests and three warm-ups.
+
+```bash
+python profiling/final_exe/e6.py --host jetson --models qwen3_int4 --devices cuda \
+  --caps 384 --output-lengths 32 --repeats 1 \
+  --out profiling/results/e6/jetson_smoke_01 --execute
+```
+
+For energy measurements, add `--energy` and use a separate session. E6 uses
+the E5 10 ms worker and retains its loaded-idle baseline, power boundaries
+and coverage rules. Start with a matched CPU/CUDA comparison on Jetson. Report
+any Pi measurements under the Pi PMIC boundary as a separate series.
+
+```bash
+python profiling/final_exe/e6.py --host jetson --models qwen3_int4 --devices cuda cpu \
+  --caps 384 --output-lengths 32 --energy \
+  --out profiling/results/e6/jetson_energy_01 --dry-run
+```
+
+Replace `--dry-run` with `--execute` when ready to collect power. Each measured
+request reports average power, total energy and the two contiguous energy groups
+when the samples meet the [E5 coverage rules](#energy-measurement).
+
+```text
+<out>/
+  plan.json
+  queue_status.json
+  .session.lock
+  <device>/<model>/cap_<px>_tokens_<n>/attempt_001/
+    profile.json
+    profile.power.csv   # energy sessions
+    memory.csv
+    run.log
+    state.json
+    status.json
+    system_context.json
+```
+
+`profile.json` preserves warm-up and measured requests individually, with stage
+latencies, generated token counts, visual input metadata and diagnostics.

@@ -54,6 +54,7 @@ experiment drivers below require and verify exact output lengths.
 | E3 | How do two external caps and two output lengths change latency and the dominant stage? | [e234.py](final_exe/e234.py) |
 | E4 | How does hardware change stage latency for matched workloads? | [e234.py](final_exe/e234.py) |
 | E5 | How do latency, power and request energy relate? | [e5.py](final_exe/e5.py) |
+| E6 | How do model, workload and hardware jointly affect latency, bottlenecks, model rankings and latency–energy trade-offs? | [e6.py](final_exe/e6.py) |
 
 Use the [edge experiment guide](final_exe/README.md) to cache models, preview
 plans and run campaigns on Jetson or Pi.
