@@ -1,0 +1,121 @@
+hardware,hardware_key,model,model_key,cap_px,target_tokens,stage,saved_requests,reportable_energy
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,image_preprocessing,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,vision_encoder,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,multimodal_projection,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,llm_prefill,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,token_generation,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,image_preprocessing,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,vision_encoder,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,multimodal_projection,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,llm_prefill,30,0
+Jetson CPU,jetson-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,token_generation,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,image_preprocessing,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,vision_encoder,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,multimodal_projection,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,llm_prefill,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,token_generation,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,image_preprocessing,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,vision_encoder,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,multimodal_projection,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,llm_prefill,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,token_generation,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,image_preprocessing,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,vision_encoder,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,multimodal_projection,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,llm_prefill,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,token_generation,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,image_preprocessing,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,vision_encoder,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,multimodal_projection,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,llm_prefill,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,token_generation,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,image_preprocessing,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,vision_encoder,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,multimodal_projection,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,llm_prefill,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,token_generation,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,image_preprocessing,30,28
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,vision_encoder,30,30
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,multimodal_projection,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,llm_prefill,30,0
+Jetson CPU,jetson-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,token_generation,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,384,16,image_preprocessing,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,384,16,vision_encoder,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,384,16,multimodal_projection,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,384,16,llm_prefill,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,384,16,token_generation,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,768,64,image_preprocessing,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,768,64,vision_encoder,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,768,64,multimodal_projection,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,768,64,llm_prefill,30,0
+Jetson CUDA,jetson-cuda,Qwen3-VL-2B INT4,qwen3_int4,768,64,token_generation,30,0
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,384,16,image_preprocessing,10,0
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,384,16,vision_encoder,10,10
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,384,16,multimodal_projection,10,0
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,384,16,llm_prefill,10,0
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,384,16,token_generation,10,0
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,768,64,image_preprocessing,10,0
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,768,64,vision_encoder,10,9
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,768,64,multimodal_projection,10,0
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,768,64,llm_prefill,10,0
+Jetson CUDA,jetson-cuda,SmolVLM2-2.2B INT4,smol22_int4,768,64,token_generation,10,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,384,16,image_preprocessing,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,384,16,vision_encoder,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,384,16,multimodal_projection,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,384,16,llm_prefill,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,384,16,token_generation,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,768,64,image_preprocessing,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,768,64,vision_encoder,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,768,64,multimodal_projection,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,768,64,llm_prefill,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M FP32,smol500_fp32,768,64,token_generation,0,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,384,16,image_preprocessing,30,20
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,384,16,vision_encoder,30,30
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,384,16,multimodal_projection,30,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,384,16,llm_prefill,30,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,384,16,token_generation,30,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,768,64,image_preprocessing,30,29
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,768,64,vision_encoder,30,30
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,768,64,multimodal_projection,30,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,768,64,llm_prefill,30,0
+Jetson CUDA,jetson-cuda,SmolVLM2-500M INT4,smol500_int4,768,64,token_generation,30,0
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,image_preprocessing,30,0
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,vision_encoder,30,0
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,multimodal_projection,30,0
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,llm_prefill,30,30
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,384,16,token_generation,30,0
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,image_preprocessing,30,0
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,vision_encoder,30,0
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,multimodal_projection,30,0
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,llm_prefill,30,28
+Pi 5 CPU,pi-cpu,Qwen3-VL-2B INT4,qwen3_int4,768,64,token_generation,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,image_preprocessing,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,vision_encoder,30,30
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,multimodal_projection,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,llm_prefill,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,384,16,token_generation,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,image_preprocessing,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,vision_encoder,30,28
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,multimodal_projection,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,llm_prefill,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-2.2B INT4,smol22_int4,768,64,token_generation,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,image_preprocessing,30,20
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,vision_encoder,30,29
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,multimodal_projection,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,llm_prefill,30,29
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,384,16,token_generation,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,image_preprocessing,30,20
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,vision_encoder,30,30
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,multimodal_projection,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,llm_prefill,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M FP32,smol500_fp32,768,64,token_generation,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,image_preprocessing,30,12
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,vision_encoder,30,30
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,multimodal_projection,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,llm_prefill,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,384,16,token_generation,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,image_preprocessing,30,9
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,vision_encoder,30,29
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,multimodal_projection,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,llm_prefill,30,0
+Pi 5 CPU,pi-cpu,SmolVLM2-500M INT4,smol500_int4,768,64,token_generation,30,0

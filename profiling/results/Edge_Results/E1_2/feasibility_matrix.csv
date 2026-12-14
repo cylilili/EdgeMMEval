@@ -1,0 +1,19 @@
+hardware,model,precision,state,selected_valid,selected_n,load_succeeded,run_count,reason,selected_run_id
+Jetson CPU,SmolVLM2-500M,FP32,5/5 formal,5,5,True,1,,jetson-cpu_smol500_fp32_formal_69eb5ddbda
+Jetson CPU,SmolVLM2-500M,INT4,5/5 formal,5,5,True,1,,jetson-cpu_smol500_int4_formal_8f263dc4ea
+Jetson CUDA,SmolVLM2-500M,FP32,5/5 formal,5,5,True,1,,jetson-cuda_smol500_fp32_formal_ca5ad23f37
+Jetson CUDA,SmolVLM2-500M,INT4,5/5 formal,5,5,True,1,,jetson-cuda_smol500_int4_formal_4e3173e8d7
+Pi 5 CPU,SmolVLM2-500M,FP32,5/5 formal,5,5,True,1,,pi-cpu_smol500_fp32_formal_5cf1ba776e
+Pi 5 CPU,SmolVLM2-500M,INT4,5/5 formal,5,5,True,1,,pi-cpu_smol500_int4_formal_dd1ee76572
+Jetson CPU,Qwen3-VL-2B,FP32,Guard stop,,,False,1,Low available-memory guard stop; not confirmed OOM,jetson-cpu_qwen3_fp32_formal_97d68eac2d
+Jetson CPU,Qwen3-VL-2B,INT4,5/5 formal,5,5,True,1,,jetson-cpu_qwen3_int4_formal_812d0f7bd0
+Jetson CUDA,Qwen3-VL-2B,FP32,Error,,,False,1,CUDA allocator/NVML assertion during allocator warm-up,jetson-cuda_qwen3_fp32_formal_39d077d534
+Jetson CUDA,Qwen3-VL-2B,INT4,5/5 formal,5,5,True,1,,jetson-cuda_qwen3_int4_formal_4b639aab2d
+Pi 5 CPU,Qwen3-VL-2B,FP32,Guard stop,,,False,1,Low available-memory guard stop; not confirmed OOM,pi-cpu_qwen3_fp32_formal_ac048dc076
+Pi 5 CPU,Qwen3-VL-2B,INT4,5/5 formal,5,5,True,1,,pi-cpu_qwen3_int4_formal_b80b2a8ef6
+Jetson CPU,SmolVLM2-2.2B,FP32,5/5 formal,5,5,True,1,,jetson-cpu_smol22_fp32_formal_e4536a1ff4
+Jetson CPU,SmolVLM2-2.2B,INT4,5/5 formal,5,5,True,1,,jetson-cpu_smol22_int4_formal_4682136dc2
+Jetson CUDA,SmolVLM2-2.2B,FP32,Error,,,False,1,CUDA allocator/NVML assertion during allocator warm-up,jetson-cuda_smol22_fp32_formal_4cff4287f7
+Jetson CUDA,SmolVLM2-2.2B,INT4,5/5 formal,5,5,True,1,,jetson-cuda_smol22_int4_formal_55d63283e2
+Pi 5 CPU,SmolVLM2-2.2B,FP32,5/5 formal,5,5,True,1,,pi-cpu_smol22_fp32_formal_974b1690cb
+Pi 5 CPU,SmolVLM2-2.2B,INT4,5/5 formal,5,5,True,1,,pi-cpu_smol22_int4_formal_46b083039a

@@ -1,99 +1,54 @@
 # Vision-language model profiling
 
-Measure where single-image inference spends time, how the dominant stage changes
-with the model, workload and device, and how latency relates to energy. The
-experiments use PyTorch and Transformers. They record performance for batch size
-one. The existing EdgeMMEval benchmarks cover task accuracy.
+Profile single-image inference at batch size one on Jetson Orin Nano and
+Raspberry Pi 5. The experiments measure deployment feasibility, stage latency,
+workload scaling, model rankings, and request energy.
+
+## Code
+
+- [Inference and stage timing](pipeline_profile.py)
+- [Power sampling and energy integration](power_monitor.py)
+- [INT4 weight quantization](weight_quantization.py)
+- [System diagnostics](diagnostic_capture.py)
+- [Experiment drivers and run guide](final_exe/README.md)
+- [Paper plotting scripts](analysis/paper/README.md)
+- [Local results and provenance](results/README.md)
 
 ## Setup
 
-Run commands from the repository root. Use your existing environment on the
-target device, or create one with the device's Python.
+From the repository root, use a Python environment with PyTorch and torchvision
+builds appropriate for the target device.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r profiling/requirements.txt
 python profiling/pipeline_profile.py --check-env
 ```
 
-Install the device-appropriate PyTorch and torchvision builds. The recorded
-edge runs used Python 3.12 with CUDA-enabled PyTorch on Jetson Orin Nano and
-Python 3.11 with CPU PyTorch on Raspberry Pi 5. Mac profiling used Python 3.12.
-Check the recorded `environment` in each run's `profile.json` for exact
-versions. Install the optional dependencies for INT4 and plotting as needed.
+For INT4 runs, also install `profiling/requirements-quantization.txt`. See the
+paper plotting guide for its analysis dependencies.
 
-```bash
-python -m pip install -r profiling/requirements-quantization.txt
-python -m pip install matplotlib
-```
+## Experiments used in the paper
 
-## Profile one image
-
-This runs Qwen3-VL-2B once as a warm-up and once as a measured request. The
-first run downloads any missing model files. Use `--device mps` on an Apple
-Silicon Mac or `--device cuda` on a CUDA host.
-
-```bash
-python profiling/pipeline_profile.py \
-  --image profiling/pics/coco/000000000139.jpg \
-  --model-id Qwen/Qwen3-VL-2B-Instruct \
-  --device cpu --max-image-side 384 --max-new-tokens 16 \
-  --stage-profiling on --output profiling/results/quickstart.json
-```
-
-The example caps generation at 16 new tokens. It may stop earlier. The
-experiment drivers below require and verify exact output lengths.
-
-## Edge experiments
-
-| Experiment | Question | Driver |
+| Experiment | Measurements | Driver |
 | --- | --- | --- |
-| E1 | Which FP32 and INT4 configurations can run, and how much memory do they use? | [e1.py](final_exe/e1.py) |
-| E2 | Which stages dominate at 384 px and 16 output tokens? | [e234.py](final_exe/e234.py) |
-| E3 | How do two external caps and two output lengths change latency and the dominant stage? | [e234.py](final_exe/e234.py) |
-| E4 | How does hardware change stage latency for matched workloads? | [e234.py](final_exe/e234.py) |
-| E5 | How do latency, power and request energy relate? | [e5.py](final_exe/e5.py) |
-| E6 | How do model, workload and hardware jointly affect latency, bottlenecks, model rankings and latency–energy trade-offs? | [e6.py](final_exe/e6.py) |
+| E1 | FP32 and INT4 deployment feasibility and memory. The formal archive is `E1_2`. | [e1.py](final_exe/e1.py) |
+| E2 | Five-stage latency at 384 px and 16 output tokens, selected from E3. | [e234.py](final_exe/e234.py) |
+| E3 | Stage latency across 384/768 px caps and 16/64 output tokens, with ten measured repeats per image condition. | [e234.py](final_exe/e234.py) |
+| E4 | Stage speedup across devices for matched workloads. The E4 results retain their own selection and provenance records and reuse E3 source files. | [e234.py](final_exe/e234.py) |
+| E5 | Request latency, power, and energy from the 100 ms campaign with ten repeats per image condition. | [e5.py](final_exe/e5.py) |
+| E6 | Latency and model rankings across 384/768 px caps and 16/32/48/64 output tokens, with five measured repeats per image. | [e6.py](final_exe/e6.py) |
 
-Use the [edge experiment guide](final_exe/README.md) to cache models, preview
-plans and run campaigns on Jetson or Pi.
-
-E1 profiles image 139 at a 384 px cap and 16 generated tokens, with one warm-up,
-five measured requests and stage hooks off. E2 and E4 select subsets of the E3
-campaign. E3 uses 384/768 px caps, 16/64 generated tokens, and three separate
-image conditions (139, 285, 632) with ten measured requests per condition. E5
-runs a separate campaign with synchronized power readings. The
-[results index](results/README.md) maps each experiment to its source tables.
+The edge workloads use COCO images `000000000139.jpg`, `000000000285.jpg`,
+and `000000000632.jpg`. E1 uses image 139 only.
 
 ## Measurement boundaries
 
-- [`PipelineProfiler`](pipeline_profile.py) loads one model per session. Its
-  timed request starts at image loading and includes RGB conversion, resizing,
-  processing, device transfer, generation and text decoding. Model loading
-  and warm-ups are recorded separately.
-- The five stages are preprocessing, vision encoding, multimodal projection
-  and preparation, LLM prefill, and generation. Projection includes the
-  remaining first-forward work after accounting for vision and prefill.
-  Generation includes decoding and request overhead. Stage sums check
-  accounting against the request timer.
-- External image caps control resizing before the model processor. Use the
-  recorded visual tensor shapes, grids and token counts to compare the
-  effective model inputs.
-- [INT4 support](weight_quantization.py) applies weight-only quantization to
-  language-model linear layers. Edge INT4 runs use FP32 compute.
-- [Power sampling](power_monitor.py) records Jetson module input or the sum of
-  monitored Pi PMIC output rails. The [E5 guide](final_exe/README.md#energy-measurement)
-  describes the integration windows and sample coverage.
+Request latency starts at image loading and ends when output text decoding
+completes. Model loading and warm-ups are recorded separately. The five timed
+stages are preprocessing, vision encoding, multimodal projection and
+preparation, LLM prefill, and generation.
 
-## Mac experiments and checks
-
-Use the [Mac baseline guide](docs/MAC_BASELINE.md) for early end-to-end runs,
-the [fixed-output comparison](docs/FIXED_LENGTH_10_IMAGES.md) for controlled
-generation length, and the [CPU/MPS comparison](docs/CPU_MPS_STAGE_EXPERIMENT.md)
-for backend-specific stage timing. The [results index](results/README.md#mac-experiments)
-includes commands to redraw figures from saved runs.
-
-```bash
-python -m unittest discover -s profiling/test -p 'test_*.py'
-```
+E5 uses Jetson module input power and the sum of monitored Raspberry Pi PMIC
+output rails. Report these measurement boundaries separately. See the
+[energy measurement guide](final_exe/README.md#energy-measurement) for coverage
+rules and integration windows.

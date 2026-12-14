@@ -60,7 +60,9 @@ def manifest(experiment):
 def archived_json(experiment, files, source, run_id):
     require(source in files.index, f"{experiment}: unlisted source {source}")
     entry = files.loc[source]
-    payload = (DATA / experiment / source).read_bytes()
+    # E4 reuses the E3 profiles. Validate them against the E4 manifest.
+    source_experiment = "E3" if experiment == "E4" else experiment
+    payload = (DATA / source_experiment / source).read_bytes()
     require(entry.run_id == run_id and entry.bytes == len(payload)
             and entry.sha256 == hashlib.sha256(payload).hexdigest(),
             f"{experiment}: manifest mismatch for {source}")

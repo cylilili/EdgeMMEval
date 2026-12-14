@@ -1,0 +1,145 @@
+hardware,model,image_id,cap_px,target_tokens,n,external_image_size,tensor_shapes,image_grid_thw,visual_placeholder_tokens,input_tokens
+Jetson CPU,Qwen3-VL-2B INT4,000000000139.jpg,384,16,10,"[384, 256]","{""input_ids"": [1, 113], ""attention_mask"": [1, 113], ""pixel_values"": [384, 1536], ""image_grid_thw"": [1, 3]}","[[1, 16, 24]]",96,113
+Jetson CPU,Qwen3-VL-2B INT4,000000000285.jpg,384,16,10,"[352, 384]","{""input_ids"": [1, 149], ""attention_mask"": [1, 149], ""pixel_values"": [528, 1536], ""image_grid_thw"": [1, 3]}","[[1, 24, 22]]",132,149
+Jetson CPU,Qwen3-VL-2B INT4,000000000632.jpg,384,16,10,"[384, 290]","{""input_ids"": [1, 125], ""attention_mask"": [1, 125], ""pixel_values"": [432, 1536], ""image_grid_thw"": [1, 3]}","[[1, 18, 24]]",108,125
+Jetson CPU,Qwen3-VL-2B INT4,000000000139.jpg,384,64,10,"[384, 256]","{""input_ids"": [1, 113], ""attention_mask"": [1, 113], ""pixel_values"": [384, 1536], ""image_grid_thw"": [1, 3]}","[[1, 16, 24]]",96,113
+Jetson CPU,Qwen3-VL-2B INT4,000000000285.jpg,384,64,10,"[352, 384]","{""input_ids"": [1, 149], ""attention_mask"": [1, 149], ""pixel_values"": [528, 1536], ""image_grid_thw"": [1, 3]}","[[1, 24, 22]]",132,149
+Jetson CPU,Qwen3-VL-2B INT4,000000000632.jpg,384,64,10,"[384, 290]","{""input_ids"": [1, 125], ""attention_mask"": [1, 125], ""pixel_values"": [432, 1536], ""image_grid_thw"": [1, 3]}","[[1, 18, 24]]",108,125
+Jetson CPU,Qwen3-VL-2B INT4,000000000139.jpg,768,16,10,"[640, 426]","{""input_ids"": [1, 277], ""attention_mask"": [1, 277], ""pixel_values"": [1040, 1536], ""image_grid_thw"": [1, 3]}","[[1, 26, 40]]",260,277
+Jetson CPU,Qwen3-VL-2B INT4,000000000285.jpg,768,16,10,"[586, 640]","{""input_ids"": [1, 377], ""attention_mask"": [1, 377], ""pixel_values"": [1440, 1536], ""image_grid_thw"": [1, 3]}","[[1, 40, 36]]",360,377
+Jetson CPU,Qwen3-VL-2B INT4,000000000632.jpg,768,16,10,"[640, 483]","{""input_ids"": [1, 317], ""attention_mask"": [1, 317], ""pixel_values"": [1200, 1536], ""image_grid_thw"": [1, 3]}","[[1, 30, 40]]",300,317
+Jetson CPU,Qwen3-VL-2B INT4,000000000139.jpg,768,64,10,"[640, 426]","{""input_ids"": [1, 277], ""attention_mask"": [1, 277], ""pixel_values"": [1040, 1536], ""image_grid_thw"": [1, 3]}","[[1, 26, 40]]",260,277
+Jetson CPU,Qwen3-VL-2B INT4,000000000285.jpg,768,64,10,"[586, 640]","{""input_ids"": [1, 377], ""attention_mask"": [1, 377], ""pixel_values"": [1440, 1536], ""image_grid_thw"": [1, 3]}","[[1, 40, 36]]",360,377
+Jetson CPU,Qwen3-VL-2B INT4,000000000632.jpg,768,64,10,"[640, 483]","{""input_ids"": [1, 317], ""attention_mask"": [1, 317], ""pixel_values"": [1200, 1536], ""image_grid_thw"": [1, 3]}","[[1, 30, 40]]",300,317
+Jetson CPU,SmolVLM2-2.2B INT4,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Jetson CPU,SmolVLM2-2.2B INT4,000000000285.jpg,384,16,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Jetson CPU,SmolVLM2-2.2B INT4,000000000632.jpg,384,16,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Jetson CPU,SmolVLM2-2.2B INT4,000000000139.jpg,384,64,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Jetson CPU,SmolVLM2-2.2B INT4,000000000285.jpg,384,64,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Jetson CPU,SmolVLM2-2.2B INT4,000000000632.jpg,384,64,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Jetson CPU,SmolVLM2-2.2B INT4,000000000139.jpg,768,16,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Jetson CPU,SmolVLM2-2.2B INT4,000000000285.jpg,768,16,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Jetson CPU,SmolVLM2-2.2B INT4,000000000632.jpg,768,16,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Jetson CPU,SmolVLM2-2.2B INT4,000000000139.jpg,768,64,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Jetson CPU,SmolVLM2-2.2B INT4,000000000285.jpg,768,64,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Jetson CPU,SmolVLM2-2.2B INT4,000000000632.jpg,768,64,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Jetson CPU,SmolVLM2-500M FP32,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CPU,SmolVLM2-500M FP32,000000000285.jpg,384,16,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M FP32,000000000632.jpg,384,16,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M FP32,000000000139.jpg,384,64,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CPU,SmolVLM2-500M FP32,000000000285.jpg,384,64,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M FP32,000000000632.jpg,384,64,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M FP32,000000000139.jpg,768,16,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CPU,SmolVLM2-500M FP32,000000000285.jpg,768,16,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M FP32,000000000632.jpg,768,16,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M FP32,000000000139.jpg,768,64,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CPU,SmolVLM2-500M FP32,000000000285.jpg,768,64,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M FP32,000000000632.jpg,768,64,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M INT4,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CPU,SmolVLM2-500M INT4,000000000285.jpg,384,16,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M INT4,000000000632.jpg,384,16,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M INT4,000000000139.jpg,384,64,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CPU,SmolVLM2-500M INT4,000000000285.jpg,384,64,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M INT4,000000000632.jpg,384,64,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M INT4,000000000139.jpg,768,16,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CPU,SmolVLM2-500M INT4,000000000285.jpg,768,16,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M INT4,000000000632.jpg,768,16,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M INT4,000000000139.jpg,768,64,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CPU,SmolVLM2-500M INT4,000000000285.jpg,768,64,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CPU,SmolVLM2-500M INT4,000000000632.jpg,768,64,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,Qwen3-VL-2B INT4,000000000139.jpg,384,16,10,"[384, 256]","{""input_ids"": [1, 113], ""attention_mask"": [1, 113], ""pixel_values"": [384, 1536], ""image_grid_thw"": [1, 3]}","[[1, 16, 24]]",96,113
+Jetson CUDA,Qwen3-VL-2B INT4,000000000285.jpg,384,16,10,"[352, 384]","{""input_ids"": [1, 149], ""attention_mask"": [1, 149], ""pixel_values"": [528, 1536], ""image_grid_thw"": [1, 3]}","[[1, 24, 22]]",132,149
+Jetson CUDA,Qwen3-VL-2B INT4,000000000632.jpg,384,16,10,"[384, 290]","{""input_ids"": [1, 125], ""attention_mask"": [1, 125], ""pixel_values"": [432, 1536], ""image_grid_thw"": [1, 3]}","[[1, 18, 24]]",108,125
+Jetson CUDA,Qwen3-VL-2B INT4,000000000139.jpg,384,64,10,"[384, 256]","{""input_ids"": [1, 113], ""attention_mask"": [1, 113], ""pixel_values"": [384, 1536], ""image_grid_thw"": [1, 3]}","[[1, 16, 24]]",96,113
+Jetson CUDA,Qwen3-VL-2B INT4,000000000285.jpg,384,64,10,"[352, 384]","{""input_ids"": [1, 149], ""attention_mask"": [1, 149], ""pixel_values"": [528, 1536], ""image_grid_thw"": [1, 3]}","[[1, 24, 22]]",132,149
+Jetson CUDA,Qwen3-VL-2B INT4,000000000632.jpg,384,64,10,"[384, 290]","{""input_ids"": [1, 125], ""attention_mask"": [1, 125], ""pixel_values"": [432, 1536], ""image_grid_thw"": [1, 3]}","[[1, 18, 24]]",108,125
+Jetson CUDA,Qwen3-VL-2B INT4,000000000139.jpg,768,16,10,"[640, 426]","{""input_ids"": [1, 277], ""attention_mask"": [1, 277], ""pixel_values"": [1040, 1536], ""image_grid_thw"": [1, 3]}","[[1, 26, 40]]",260,277
+Jetson CUDA,Qwen3-VL-2B INT4,000000000285.jpg,768,16,10,"[586, 640]","{""input_ids"": [1, 377], ""attention_mask"": [1, 377], ""pixel_values"": [1440, 1536], ""image_grid_thw"": [1, 3]}","[[1, 40, 36]]",360,377
+Jetson CUDA,Qwen3-VL-2B INT4,000000000632.jpg,768,16,10,"[640, 483]","{""input_ids"": [1, 317], ""attention_mask"": [1, 317], ""pixel_values"": [1200, 1536], ""image_grid_thw"": [1, 3]}","[[1, 30, 40]]",300,317
+Jetson CUDA,Qwen3-VL-2B INT4,000000000139.jpg,768,64,10,"[640, 426]","{""input_ids"": [1, 277], ""attention_mask"": [1, 277], ""pixel_values"": [1040, 1536], ""image_grid_thw"": [1, 3]}","[[1, 26, 40]]",260,277
+Jetson CUDA,Qwen3-VL-2B INT4,000000000285.jpg,768,64,10,"[586, 640]","{""input_ids"": [1, 377], ""attention_mask"": [1, 377], ""pixel_values"": [1440, 1536], ""image_grid_thw"": [1, 3]}","[[1, 40, 36]]",360,377
+Jetson CUDA,Qwen3-VL-2B INT4,000000000632.jpg,768,64,10,"[640, 483]","{""input_ids"": [1, 317], ""attention_mask"": [1, 317], ""pixel_values"": [1200, 1536], ""image_grid_thw"": [1, 3]}","[[1, 30, 40]]",300,317
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000285.jpg,384,16,0,,,,,
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000632.jpg,384,16,0,,,,,
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000139.jpg,384,64,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000285.jpg,384,64,0,,,,,
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000632.jpg,384,64,0,,,,,
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000139.jpg,768,16,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000285.jpg,768,16,0,,,,,
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000632.jpg,768,16,0,,,,,
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000139.jpg,768,64,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000285.jpg,768,64,0,,,,,
+Jetson CUDA,SmolVLM2-2.2B INT4,000000000632.jpg,768,64,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CUDA,SmolVLM2-500M FP32,000000000285.jpg,384,16,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000632.jpg,384,16,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,SmolVLM2-500M FP32,000000000139.jpg,384,64,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000285.jpg,384,64,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000632.jpg,384,64,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000139.jpg,768,16,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000285.jpg,768,16,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000632.jpg,768,16,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000139.jpg,768,64,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000285.jpg,768,64,0,,,,,
+Jetson CUDA,SmolVLM2-500M FP32,000000000632.jpg,768,64,0,,,,,
+Jetson CUDA,SmolVLM2-500M INT4,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CUDA,SmolVLM2-500M INT4,000000000285.jpg,384,16,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,SmolVLM2-500M INT4,000000000632.jpg,384,16,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,SmolVLM2-500M INT4,000000000139.jpg,384,64,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CUDA,SmolVLM2-500M INT4,000000000285.jpg,384,64,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,SmolVLM2-500M INT4,000000000632.jpg,384,64,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,SmolVLM2-500M INT4,000000000139.jpg,768,16,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CUDA,SmolVLM2-500M INT4,000000000285.jpg,768,16,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,SmolVLM2-500M INT4,000000000632.jpg,768,16,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,SmolVLM2-500M INT4,000000000139.jpg,768,64,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Jetson CUDA,SmolVLM2-500M INT4,000000000285.jpg,768,64,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Jetson CUDA,SmolVLM2-500M INT4,000000000632.jpg,768,64,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000139.jpg,384,16,10,"[384, 256]","{""input_ids"": [1, 113], ""attention_mask"": [1, 113], ""pixel_values"": [384, 1536], ""image_grid_thw"": [1, 3]}","[[1, 16, 24]]",96,113
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000285.jpg,384,16,10,"[352, 384]","{""input_ids"": [1, 149], ""attention_mask"": [1, 149], ""pixel_values"": [528, 1536], ""image_grid_thw"": [1, 3]}","[[1, 24, 22]]",132,149
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000632.jpg,384,16,10,"[384, 290]","{""input_ids"": [1, 125], ""attention_mask"": [1, 125], ""pixel_values"": [432, 1536], ""image_grid_thw"": [1, 3]}","[[1, 18, 24]]",108,125
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000139.jpg,384,64,10,"[384, 256]","{""input_ids"": [1, 113], ""attention_mask"": [1, 113], ""pixel_values"": [384, 1536], ""image_grid_thw"": [1, 3]}","[[1, 16, 24]]",96,113
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000285.jpg,384,64,10,"[352, 384]","{""input_ids"": [1, 149], ""attention_mask"": [1, 149], ""pixel_values"": [528, 1536], ""image_grid_thw"": [1, 3]}","[[1, 24, 22]]",132,149
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000632.jpg,384,64,10,"[384, 290]","{""input_ids"": [1, 125], ""attention_mask"": [1, 125], ""pixel_values"": [432, 1536], ""image_grid_thw"": [1, 3]}","[[1, 18, 24]]",108,125
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000139.jpg,768,16,10,"[640, 426]","{""input_ids"": [1, 277], ""attention_mask"": [1, 277], ""pixel_values"": [1040, 1536], ""image_grid_thw"": [1, 3]}","[[1, 26, 40]]",260,277
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000285.jpg,768,16,10,"[586, 640]","{""input_ids"": [1, 377], ""attention_mask"": [1, 377], ""pixel_values"": [1440, 1536], ""image_grid_thw"": [1, 3]}","[[1, 40, 36]]",360,377
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000632.jpg,768,16,10,"[640, 483]","{""input_ids"": [1, 317], ""attention_mask"": [1, 317], ""pixel_values"": [1200, 1536], ""image_grid_thw"": [1, 3]}","[[1, 30, 40]]",300,317
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000139.jpg,768,64,10,"[640, 426]","{""input_ids"": [1, 277], ""attention_mask"": [1, 277], ""pixel_values"": [1040, 1536], ""image_grid_thw"": [1, 3]}","[[1, 26, 40]]",260,277
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000285.jpg,768,64,10,"[586, 640]","{""input_ids"": [1, 377], ""attention_mask"": [1, 377], ""pixel_values"": [1440, 1536], ""image_grid_thw"": [1, 3]}","[[1, 40, 36]]",360,377
+Pi 5 CPU,Qwen3-VL-2B INT4,000000000632.jpg,768,64,10,"[640, 483]","{""input_ids"": [1, 317], ""attention_mask"": [1, 317], ""pixel_values"": [1200, 1536], ""image_grid_thw"": [1, 3]}","[[1, 30, 40]]",300,317
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000285.jpg,384,16,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000632.jpg,384,16,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000139.jpg,384,64,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000285.jpg,384,64,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000632.jpg,384,64,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000139.jpg,768,16,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000285.jpg,768,16,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000632.jpg,768,16,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000139.jpg,768,64,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 384, 384], ""pixel_attention_mask"": [1, 13, 384, 384], ""input_ids"": [1, 1098], ""attention_mask"": [1, 1098]}",,1053,1098
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000285.jpg,768,64,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Pi 5 CPU,SmolVLM2-2.2B INT4,000000000632.jpg,768,64,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 384, 384], ""pixel_attention_mask"": [1, 17, 384, 384], ""input_ids"": [1, 1431], ""attention_mask"": [1, 1431]}",,1377,1431
+Pi 5 CPU,SmolVLM2-500M FP32,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Pi 5 CPU,SmolVLM2-500M FP32,000000000285.jpg,384,16,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M FP32,000000000632.jpg,384,16,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M FP32,000000000139.jpg,384,64,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Pi 5 CPU,SmolVLM2-500M FP32,000000000285.jpg,384,64,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M FP32,000000000632.jpg,384,64,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M FP32,000000000139.jpg,768,16,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Pi 5 CPU,SmolVLM2-500M FP32,000000000285.jpg,768,16,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M FP32,000000000632.jpg,768,16,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M FP32,000000000139.jpg,768,64,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Pi 5 CPU,SmolVLM2-500M FP32,000000000285.jpg,768,64,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M FP32,000000000632.jpg,768,64,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M INT4,000000000139.jpg,384,16,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Pi 5 CPU,SmolVLM2-500M INT4,000000000285.jpg,384,16,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M INT4,000000000632.jpg,384,16,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M INT4,000000000139.jpg,384,64,10,"[384, 256]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Pi 5 CPU,SmolVLM2-500M INT4,000000000285.jpg,384,64,10,"[352, 384]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M INT4,000000000632.jpg,384,64,10,"[384, 290]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M INT4,000000000139.jpg,768,16,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Pi 5 CPU,SmolVLM2-500M INT4,000000000285.jpg,768,16,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M INT4,000000000632.jpg,768,16,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M INT4,000000000139.jpg,768,64,10,"[640, 426]","{""pixel_values"": [1, 13, 3, 512, 512], ""pixel_attention_mask"": [1, 13, 512, 512], ""input_ids"": [1, 877], ""attention_mask"": [1, 877]}",,832,877
+Pi 5 CPU,SmolVLM2-500M INT4,000000000285.jpg,768,64,10,"[586, 640]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142
+Pi 5 CPU,SmolVLM2-500M INT4,000000000632.jpg,768,64,10,"[640, 483]","{""pixel_values"": [1, 17, 3, 512, 512], ""pixel_attention_mask"": [1, 17, 512, 512], ""input_ids"": [1, 1142], ""attention_mask"": [1, 1142]}",,1088,1142

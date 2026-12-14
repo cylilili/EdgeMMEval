@@ -230,14 +230,12 @@ def hardware_speedup(output):
     source = DATA / "E4" / "stage_speedup.csv"
     ratios = pd.read_csv(source, dtype={"paired_complete": "boolean"}, float_precision="round_trip")
     jetson_comparison = f"{JETSON_CPU} / {JETSON_CUDA}"
-    pi_comparison = f"{PI} / {JETSON_CPU}"
-    selected = ratios[ratios["comparison"].isin([jetson_comparison, pi_comparison])
+    selected = ratios[ratios["comparison"].eq(jetson_comparison)
                       & ratios["model_key"].str.endswith("_int4", na=False)].copy()
     selected["model"] = selected["model"].str.removesuffix(" INT4")
     pair_keys = ["comparison", "model", "image_id", *WORKLOAD]
-    planned = {(comparison, model, image, cap, length)
-               for comparison in (jetson_comparison, pi_comparison) for model in MODELS
-               for image in IMAGES for cap, length in WORKLOADS}
+    planned = {(jetson_comparison, model, image, cap, length)
+               for model in MODELS for image in IMAGES for cap, length in WORKLOADS}
     require(len(selected) == len(planned)
             and set(selected[pair_keys].itertuples(index=False, name=None)) == planned,
             "E4 stage_speedup.csv has missing, duplicate or unexpected planned comparisons")
@@ -249,58 +247,45 @@ def hardware_speedup(output):
               f"{row.baseline_n}/10 baseline and {row.target_n}/10 target requests")
 
     metadata = ["comparison", "model", *WORKLOAD]
-    jetson = selected[complete & selected["comparison"].eq(jetson_comparison)]
-    pi = selected[complete & selected["comparison"].eq(pi_comparison)]
-    data = pd.concat([
-        jetson.melt(id_vars=metadata, value_vars=[stage + "_speedup" for stage in STAGES],
-                    var_name="stage", value_name="ratio").assign(panel="a"),
-        pi.melt(id_vars=metadata, value_vars=["token_generation_speedup"],
-                var_name="stage", value_name="ratio").assign(panel="b"),
-    ], ignore_index=True)
+    data = selected[complete].melt(
+        id_vars=metadata, value_vars=[stage + "_speedup" for stage in STAGES],
+        var_name="stage", value_name="ratio",
+    )
     data["stage"] = data["stage"].str.removesuffix("_speedup")
     data["workload"] = [workload_label(cap, length) for cap, length in data[WORKLOAD].itertuples(index=False)]
     require(np.isfinite(data["ratio"]).all() and data["ratio"].gt(0).all(),
             "E4 has missing or nonpositive speedup ratios for a complete comparison")
-    summary = data.groupby(["comparison", "panel", "model", "workload", "stage"], sort=False).agg(
+    summary = data.groupby(["comparison", "model", "workload", "stage"], sort=False).agg(
         median_ratio=("ratio", "median"), min_ratio=("ratio", "min"),
         max_ratio=("ratio", "max"), matched_image_count=("ratio", "size"),
     ).reset_index()
-    lookup = summary.set_index(["comparison", "stage", "model", "workload"], verify_integrity=True)
+    lookup = summary.set_index(["stage", "model", "workload"], verify_integrity=True)
 
-    fig, (ax, lower) = plt.subplots(2, 1, figsize=(3.55, 3.95), sharex=True,
-                                    gridspec_kw={"height_ratios": [2.4, 1]}, layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.55, 2.85), layout="constrained")
     markers = dict(zip(WORKLOADS, ("o", "s")))
-
-    def plot_medians(axis, position, comparison, model, stage, workload_offset=0.075):
-        color = MODEL_COLORS[model]
-        for ((cap, length), marker), offset in zip(markers.items(), (-workload_offset, workload_offset)):
-            workload = workload_label(cap, length)
-            key = (comparison, stage, model, workload)
-            require(key in lookup.index, f"E4 has no valid matched image ratios for {key}")
-            row = lookup.loc[key]
-            y = position + offset
-            axis.hlines(y, row["min_ratio"], row["max_ratio"], color=color, alpha=0.75, lw=0.9)
-            axis.plot(row["median_ratio"], y, marker=marker, markersize=2.65,
-                      color=color, linestyle="none", zorder=3)
-
     for position, stage in enumerate(STAGES):
-        for model, offset in zip(MODELS, (-0.28, 0, 0.28)):
-            plot_medians(ax, position + offset, jetson_comparison, model, stage)
-    for position, model in enumerate(MODELS):
-        plot_medians(lower, position, pi_comparison, model, "token_generation", workload_offset=0.105)
-    ax.set_title(f"(a) {jetson_comparison}", loc="left")
+        for model, model_offset in zip(MODELS, (-0.28, 0, 0.28)):
+            color = MODEL_COLORS[model]
+            for ((cap, length), marker), workload_offset in zip(markers.items(), (-0.075, 0.075)):
+                key = (stage, model, workload_label(cap, length))
+                require(key in lookup.index, f"E4 has no valid matched image ratios for {jetson_comparison}, {key}")
+                row = lookup.loc[key]
+                y = position + model_offset + workload_offset
+                ax.hlines(y, row["min_ratio"], row["max_ratio"], color=color, alpha=0.75, lw=0.9)
+                ax.plot(row["median_ratio"], y, marker=marker, markersize=2.65,
+                        color=color, linestyle="none", zorder=3)
+
+    ax.set_title(jetson_comparison, loc="left")
     ax.set_yticks(range(len(STAGES)), [label for label, _ in STAGES.values()])
     ax.set_ylim(len(STAGES) - 0.5, -0.5)
-    lower.set_title(f"(b) {pi_comparison} generation", loc="left")
-    lower.set_yticks(range(len(MODELS)), MODELS)
-    lower.set_ylim(len(MODELS) - 0.5, -0.5)
-    for axis in (ax, lower):
-        axis.set_xscale("log")
-        axis.axvline(1, color="#888888", ls="--", lw=0.8)
-        axis.grid(axis="x", which="major", color="#EBEBEB", lw=0.6)
-        axis.set_axisbelow(True)
-    lower.set_xticks([1, 2, 5, 10], ["1", "2", "5", "10"])
-    lower.set_xlabel("Stage-latency ratio (×, log scale)\nMedians with observed min–max")
+    ax.set_xscale("log")
+    ax.axvline(1, color="#888888", ls="--", lw=0.8)
+    for y in np.arange(0.5, len(STAGES) - 0.5):
+        ax.axhline(y, color="#D9D9D9", linestyle="--", linewidth=0.7, zorder=0)
+    ax.grid(axis="x", which="major", color="#EBEBEB", lw=0.6)
+    ax.set_axisbelow(True)
+    ax.set_xticks([1, 2, 5, 10], ["1", "2", "5", "10"])
+    ax.set_xlabel("Stage-level speedup (×, log scale)\nMedians with observed min–max")
     model_handles = [Patch(color=MODEL_COLORS[model], label=model) for model in MODELS]
     fig.legend(handles=model_handles, loc="outside upper center", ncols=3, frameon=False,
                handlelength=1, handletextpad=0.4, columnspacing=0.85)

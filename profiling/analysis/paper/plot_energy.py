@@ -107,9 +107,8 @@ def cuda_energy_reduction(output):
         ax.set_yticks([0, 0.5, 1, 1.5, 2])
         ax.grid(axis="y", color="#EBEBEB", lw=0.6)
         ax.set_axisbelow(True)
-    axes[-1].set_xticks(x, [*MODELS[:-1], f"{MODELS[-1]}*"], fontsize=6.8)
+    axes[-1].set_xticks(x, MODELS, fontsize=6.8)
     fig.supylabel("Normalized value (CPU = 1)")
-    fig.supxlabel(f"* {MODELS[-1]} CUDA measurements cover image 139 only.", fontsize=6.5)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles[1:] + handles[:1], labels[1:] + labels[:1], loc="outside upper center",
                ncols=4, frameon=False, handlelength=1.25, handletextpad=0.45, columnspacing=0.8)
